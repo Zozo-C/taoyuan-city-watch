@@ -630,3 +630,60 @@ body{font-size:17.5px;color:#25221f}
   .deep-dive>summary strong{font-size:16px}
   .deep-dive-body{padding:12px}
 }
+
+
+/* v0.13 — tighter type scale + issue-section deep links */
+section[id]{scroll-margin-top:132px}
+.issue-subnav a.active{background:var(--accent-soft);color:var(--accent-strong);font-weight:850}
+
+/* The deployed site reads larger than the local prototype on common desktop displays.
+   Keep chart annotations generous, but pull the editorial type hierarchy back one step. */
+body{font-size:16px;line-height:1.68}
+.display{font-size:clamp(38px,5vw,62px)}
+.h1{font-size:clamp(30px,3.8vw,46px)}
+.h2{font-size:clamp(25px,2.5vw,34px)}
+.h3{font-size:20px}
+.lead{font-size:clamp(17px,1.55vw,20px);line-height:1.65}
+.card p{font-size:16px}
+.story-label strong{font-size:17px}
+.story-copy>p{font-size:16px;line-height:1.7}
+.overview-answer p{font-size:18px;line-height:1.65}
+.signal-card strong{font-size:18px}
+.chart-card .h3{font-size:21px}
+.chart-head .metric{font-size:34px}
+.chart-head .metric small{font-size:13px}
+.insight{font-size:16px;line-height:1.7}
+.comparison-main .h3{font-size:22px}
+.control-main>.control-lead{font-size:19px;line-height:1.65}
+.control-score p{font-size:16px}
+.control-bottom{font-size:15px}
+.role-title{font-size:20px}
+.role-stop p{font-size:14px}
+.role-conclusion>strong{font-size:19px}
+.policy-one-line{font-size:16px}
+.k03-origin-main h3{font-size:clamp(23px,2.6vw,30px)}
+.k03-reading.compact{font-size:16px}
+.deep-dive>summary strong{font-size:16px}
+.metric-score-card .metric-name{font-size:16px}
+.metric-score-card .metric-def{font-size:13px}
+.metric-score-card .rating{font-size:22px}
+.score-explainer{font-size:16px}
+.dark p{font-size:16px}
+.dark .verdict-note{font-size:17px;line-height:1.75}
+.verdict-label strong{font-size:30px}
+
+@media(max-width:620px){
+  section[id]{scroll-margin-top:124px}
+  body{font-size:16px}
+  .section{padding:58px 0}
+  .display{font-size:clamp(32px,10vw,40px)}
+  .h1{font-size:clamp(28px,8vw,36px)}
+  .h2{font-size:clamp(23px,6.6vw,30px)}
+  .lead{font-size:17px}
+  .story-copy>p{font-size:16px}
+  .overview-answer p{font-size:17px}
+  .control-main>.control-lead{font-size:18px}
+  .k03-reading.compact{font-size:16px}
+  .dark p{font-size:16px}
+  .dark .verdict-note{font-size:17px}
+}

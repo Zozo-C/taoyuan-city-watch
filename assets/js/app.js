@@ -433,17 +433,37 @@ function lineChart(points,labels){
 
 function render(){
   const hash=location.hash.replace('#','') || 'home'; state.route=hash;
+  const parts=hash.split('/');
+  const isIssueRoute=parts[0]==='issue' && parts[1];
+  const issueId=isIssueRoute?parts[1]:null;
+  const sectionId=isIssueRoute&&parts[2]?parts[2]:null;
   let html='';
   if(hash==='home') html=homeView();
   else if(hash==='quiz') html=quizView();
   else if(hash==='result') html=resultView();
   else if(hash==='issues') html=issuesView();
   else if(hash==='methodology') html=methodologyView();
-  else if(hash.startsWith('issue/')) html=issueView(hash.split('/')[1]);
+  else if(isIssueRoute) html=issueView(issueId);
   else html=homeView();
   app.innerHTML=html;
-  window.scrollTo({top:0,behavior:'instant'});
   bindEvents();
+
+  if(isIssueRoute){
+    const activeSection=sectionId||'overview';
+    document.querySelectorAll('.issue-subnav a').forEach(link=>{
+      link.classList.toggle('active',link.getAttribute('href')===`#issue/${issueId}/${activeSection}`);
+    });
+    if(sectionId){
+      requestAnimationFrame(()=>{
+        const target=document.getElementById(sectionId);
+        if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    }else{
+      window.scrollTo({top:0,behavior:'instant'});
+    }
+  }else{
+    window.scrollTo({top:0,behavior:'instant'});
+  }
 }
 
 function bindEvents(){
