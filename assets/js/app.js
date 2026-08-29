@@ -323,7 +323,12 @@ function officialLineChart(data, suffix='', chartId='chart'){
     yl+=`<text class="axis-label y-axis" x="${padL-14}" y="${yy+5}" text-anchor="end">${val.toFixed(1)}${suffix}</text>`;
   }
   const pts=rows.map((d,i)=>`${x(i)},${y(d.v)}`).join(' ');
-  const dots=rows.map((d,i)=>`<g class="data-point"><circle class="series-dot" cx="${x(i)}" cy="${y(d.v)}" r="6"><title>${d.label}：${d.v}${suffix}</title></circle><text class="value-label" x="${x(i)}" y="${y(d.v)-16}" text-anchor="middle">${d.v}${suffix}</text><text class="axis-label x-axis" x="${x(i)}" y="${h-20}" text-anchor="middle">${d.label}</text></g>`).join('');
+  const dots=rows.map((d,i)=>{
+    const annotationKey=(d.label==='2024 Q4' && chartId==='pir')?'pir2024Peak':(d.label==='2024 Q4' && chartId==='burden')?'burden2024Peak':'';
+    const isAnnotated=Boolean(annotationKey);
+    const annotationLabel=chartId==='pir'?'查看 2024 Q4 房價所得比 9.22 倍的變化原因':'查看 2024 Q4 房貸負擔率 39.97% 的變化原因';
+    return `<g class="data-point ${isAnnotated?'annotated-point':''}" ${isAnnotated?`data-chart-annotation="${annotationKey}" role="button" tabindex="0" aria-label="${annotationLabel}"`:''}>${isAnnotated?`<circle class="annotation-hit" cx="${x(i)}" cy="${y(d.v)}" r="28"></circle><circle class="annotation-pulse" cx="${x(i)}" cy="${y(d.v)}" r="13"></circle>`:''}<circle class="series-dot" cx="${x(i)}" cy="${y(d.v)}" r="${isAnnotated?8:6}"><title>${d.label}：${d.v}${suffix}${isAnnotated?'，點擊查看原因':''}</title></circle><text class="value-label ${isAnnotated?'annotated-value':''}" x="${x(i)}" y="${y(d.v)-16}" text-anchor="middle">${d.v}${suffix}</text><text class="axis-label x-axis" x="${x(i)}" y="${h-20}" text-anchor="middle">${d.label}</text></g>`;
+  }).join('');
   const ranges=[
     {name:'鄭文燦 第一任',years:'2014–2018',from:0,to:1,current:false},
     {name:'鄭文燦 第二任',years:'2018–2022',from:1,to:2,current:false},
@@ -414,6 +419,7 @@ function methodologyView(){
     ['再追政策從哪一任開始','大型政策拆成問題提出、規劃、核定、預算、開工、施工、完工、營運與實際成果。'],
     ['再看現任政府真正做了什麼','不是前任提出就全部算前任，也不是現任完工就全部算現任。'],
     ['做了事情，不代表產生結果','我們區分建設／制度、實際使用、生活結果三層。'],
+    ['遇到異常轉折，先查原因再歸因','當時間序列出現明顯異常、轉折或快速變動時，本研究會優先查找可能原因，並區分中央政策、地方政策、外部環境與無法確認的影響；只有證據足夠時才進行因果判讀。'],
     ['不知道，就寫不知道','如果資料不足以公平比較，就不製造假精準。']
   ];
   return `<section class="section"><div class="container split"><div><div class="eyebrow">研究方法</div><h1 class="h1">我是怎麼判斷的？</h1><p class="lead">網站把「城市變化」、「政策歸因」與「現任政府表現」分開處理，避免把城市自然趨勢或跨任期工程整包塞給某一位市長。</p></div><div class="card">${steps.map((s,i)=>`<div class="method-step"><div class="method-no">${i+1}</div><div><h3 class="h3">${s[0]}</h3><p class="muted">${s[1]}</p></div></div>`).join('')}</div></div></section>
@@ -496,11 +502,60 @@ function bindEvents(){
     const current=document.getElementById('performance-current'), compare=document.getElementById('performance-compare');
     if(current&&compare){current.style.display=btn.dataset.performanceView==='current'?'':'none';compare.style.display=btn.dataset.performanceView==='compare'?'':'none';}
   }));
+  const mobileResearchMq=window.matchMedia('(max-width:620px)');
+  const syncResearchResponsiveContent=()=>{
+    const isMobile=mobileResearchMq.matches;
+
+    const controlPanel=document.querySelector('#control .control-panel');
+    const controlSummary=document.querySelector('#control .mobile-control-summary');
+    const controlMain=document.querySelector('#control .control-main');
+    const controlFull=document.querySelector('#control .mobile-control-full');
+    if(controlPanel&&controlSummary&&controlMain&&controlFull){
+      if(isMobile){
+        if(controlMain.parentElement!==controlFull)controlFull.append(controlMain);
+      }else{
+        if(controlMain.parentElement!==controlPanel)controlSummary.insertAdjacentElement('afterend',controlMain);
+      }
+    }
+
+    document.querySelectorAll('.deep-dive').forEach(d=>{
+      const full=d.querySelector(':scope > .deep-dive-body');
+      const mobileBody=d.querySelector('.mobile-full-research-body');
+      if(!full||!mobileBody)return;
+      if(isMobile){
+        if(full.childNodes.length)mobileBody.append(...Array.from(full.childNodes));
+      }else{
+        if(mobileBody.childNodes.length)full.append(...Array.from(mobileBody.childNodes));
+      }
+    });
+  };
+  syncResearchResponsiveContent();
+  if(mobileResearchMq.addEventListener)mobileResearchMq.addEventListener('change',syncResearchResponsiveContent);
+  else if(mobileResearchMq.addListener)mobileResearchMq.addListener(syncResearchResponsiveContent);
   document.querySelectorAll('[data-contribution-lens]').forEach(btn=>btn.addEventListener('click',()=>{
     const key=btn.dataset.contributionLens;
     btn.parentElement.querySelectorAll('[data-contribution-lens]').forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-selected',b===btn?'true':'false');});
     document.querySelectorAll('[data-contribution-panel]').forEach(panel=>panel.classList.toggle('active',panel.dataset.contributionPanel===key));
   }));
+  const openChartAnnotation=(node)=>{
+    const key=node.dataset.chartAnnotation;
+    const ann=window.TAOYUAN_DATA?.housing?.affordability?.annotations?.[key];
+    const panel=document.querySelector(`[data-annotation-panel="${key}"]`);
+    if(!ann||!panel)return;
+    const wasOpen=panel.classList.contains('open');
+    document.querySelectorAll('[data-chart-annotation]').forEach(n=>n.classList.remove('active'));
+    document.querySelectorAll('[data-annotation-panel]').forEach(p=>p.classList.remove('open'));
+    if(wasOpen)return;
+    node.classList.add('active');
+    panel.innerHTML=`<div class="annotation-card-head"><div><div class="data-kicker">圖表轉折解讀</div><h4>${ann.question}</h4></div><button type="button" class="annotation-close" aria-label="關閉轉折解讀">×</button></div><p class="annotation-summary">${ann.summary}</p><div class="annotation-cause-list">${ann.causes.map(([who,level,desc])=>`<div class="annotation-cause"><div><strong>${who}</strong><span>${level}</span></div><p>${desc}</p></div>`).join('')}</div><div class="annotation-reversal"><strong>那為什麼後來又降？</strong><p>${ann.reversal}</p></div><div class="annotation-verdict"><span>歸因判讀</span><strong>${ann.attribution}</strong><small>證據信心：${ann.confidence}</small></div><details class="annotation-sources"><summary>查看資料來源</summary>${ann.sources.map(s=>`<div>${s}</div>`).join('')}</details>`;
+    panel.classList.add('open');
+    panel.querySelector('.annotation-close')?.addEventListener('click',(e)=>{e.stopPropagation();panel.classList.remove('open');node.classList.remove('active');});
+    panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+  document.querySelectorAll('[data-chart-annotation]').forEach(node=>{
+    node.addEventListener('click',()=>openChartAnnotation(node));
+    node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openChartAnnotation(node);}});
+  });
   document.querySelectorAll('[data-term-score]').forEach(cell=>cell.addEventListener('click',()=>{
     const box=document.getElementById('term-score-explainer'); if(!box)return;
     document.querySelectorAll('[data-term-score]').forEach(x=>x.classList.toggle('active',x===cell));
@@ -522,6 +577,28 @@ function bindEvents(){
       '公平性':['公平性','改善是否有照顧不同所得、弱勢族群與區域，而不是只讓少數族群受益。','3／5｜普通','弱勢政策戶占比有改善，但整體居住公平仍受到供給規模與市場負擔限制。']
     };
     const d=defs[card.dataset.score], box=document.getElementById('score-explainer'); if(!d||!box)return;
+    if(window.matchMedia('(max-width:620px)').matches){
+      const inline=card.querySelector('.mobile-inline-score-reason');
+      const isOpen=card.classList.contains('reason-open');
+      document.querySelectorAll('#performance-current .metric-score-card.reason-open').forEach(other=>{
+        if(other!==card){
+          other.classList.remove('reason-open');
+          const otherInline=other.querySelector('.mobile-inline-score-reason'); if(otherInline)otherInline.innerHTML='';
+          const otherHint=other.querySelector('.hint'); if(otherHint)otherHint.textContent='查看評分理由 ＋';
+        }
+      });
+      if(isOpen){
+        card.classList.remove('reason-open');
+        if(inline)inline.innerHTML='';
+        const hint=card.querySelector('.hint'); if(hint)hint.textContent='查看評分理由 ＋';
+        return;
+      }
+      card.classList.add('reason-open');
+      if(inline)inline.innerHTML=`<div class="mobile-reason-head"><strong>為什麼是 ${d[2]}？</strong></div><p>${d[3]}</p><div class="mobile-reason-principle"><strong>這項在看什麼？</strong>${d[1]}</div>`;
+      const hint=card.querySelector('.hint'); if(hint)hint.textContent='收起評分理由 －';
+      box.innerHTML=''; box.classList.remove('open');
+      return;
+    }
     box.innerHTML=`<strong style="font-size:20px">${d[0]}｜${d[2]}</strong><p style="margin:8px 0 4px">${d[1]}</p><p class="muted" style="margin:0"><strong>這次為什麼這樣評：</strong>${d[3]}</p>`; box.classList.add('open'); box.scrollIntoView({behavior:'smooth',block:'nearest'});
   }));
 }

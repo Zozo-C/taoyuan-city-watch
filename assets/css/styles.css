@@ -687,3 +687,520 @@ body{font-size:16px;line-height:1.68}
   .dark p{font-size:16px}
   .dark .verdict-note{font-size:17px}
 }
+
+/* v0.14 — Step 1 mobile UX: K-05 */
+.performance-mobile-summary{display:none}
+@media(max-width:620px){
+#performance .performance-story-head{display:block;margin-bottom:18px}
+#performance .performance-story-head .story-label{display:block;padding-bottom:0;border-bottom:0}
+#performance .performance-story-head .story-label strong{display:block;font-size:25px;line-height:1.35;margin-top:8px}
+#performance .performance-desktop-intro,#performance .performance-desktop-guide{display:none}
+#performance .performance-mobile-summary{display:block;padding:20px 18px;margin:0 0 18px;background:var(--surface);border:1px solid var(--panel-line);border-radius:20px}
+#performance .performance-mobile-summary>strong{display:block;margin:6px 0 16px;font-size:21px;line-height:1.45;letter-spacing:-.02em}
+#performance .mobile-score-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#performance .mobile-score-strip span{min-width:0;padding:10px 2px 8px;text-align:center;border:1px solid var(--line);border-radius:13px;background:#faf7f3;font-size:11px;line-height:1.2;font-weight:800;color:#5a534c}
+#performance .mobile-score-strip b{display:block;margin-bottom:3px;font-size:20px;color:var(--ink);line-height:1}
+#performance .mobile-score-method{margin-top:13px;border-top:1px solid var(--line)}
+#performance .mobile-score-method summary{list-style:none;cursor:pointer;padding:13px 0 0;font-size:13px;font-weight:800;color:#5b544d}
+#performance .mobile-score-method summary::-webkit-details-marker{display:none}
+#performance .mobile-score-method p{margin:10px 0;font-size:14px;line-height:1.6;color:var(--muted)}
+#performance .mobile-score-method .performance-scale{justify-content:flex-start;gap:5px}
+#performance .mobile-score-method .performance-scale span{padding:5px 7px;font-size:10px}
+#performance .compare-toggle{width:100%;display:grid;grid-template-columns:1fr 1fr}
+#performance .compare-toggle button{padding:10px 8px}
+#performance .metric-score-grid{grid-template-columns:1fr;gap:10px;margin-top:14px}
+#performance .metric-score-card{padding:17px 18px;min-height:0}
+#performance .metric-score-card .metric-name{font-size:16px}
+#performance .metric-score-card .metric-def{font-size:13px;line-height:1.5}
+#performance .metric-score-card .rating{font-size:20px}
+#performance .metric-score-card .hint{font-size:11px}
+#performance .compare-intro{display:block;margin-top:16px}
+#performance .compare-intro .method-note{margin-top:10px;width:100%}
+#performance .term-score-table{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+#performance .term-score-row{min-width:720px}
+}
+
+
+/* v0.15 — K05 mobile three-term comparison.
+   Desktop table remains unchanged; this matrix only appears on phones. */
+.mobile-term-compare{display:none}
+
+@media(max-width:620px){
+  #performance .compare-intro{
+    margin-top:18px;
+  }
+  #performance .compare-intro .data-kicker,
+  #performance .compare-intro p,
+  #performance .compare-intro .method-note{
+    display:none;
+  }
+
+  #performance .mobile-term-compare{
+    display:block;
+    margin-top:16px;
+  }
+
+  #performance .desktop-term-compare{
+    display:none;
+  }
+
+  #performance .mobile-compare-reading{
+    margin-bottom:14px;
+  }
+  #performance .mobile-compare-reading .data-kicker{
+    display:block;
+    margin-bottom:6px;
+  }
+  #performance .mobile-compare-reading>strong{
+    display:block;
+    font-size:17px;
+    line-height:1.55;
+    letter-spacing:-.01em;
+  }
+  #performance .mobile-compare-reading>span{
+    display:block;
+    margin-top:5px;
+    font-size:12px;
+    color:var(--muted);
+  }
+
+  #performance .mobile-compare-matrix{
+    border:1px solid var(--line);
+    border-radius:18px;
+    overflow:hidden;
+    background:#fffdfa;
+  }
+  #performance .mobile-matrix-head,
+  #performance .mobile-matrix-row{
+    display:grid;
+    grid-template-columns:1.05fr repeat(3,.9fr);
+    align-items:stretch;
+  }
+  #performance .mobile-matrix-head{
+    background:#eee8e1;
+    border-bottom:1px solid var(--line);
+  }
+  #performance .mobile-matrix-head span{
+    padding:10px 5px;
+    text-align:center;
+    font-size:11px;
+    line-height:1.25;
+    font-weight:850;
+    color:#5c554e;
+  }
+  #performance .mobile-matrix-head span:first-child{
+    text-align:left;
+    padding-left:13px;
+  }
+  #performance .mobile-matrix-row:not(:last-child){
+    border-bottom:1px solid var(--line);
+  }
+  #performance .mobile-matrix-row>strong{
+    display:flex;
+    align-items:center;
+    padding:11px 8px 11px 13px;
+    font-size:13px;
+    line-height:1.2;
+  }
+  #performance .mobile-matrix-score{
+    appearance:none;
+    border:0;
+    border-left:1px solid var(--line);
+    border-radius:0;
+    background:transparent;
+    color:var(--ink);
+    font:inherit;
+    cursor:pointer;
+    padding:10px 3px;
+    min-height:48px;
+    text-align:center;
+  }
+  #performance .mobile-matrix-score b{
+    font-size:20px;
+    line-height:1;
+  }
+  #performance .mobile-matrix-score small{
+    font-size:10px;
+    margin-left:1px;
+    color:var(--muted);
+  }
+  #performance .mobile-matrix-score.active{
+    background:#f3ebe2;
+    box-shadow:inset 0 0 0 2px #8d7764;
+  }
+
+  #performance #term-score-explainer{
+    margin-top:12px;
+    padding:15px 16px;
+    min-height:0;
+  }
+  #performance #term-score-explainer .term-score-placeholder{
+    display:none;
+  }
+  #performance #term-score-explainer:has(.term-score-placeholder){
+    display:none;
+  }
+  #performance .term-score-detail-head{
+    gap:6px;
+  }
+  #performance .term-score-detail-head strong{
+    width:100%;
+    font-size:17px;
+  }
+  #performance .term-score-explainer p{
+    font-size:13px;
+    line-height:1.65;
+  }
+
+  /* The explanatory paragraph is desktop research context.
+     Mobile already gives the compact reading above. */
+  #performance #performance-compare>.insight{
+    margin-top:14px;
+    font-size:13px;
+    line-height:1.65;
+  }
+}
+
+
+/* v0.16 — K05 mobile current-term score reasons expand in-place.
+   Desktop continues to use the original shared explainer below the grid. */
+.mobile-inline-score-reason{display:none}
+
+@media(max-width:620px){
+  #performance-current .score-explainer{display:none!important}
+
+  #performance-current .metric-score-card{
+    cursor:pointer;
+  }
+  #performance-current .metric-score-card .hint{
+    margin-top:10px;
+    padding-top:10px;
+    border-top:1px solid transparent;
+    font-size:12px;
+    font-weight:800;
+    color:#76695e;
+  }
+  #performance-current .metric-score-card.reason-open{
+    border-color:#b9a999;
+  }
+  #performance-current .metric-score-card.reason-open .hint{
+    border-top-color:var(--line);
+  }
+  #performance-current .metric-score-card.reason-open .mobile-inline-score-reason{
+    display:block;
+    margin-top:13px;
+    padding:14px 14px 13px;
+    border-radius:14px;
+    background:#f4eee8;
+    color:var(--ink);
+  }
+  #performance-current .mobile-reason-head strong{
+    display:block;
+    font-size:15px;
+    line-height:1.45;
+  }
+  #performance-current .mobile-inline-score-reason p{
+    margin:7px 0 10px;
+    font-size:14px;
+    line-height:1.65;
+  }
+  #performance-current .mobile-reason-principle{
+    padding-top:9px;
+    border-top:1px solid #ded3c9;
+    font-size:12px;
+    line-height:1.6;
+    color:var(--muted);
+  }
+  #performance-current .mobile-reason-principle strong{
+    display:block;
+    margin-bottom:2px;
+    color:#62574e;
+  }
+}
+
+
+/* v0.17 — interactive chart anomaly annotation */
+.annotated-point{cursor:pointer;outline:none}
+.annotation-hit{fill:transparent;pointer-events:all}
+.annotation-pulse{fill:none;stroke:#8d7764;stroke-width:3;opacity:.55;transform-box:fill-box;transform-origin:center;animation:chartPulse 2.6s ease-out infinite;pointer-events:none}
+.annotated-point.active .annotation-pulse{animation:none;opacity:.18}
+.annotated-point .series-dot{stroke-width:3}
+.annotated-point:focus .series-dot,.annotated-point.active .series-dot{stroke:#6f5d4d;stroke-width:5}
+.annotated-value{font-weight:900}
+@keyframes chartPulse{
+  0%{transform:scale(.75);opacity:.65}
+  70%{transform:scale(1.65);opacity:0}
+  100%{transform:scale(1.65);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .annotation-pulse{animation:none;opacity:.32}
+}
+.chart-annotation-hint{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  margin:4px 0 16px;padding:10px 12px;border-radius:12px;
+  background:#f5efe9;color:#6c6056;font-size:13px;line-height:1.5
+}
+.hint-pulse{width:9px;height:9px;border-radius:50%;background:#8d7764;box-shadow:0 0 0 5px rgba(141,119,100,.13);flex:0 0 auto}
+.chart-annotation-panel{display:none}
+.chart-annotation-panel.open{
+  display:block;margin:0 0 18px;padding:20px;border:1px solid var(--line);
+  border-radius:18px;background:#fffdfa
+}
+.annotation-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.annotation-card-head h4{margin:4px 0 0;font-size:21px;line-height:1.4}
+.annotation-close{
+  width:38px;height:38px;border:1px solid var(--line);border-radius:50%;
+  background:transparent;font-size:24px;line-height:1;color:var(--muted);cursor:pointer
+}
+.annotation-summary{margin:12px 0 16px;font-size:16px;line-height:1.65;font-weight:700}
+.annotation-cause-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.annotation-cause{padding:14px;border:1px solid var(--line);border-radius:14px;background:#f8f4ef}
+.annotation-cause>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.annotation-cause strong{font-size:14px}
+.annotation-cause span{font-size:11px;font-weight:800;color:#796a5e}
+.annotation-cause p{margin:8px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+.annotation-reversal{margin-top:12px;padding:14px 15px;border-left:3px solid #9a8877;background:#f4eee8}
+.annotation-reversal p{margin:5px 0 0;font-size:13px;line-height:1.65;color:var(--muted)}
+.annotation-verdict{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.annotation-verdict span{font-size:12px;color:var(--muted)}
+.annotation-verdict strong{font-size:15px}
+.annotation-verdict small{margin-left:auto;color:var(--muted)}
+.annotation-sources{margin-top:12px;font-size:12px;color:var(--muted)}
+.annotation-sources summary{cursor:pointer;font-weight:800;color:#6a5e54}
+.annotation-sources div{margin-top:6px}
+
+@media(max-width:620px){
+  .chart-annotation-hint{font-size:12px;margin-top:2px}
+  .chart-annotation-panel.open{padding:16px;margin-bottom:14px}
+  .annotation-card-head h4{font-size:18px}
+  .annotation-summary{font-size:14px}
+  .annotation-cause-list{grid-template-columns:1fr}
+  .annotation-cause{padding:12px 13px}
+  .annotation-verdict{display:block}
+  .annotation-verdict span,.annotation-verdict strong,.annotation-verdict small{display:block;margin:0 0 4px}
+}
+
+
+/* v0.19 — K03 mobile progressive disclosure for research-heavy deep dives */
+.mobile-deep-summary{display:none}
+@media(max-width:620px){
+  .deep-dive > .deep-dive-body{display:none}
+  .deep-dive[open] > .mobile-deep-summary{
+    display:block;
+    padding:15px 16px 17px;
+    border-top:1px solid var(--line);
+  }
+  .mobile-deep-summary > strong{
+    display:block;
+    font-size:16px;
+    line-height:1.55;
+    margin-top:5px;
+  }
+  .mobile-deep-summary > p{
+    margin:8px 0 0;
+    font-size:13px;
+    line-height:1.65;
+    color:var(--muted);
+  }
+  .mobile-deep-stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:7px;
+    margin-top:13px;
+  }
+  .mobile-deep-stats span{
+    min-width:0;
+    padding:10px 7px;
+    border-radius:12px;
+    background:#f5efe9;
+    font-size:10px;
+    line-height:1.4;
+    color:var(--muted);
+    text-align:center;
+  }
+  .mobile-deep-stats b{
+    display:block;
+    margin-bottom:3px;
+    font-size:17px;
+    line-height:1.1;
+    color:var(--ink);
+  }
+  .mobile-deep-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-top:12px;
+  }
+  .mobile-deep-tags span{
+    padding:7px 9px;
+    border-radius:999px;
+    background:#f5efe9;
+    font-size:11px;
+    font-weight:800;
+    color:#6f6257;
+  }
+  .mobile-full-research{
+    margin-top:14px;
+    border-top:1px solid var(--line);
+  }
+  .mobile-full-research > summary{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    min-height:44px;
+    padding:11px 0 0;
+    cursor:pointer;
+    list-style:none;
+    font-size:12px;
+    font-weight:900;
+    color:#6c5e52;
+  }
+  .mobile-full-research > summary::-webkit-details-marker{display:none}
+  .mobile-full-research[open] > summary{padding-bottom:12px}
+  .mobile-full-research-body{
+    padding-top:2px;
+  }
+}
+
+
+/* v0.20 — keep K03 numeric unit inline on mobile */
+@media(max-width:620px){
+  .k03-number{
+    display:flex!important;
+    align-items:baseline;
+    justify-content:flex-start;
+    gap:5px;
+    white-space:nowrap;
+  }
+  .k03-number small{
+    display:inline!important;
+    margin:0!important;
+    font-size:.48em;
+    line-height:1;
+  }
+}
+
+
+/* v0.21 — tighter mobile information density */
+.mobile-control-summary{display:none}
+.rating-line{display:contents}
+
+@media(max-width:620px){
+  /* Local-government control: summary first, full rationale second */
+  #control .control-panel{
+    gap:0;
+    padding:18px 18px 16px;
+  }
+  #control .control-score{
+    padding:0 0 16px;
+    border-bottom:1px solid var(--line);
+  }
+  #control .control-score .control-kicker{
+    font-size:12px;
+    letter-spacing:.06em;
+  }
+  #control .control-score .control-level{
+    font-size:46px;
+    margin:12px 0 13px;
+  }
+  #control .control-meter{
+    margin-bottom:13px;
+    gap:7px;
+  }
+  #control .control-meter span{height:9px}
+  #control .control-score p{
+    font-size:14px;
+    line-height:1.6;
+  }
+  #control .mobile-control-summary{
+    display:block;
+    padding-top:13px;
+  }
+  #control .mobile-control-row{
+    display:grid;
+    grid-template-columns:108px minmax(0,1fr);
+    gap:10px;
+    padding:8px 0;
+    font-size:13px;
+    line-height:1.5;
+  }
+  #control .mobile-control-row strong{font-size:13px}
+  #control .mobile-control-row span{color:var(--muted)}
+  #control .mobile-control-details{
+    margin-top:8px;
+    border-top:1px solid var(--line);
+  }
+  #control .mobile-control-details > summary{
+    list-style:none;
+    min-height:44px;
+    display:flex;
+    align-items:center;
+    cursor:pointer;
+    font-size:12px;
+    font-weight:900;
+    color:#6d6055;
+  }
+  #control .mobile-control-details > summary::-webkit-details-marker{display:none}
+  #control .mobile-control-full{padding-top:4px}
+  #control .mobile-control-full .control-main>.control-lead{
+    font-size:15px;
+    line-height:1.65;
+    margin:0 0 14px;
+  }
+  #control .mobile-control-full .control-columns{
+    grid-template-columns:1fr;
+    gap:14px;
+  }
+  #control .mobile-control-full .control-column h3{
+    font-size:15px;
+    margin-bottom:6px;
+  }
+  #control .mobile-control-full .control-list{
+    font-size:13px;
+    line-height:1.55;
+    padding-left:18px;
+  }
+  #control .mobile-control-full .control-list li{margin:5px 0}
+  #control .mobile-control-full .control-bottom{
+    margin-top:12px;
+    padding-top:12px;
+    font-size:13px;
+    line-height:1.6;
+  }
+
+  /* Current-term score cards: rating and numeric score on one line */
+  #performance-current .rating-line{
+    display:flex;
+    align-items:baseline;
+    gap:7px;
+    margin-top:auto;
+  }
+  #performance-current .rating-line .rating{
+    margin-top:0;
+  }
+  #performance-current .rating-line .rating-number{
+    margin-top:0;
+    font-size:12px;
+  }
+}
+
+
+/* v0.22 — desktop regression guards */
+@media(min-width:621px){
+  #control .mobile-control-summary,
+  .mobile-deep-summary,
+  .mobile-term-compare,
+  .performance-mobile-summary,
+  .mobile-inline-score-reason{
+    display:none!important;
+  }
+  #control .control-main{
+    display:block;
+  }
+  .deep-dive > .deep-dive-body{
+    display:block;
+  }
+  #performance-current .rating-line{
+    display:contents;
+  }
+}
