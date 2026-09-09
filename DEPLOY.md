@@ -41,3 +41,9 @@
 - 補 GA4 Measurement ID
 - 補正式聯絡信箱
 - 確認是否仍要保留頁尾「測試版」字樣
+
+
+## GA4
+- Measurement ID: `G-NBDFBEEENQ`
+- Google tag (`gtag.js`) 已寫入 `index.html`。
+- 部署後請至 GA4 Realtime / DebugView 驗證事件。

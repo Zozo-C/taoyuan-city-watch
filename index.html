@@ -1593,7 +1593,15 @@ body[data-route="issues"] .issues-entry-grid .dashboard-entry > .btn{
   .lab-year-grid[style*="grid-template-columns"]{grid-template-columns:1fr !important;}
 }
 </style>
-<!-- GA4_MEASUREMENT_ID_PENDING: 提供 G-XXXXXXXXXX 後再插入正式 GA4 載入碼；事件追蹤已先接好。 -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NBDFBEEENQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NBDFBEEENQ');
+</script>
+<!-- GA4: G-NBDFBEEENQ 已啟用；自訂事件追蹤沿用下方既有 trackEvent。 -->
 </head>
 <body>
 <header class="site-header">
@@ -1608,7 +1616,7 @@ body[data-route="issues"] .issues-entry-grid .dashboard-entry > .btn{
 <a href="#home">首頁</a><a href="#quiz">我的桃園</a><a href="#issues">城市議題</a><a href="#method">研究方法</a>
 <button class="btn primary" data-go="quiz">開始測驗</button></div></div>
 <main id="app"></main>
-<footer class="footer"><div><strong>桃園城市觀察｜測試版</strong><p>本網站研究與資料整理過程有使用人工智慧協助查找、整理與交叉檢查公開資料；人工智慧仍可能產生錯誤，正式內容會盡量附上原始來源、資料期間與查核日期。若發現資料、歸因或解讀有誤，歡迎來信告知，我會重新查核並修正。</p><p>聯絡信箱：正式上線前補上</p></div><div>資料版本：2026 年 9 月｜各題最新資料依頁內標示</div></footer>
+<footer class="footer"><div><strong>桃園城市觀察</strong><p>本網站研究與資料整理過程有使用人工智慧協助查找、整理與交叉檢查公開資料；人工智慧仍可能產生錯誤，正式內容會盡量附上原始來源、資料期間與查核日期。若發現資料、歸因或解讀有誤，歡迎來信告知，我會重新查核並修正。</p><p>本站使用 Google Analytics 蒐集匿名化的網站使用情形，以了解頁面瀏覽與功能使用狀況。</p><p>聯絡信箱：--</p></div><div>資料版本：2026 年 9 月｜各題最新資料依頁內標示</div></footer>
 
 <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 <script>

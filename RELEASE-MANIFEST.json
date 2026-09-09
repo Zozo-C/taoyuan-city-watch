@@ -1,5 +1,5 @@
 {
-  "release": "V1",
+  "release": "V1 public",
   "files": [
     {
       "file": ".gitignore",
@@ -26,5 +26,10 @@
       "bytes": 50,
       "sha256": "f91c66a44fb4186c4d6be9ae89d68c058f5c7abe811b20f60159302b96029c09"
     }
-  ]
+  ],
+  "ga4_measurement_id": "G-NBDFBEEENQ",
+  "footer_status": "正式版（已移除「測試版」）",
+  "contact": "--",
+  "analytics_notice": "本站使用 Google Analytics 蒐集匿名化的網站使用情形，以了解頁面瀏覽與功能使用狀況。",
+  "index_sha256": "7e63c82e3c3a6ca9487484efa26d452d5740dfccefacbc979756dc80de7c9bb2"
 }

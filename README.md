@@ -23,3 +23,9 @@
 - 聯絡信箱（頁尾目前仍顯示「正式上線前補上」）。
 
 除上述待補欄位外，本包沒有改寫 RC 的研究內容、測驗流程、評分或頁面結構。
+
+
+## GA4
+- Measurement ID: `G-NBDFBEEENQ`
+- Google tag (`gtag.js`) 已寫入 `index.html`。
+- 部署後請至 GA4 Realtime / DebugView 驗證事件。
