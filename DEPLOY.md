@@ -14,16 +14,23 @@
    - `quiz_priority_final`
    - `quiz_feeling_final`
    - `quiz_complete`
-10. 在結果頁按「重新測一次」，確認 `quiz_restart`。
-11. 若要看事件參數細節，使用 DebugView。
-12. 用一條帶 UTM 的 Preview URL 測試，例如 `?utm_source=test&utm_medium=manual&utm_campaign=ga_check`，確認流量來源可辨識。
-13. Preview 與 GA 都正常後再切 Production。
+10. 第 3 個體感完成後，應先看到「選填｜研究背景」，尚未進結果頁。
+11. 測一次「送出並看結果」：
+   - `research_background_view`
+   - `research_background_submit`
+   - 接著進 `#result`
+12. 再重新測一次，測「略過，直接看結果」：
+   - `research_background_skip`
+   - 不需要填資料也可進 `#result`
+   - 該份作答仍已有 `quiz_complete`
+13. 在結果頁按「重新測一次」，確認 `quiz_restart`。
+14. 若要看事件參數細節，使用 DebugView。
+15. 用一條帶 UTM 的 Preview URL 測試，例如 `?utm_source=test&utm_medium=manual&utm_campaign=ga_check`，確認流量來源可辨識。
+16. Preview 與 GA 都正常後再切 Production。
+
+## GA4 帳號端上線前確認
+這兩項不能由網站檔案自動設定：
+- BigQuery Link：若要做匿名作答交叉分析，上線前建議連好。
+- 資料保留：建議設定為 14 個月。
 
 更多 GA 設定見 `GA4-SETUP.md`。
-
-## V1.2 選填研究背景驗證
-完成一次測驗進結果頁後：
-1. 滑到「選填｜研究背景」，Realtime / DebugView 應看到 `research_background_view`。
-2. 選「是，目前居住在桃園」後，行政區選單才出現。
-3. 選一個行政區並送出，應看到 `research_background_submit`，參數至少有 `residency_status`、`district_code`、`research_context_version`。
-4. 選「與桃園關聯較少」或「不想回答」時，不要求行政區。

@@ -1,10 +1,11 @@
 {
-  "release": "V1 GA Tracking Complete",
+  "release": "V1 GA Tracking Complete v1.3",
   "ga4_measurement_id": "G-NBDFBEEENQ",
   "versions": {
-    "tracking_version": "ga-v1.1",
+    "tracking_version": "ga-v1.3",
     "quiz_version": "v1",
-    "content_version": "2026-09-v1"
+    "content_version": "2026-09-v1",
+    "research_context_version": "v1"
   },
   "tracking": {
     "spa_manual_page_view": true,
@@ -17,11 +18,22 @@
     "quiz_restart": true,
     "final_quiz_answers": true,
     "anonymous_response_id": true,
-    "bigquery_ready": true
+    "bigquery_ready": true,
+    "research_background_stage": "pre_result",
+    "research_background_view": true,
+    "research_background_submit": true,
+    "research_background_skip": true
   },
+  "quiz_flow": "8 questions -> final 3 issues -> 3 feelings -> optional research background -> result",
+  "quiz_complete_definition": "fires after the third feeling answer, before optional research background",
   "footer_status": "正式版（已移除「測試版」）",
   "contact": "--",
-  "analytics_notice": "本站使用 Google Analytics 蒐集匿名化的網站使用情形，以了解頁面瀏覽與功能使用狀況。",
+  "analytics_notice": "本站使用 Google Analytics 蒐集網站使用情形與測驗的分類統計資料，以了解頁面瀏覽、功能使用與議題關注情形；不蒐集姓名、電話、Email 或精確地址等可直接識別個人的資料。",
+  "account_side_pending": [
+    "GA4 BigQuery Link",
+    "GA4 data retention = 14 months"
+  ],
+  "index_sha256": "59d9cf82fe8124aa450cc8ad35ef2fd529b9b1faad00b8a69c014d585dbad1a0",
   "files": [
     {
       "file": ".gitignore",
@@ -29,37 +41,39 @@
       "sha256": "ad60b9176d458105b814ab0a010c42b0b154bc500ef61ee451e03b5719c6142e"
     },
     {
+      "file": "CHANGE-AUDIT.md",
+      "bytes": 2401,
+      "sha256": "b888a995cb1a11501e61a0d168fef58ca821a0bfaffbc2ece84b156a6fd5d998"
+    },
+    {
       "file": "DEPLOY.md",
-      "bytes": 1034,
-      "sha256": "ebf02ad3202f8c7cd44cab4c69ebedd3a692baa8c98ec8a9edd875e3acc55a70"
+      "bytes": 1645,
+      "sha256": "4d9d1a94bab37b6b34d2409ee17238a6500745bd4e60266c4d05d6dfd15bd2b3"
     },
     {
       "file": "GA4-SETUP.md",
-      "bytes": 4210,
-      "sha256": "17718828f24883f55ffa454c153c3cb0e98e879a09d7dfaee43d008d6bded174"
+      "bytes": 5654,
+      "sha256": "b3082b340c7efea882aa9e5512d06643c2aa8d288df41dc082cfab8e2e4e3535"
     },
     {
       "file": "GA4-TRACKING-SCHEMA.json",
-      "bytes": 1628,
-      "sha256": "af703d4d15491cec34bd82deb148d54ba97e36c699a611955ef1156531078a7d"
+      "bytes": 3135,
+      "sha256": "0a648e77e443de5251505458cfc3b2242a43f5d0535b33d82e09730d9ce7c6bf"
     },
     {
       "file": "README.md",
-      "bytes": 668,
-      "sha256": "e7f65ee02eb7b9ab1a285a0f0959ed6ddd9562e14844742dbf9c185878f7800a"
+      "bytes": 998,
+      "sha256": "ff43e372ff93230260734aff6bfd9917cb79d78401686e4a6587b3343ebfa72b"
     },
     {
       "file": "index.html",
-      "bytes": 574823,
-      "sha256": "0cf67bad165a5df53899c77cf32d0976394b8b88dc2ffe642c11a4d284471dd7"
+      "bytes": 582623,
+      "sha256": "59d9cf82fe8124aa450cc8ad35ef2fd529b9b1faad00b8a69c014d585dbad1a0"
     },
     {
       "file": "vercel.json",
       "bytes": 50,
       "sha256": "f91c66a44fb4186c4d6be9ae89d68c058f5c7abe811b20f60159302b96029c09"
     }
-  ],
-  "index_sha256": "0cf67bad165a5df53899c77cf32d0976394b8b88dc2ffe642c11a4d284471dd7",
-  "tracking_version": "ga-v1.2",
-  "optional_research_background": "v1"
+  ]
 }

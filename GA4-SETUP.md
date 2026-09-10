@@ -1,4 +1,4 @@
-# GA4 Tracking Final V1.2
+# GA4 Tracking Final V1.3
 
 Measurement ID: `G-NBDFBEEENQ`
 
@@ -44,20 +44,38 @@ Measurement ID: `G-NBDFBEEENQ`
 `quiz_restart` 會在重新測驗前，記錄上一份作答是否已完成。
 
 ### 5. 用於研究分析的「最終答案事件」
-這三種事件只在完整完成測驗時送出最終快照，避免回上一題重選造成統計灌水。
+這三種事件只在完整完成 3 類體感後送出最終快照，避免回上一題重選造成統計灌水。
 
 - `quiz_answer_final`：每一個第一階段最終選項各送一筆。
 - `quiz_priority_final`：最後留下的每一個優先議題各送一筆。
 - `quiz_feeling_final`：最後 3 類各自的城市體感各送一筆。
+- `quiz_complete`：在第 3 個體感回答完成時成立；之後是否填研究背景，不影響「測驗完成」定義。
 
-`response_id` 是每次測驗隨機產生的匿名 ID，不含姓名、Email、電話或其他個資。它用於 BigQuery 把同一份作答的事件接回來。
+`response_id` 是每次測驗隨機產生的匿名 ID，不含姓名、Email、電話或精確地址。它用於 BigQuery 把同一份作答的事件接回來。
+
+### 6. 結果頁前的選填研究背景
+流程：**8 題 → 最後 3 類 → 3 類體感 → 選填研究背景 → 結果頁**。
+
+研究背景不影響測驗結果，使用者可按「略過，直接看結果」。
+
+- `research_background_view`：選填頁真正進入畫面時送一次，用來計算選填回覆率。
+- `research_background_submit`：使用者主動送出後才送。
+  - `residency_status`：`resident` / `active_connection` / `low_connection` / `prefer_not`
+  - `district_code`：13 個行政區、`multi_area`、`prefer_not`；若不需要回答行政區則為 `not_applicable`。
+  - `research_context_version = v1`
+- `research_background_skip`：使用者選擇略過時送。
+  - `research_context_version = v1`
+- submit / skip 都沿用同一份測驗的 `response_id`，因此 BigQuery 可與第一階段選項、最後 3 類、體感答案做匿名交叉分析。
+
+> 即使有行政區資料，仍屬本站自選樣本；對外應寫「本站作答者中」，不能直接代表全體桃園市民。
 
 ## 版本欄位
-- `tracking_version = ga-v1.2`：追蹤規格版本。
-- `quiz_version = v1`：測驗題目／mapping 版本。
-- `content_version = 2026-09-v1`：網站研究內容版本。
+- `tracking_version = ga-v1.3`：追蹤規格版本。
+- `quiz_version = v1`：核心 8 題／mapping 版本未改。
+- `content_version = 2026-09-v1`：網站研究內容版本未改。
+- `research_context_version = v1`：選填研究背景題版本。
 
-之後若改測驗題目或選項 mapping，請提升 `quiz_version`；若研究內容有大幅更新，提升 `content_version`。
+之後若改核心測驗題目或選項 mapping，請提升 `quiz_version`；若研究內容有大幅更新，提升 `content_version`。
 
 ## GA4 建議建立的事件範圍自訂維度
 到：管理 → 資料顯示 → 自訂定義
@@ -94,36 +112,15 @@ Measurement ID: `G-NBDFBEEENQ`
 
 這樣之後可分析不同來源的使用者最常關注哪些議題，以及是否完成測驗／深入閱讀。
 
-## 之後可以回答的問題
-- 每一頁有多少使用者看過、總共看幾次。
-- 研究頁有多少人讀到「政府表現」或「資料來源」。
-- 哪些研究頁最容易讀到後段。
-- 哪些議題的原始資料最常被展開或點擊查證。
-- 第一階段各選項被完整作答者選了多少次。
-- 13 類最後被留下的比例。
-- 各議題城市體感分布。
-- 選 A 的人是否也常選 B。
-- 最後選某議題的人，有多少真的進入該研究頁、讀到多深。
-- Threads / IG / LINE 等不同來源的作答與閱讀差異。
+## BigQuery（上線前建議完成）
+若要做完整交叉分析，請在 GA4 管理介面啟用 BigQuery Link。網站端已送出 `response_id` 和所需事件參數；BigQuery 連結只能在 GA4 / Google Cloud 帳號端設定，不能寫進網站檔案。
 
-## BigQuery
-若要做完整交叉分析，請在 GA4 管理介面另外啟用 BigQuery Link。網站端已送出 `response_id` 和所需事件參數，啟用匯出後即可依 `response_id` 還原每一份匿名作答。
+## GA4 資料保留（上線前建議確認）
+建議把 GA4 的事件／使用者層級資料保留設為 **14 個月**，方便之後使用探索報表做跨月比較。這同樣是 GA4 帳號端設定，不能由網站程式代替。
 
-## 6. 結果頁選填研究背景
-原本三階段測驗、結果與研究頁導流不變；只在結果頁最下方新增獨立選填卡片。
+## 隱私與研究界線
+頁尾已改為：
 
-- `research_background_view`：選填卡片真正進入畫面時送一次，用來計算選填回覆率。
-- `research_background_submit`：使用者主動按「送出選填資料」後才送。
-  - `residency_status`：`resident` / `active_connection` / `low_connection` / `prefer_not`
-  - `district_code`：13 個行政區、`multi_area`、`prefer_not`；若不需要回答行政區則為 `not_applicable`。
-  - `research_context_version = v1`
-- 事件會沿用同一份測驗的 `response_id`，因此 BigQuery 可與第一階段選項、最後 3 類、體感答案做匿名交叉分析。
-- 不蒐集姓名、電話、Email 或地址；行政區為使用者自願選擇的分類。
+> 本站使用 Google Analytics 蒐集網站使用情形與測驗的分類統計資料，以了解頁面瀏覽、功能使用與議題關注情形；不蒐集姓名、電話、Email 或精確地址等可直接識別個人的資料。
 
-### 可新增的分析問題
-- 桃園居民 vs 非居民，優先議題分布是否不同。
-- 不同行政區的交通、醫療、住宅等體感是否不同。
-- 各行政區最後選入 3 類的比例。
-- 選填卡片曝光人數 vs 實際送出人數（回覆率）。
-
-> 注意：即使有行政區資料，仍屬本站自選樣本；對外應寫「本站作答者中」，不能直接代表全體桃園市民。
+研究背景只收「與桃園的關係」與「主要生活行政區」的選填分類，不收姓名、電話、Email 或精確地址。

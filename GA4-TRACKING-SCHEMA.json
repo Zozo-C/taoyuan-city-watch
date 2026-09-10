@@ -1,7 +1,7 @@
 {
   "measurement_id": "G-NBDFBEEENQ",
   "versions": {
-    "tracking_version": "ga-v1.2",
+    "tracking_version": "ga-v1.3",
     "quiz_version": "v1",
     "content_version": "2026-09-v1",
     "research_context_version": "v1"
@@ -137,6 +137,11 @@
       "prefer_not",
       "not_applicable"
     ],
-    "note": "Optional result-page research background. Does not affect quiz scoring or result."
+    "note": "Optional pre-result research background after the 3 feeling questions. User can submit or skip; neither affects quiz_complete or quiz result.",
+    "research_background_skip": [
+      "response_id",
+      "quiz_version",
+      "research_context_version"
+    ]
   }
 }
