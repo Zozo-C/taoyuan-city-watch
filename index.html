@@ -1601,6 +1601,28 @@ body[data-route="issues"] .issues-entry-grid .dashboard-entry > .btn{
   gtag('js', new Date());
   gtag('config', 'G-NBDFBEEENQ', { send_page_view: false });
 </script>
+
+<style id="research-background-style">
+/* 結果頁選填研究背景：獨立區塊，不改原測驗流程 */
+.research-bg-card{margin-top:30px;padding:26px;border:1px solid #D8E2EA;border-radius:22px;background:#F7FAFC;box-shadow:0 10px 24px rgba(20,38,56,.035)}
+.research-bg-kicker{font-size:13px;font-weight:900;color:#536A7D;margin-bottom:8px}
+.research-bg-card h2{margin:0 0 8px;font-size:22px;line-height:1.45;color:#22313E}
+.research-bg-intro{margin:0;color:#607181;font-size:14px;line-height:1.75}
+.research-bg-fieldset{margin:22px 0 0;padding:0;border:0}
+.research-bg-fieldset legend{font-weight:900;color:#2B4051;margin-bottom:12px}
+.research-bg-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.research-bg-option{display:flex;align-items:flex-start;gap:10px;padding:13px 14px;border:1px solid #D8E2EA;border-radius:14px;background:#FFFFFF;color:#344B5E;cursor:pointer;line-height:1.55}
+.research-bg-option:has(input:checked){border-color:#6F8CA3;background:#F0F6FA;box-shadow:0 0 0 2px rgba(61,95,123,.08)}
+.research-bg-option input{margin-top:4px;accent-color:#3D5F7B}
+.research-bg-option input:disabled,.research-bg-district select:disabled{cursor:not-allowed}
+.research-bg-district{margin-top:18px}
+.research-bg-district label{display:block;font-weight:900;color:#2B4051;margin-bottom:9px}
+.research-bg-district small{display:block;margin-top:7px;color:#6A7C8A;line-height:1.6}
+.research-bg-district select{width:100%;max-width:420px;padding:12px 14px;border:1px solid #C9D7E1;border-radius:12px;background:#FFFFFF;color:#263B4C;font:inherit}
+.research-bg-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:22px}
+.research-bg-status{font-size:14px;color:#536A7D;font-weight:800}
+@media(max-width:640px){.research-bg-card{padding:20px}.research-bg-options{grid-template-columns:1fr}.research-bg-district select{max-width:none}}
+</style>
 <!-- GA4: G-NBDFBEEENQ 已啟用；SPA page_view、測驗最終答案與研究頁事件於下方統一送出。 -->
 </head>
 <body>
@@ -1673,7 +1695,7 @@ const map={
 
 const issueAppearances=qs.flat().reduce((acc,o)=>{const id=map[o];acc[id]=(acc[id]||0)+1;return acc;},{});
 
-let state={qi:0,sel:qs.map(()=>[]),candidates:[],confirmed:[],finalTop:[],feel:0,feelings:{},responseId:null,started:false,finalSnapshotSent:false};
+let state={qi:0,sel:qs.map(()=>[]),candidates:[],confirmed:[],finalTop:[],feel:0,feelings:{},responseId:null,started:false,finalSnapshotSent:false,researchBackground:{residency:'',district:'',submitted:false,viewed:false}};
 
 function home(){
 return `
@@ -1737,7 +1759,19 @@ const routeMeta={
 };
 issues.forEach(x=>{routeMeta[x.route]={title:`${x.title}｜桃園城市觀察`,group:'research',issue_id:x.id};});
 const feelingCodeMap={'明顯變好':'much_better','有一點變好':'slightly_better','差不多':'same','變差':'worse'};
-const TRACKING_VERSION='ga-v1.1';
+const RESEARCH_CONTEXT_VERSION='v1';
+const residencyOptions=[
+  ['resident','是，目前居住在桃園'],
+  ['active_connection','不是，但在桃園工作、就學或經常活動'],
+  ['low_connection','不是，與桃園關聯較少'],
+  ['prefer_not','不想回答']
+];
+const districtOptions=[
+  ['taoyuan','桃園區'],['zhongli','中壢區'],['pingzhen','平鎮區'],['bade','八德區'],['yangmei','楊梅區'],
+  ['luzhu','蘆竹區'],['daxi','大溪區'],['guishan','龜山區'],['dayuan','大園區'],['longtan','龍潭區'],
+  ['xinwu','新屋區'],['guanyin','觀音區'],['fuxing','復興區'],['multi_area','跨區／不固定'],['prefer_not','不想回答']
+];
+const TRACKING_VERSION='ga-v1.2';
 const QUIZ_VERSION='v1';
 const CONTENT_VERSION='2026-09-v1';
 let lastTrackedRoute=null;
@@ -1910,12 +1944,40 @@ function quiz(){
   }
   return result();
 }
+function researchBackgroundCard(){
+  const bg=state.researchBackground||{residency:'',district:'',submitted:false,viewed:false};
+  const needsDistrict=bg.residency==='resident'||bg.residency==='active_connection';
+  const locked=bg.submitted;
+  return `<section class="research-bg-card" data-research-background-card aria-labelledby="research-bg-title">
+    <div class="research-bg-kicker">選填｜研究背景</div>
+    <h2 id="research-bg-title">願意多告訴我一點你的桃園生活背景嗎？</h2>
+    <p class="research-bg-intro">以下為選填，不影響測驗結果。本站不要求姓名、電話或地址；你選擇的分類只用於彙整不同生活背景下的作答差異。</p>
+    <fieldset class="research-bg-fieldset">
+      <legend>你目前是否居住在桃園？</legend>
+      <div class="research-bg-options">${residencyOptions.map(([code,label])=>`<label class="research-bg-option"><input type="radio" name="research-residency" value="${code}" ${bg.residency===code?'checked':''} ${locked?'disabled':''}><span>${label}</span></label>`).join('')}</div>
+    </fieldset>
+    <div class="research-bg-district ${needsDistrict?'':'hidden'}" data-research-district-wrap>
+      <label for="researchDistrict">你主要生活的行政區是？</label>
+      <select id="researchDistrict" data-research-district ${locked?'disabled':''}>
+        <option value="">請選擇</option>
+        ${districtOptions.map(([code,label])=>`<option value="${code}" ${bg.district===code?'selected':''}>${label}</option>`).join('')}
+      </select>
+      <small>如果你不是居民，請選最常工作、就學或活動的區域；也可以選「跨區／不固定」或「不想回答」。</small>
+    </div>
+    <div class="research-bg-actions">
+      <button class="btn secondary" type="button" data-research-background-submit ${locked||!bg.residency||(needsDistrict&&!bg.district)?'disabled':''}>${locked?'已送出':'送出選填資料'}</button>
+      <span class="research-bg-status" data-research-background-status aria-live="polite">${locked?'已送出，謝謝你。':''}</span>
+    </div>
+  </section>`;
+}
+
 function result(){
   const items = state.finalTop.length ? state.finalTop : [];
   return `<section class="section"><div class="container"><div class="eyebrow">我的桃園｜結果</div><h1 class="h1">這 ${items.length} 類，是你自己最後留下來的城市優先事項。</h1><p class="lead">它們不分先後，也不是系統替你排出的名次。前面的題目只是幫你縮小範圍，最後的選擇是你自己做的。</p><div class="result-intro-note">接下來，可以直接看看：你的體感，和公開資料看到的城市變化是不是一致。</div>
   <div class="result-picks">${items.map(x=>{const z=issues.find(v=>v.id===x.id),f=state.feelings[x.id]||'未作答';return `<div class="result-pick"><div class="priority-mark">✓</div><div class="kicker">你的優先議題</div><h3 class="h3">${z.title}</h3><div class="feel">你的體感：${f}</div><div class="result-note">先保留你的感受，再看資料怎麼說。</div>${z.active?`<div style="margin-top:18px"><a class="btn primary" href="#${z.route}">看資料怎麼說</a></div>`:''}</div>`}).join('')}</div>
   <div class="callout"><strong>這不是候選人配對測驗。</strong><br>它只幫你確認自己真正優先在意的城市問題，再把政治判斷留給你自己。</div>
-  <div class="quiz-result-actions"><button class="btn secondary" data-restart>重新測一次</button><a class="btn ghost" href="#issues">直接看 13 類城市議題</a></div></div></section>`
+  <div class="quiz-result-actions"><button class="btn secondary" data-restart>重新測一次</button><a class="btn ghost" href="#issues">直接看 13 類城市議題</a></div>
+  ${researchBackgroundCard()}</div></section>`
 }
 
 function transport(){
@@ -5628,7 +5690,58 @@ const cb=document.querySelector('[data-confirm-back]');if(cb)cb.onclick=()=>{sta
 const cn=document.querySelector('[data-confirm-next]');if(cn)cn.onclick=()=>{buildFinalTop();trackQuizEvent('quiz_priority_selected',{issue_ids:state.finalTop.map(x=>x.id).join(','),issue_count:state.finalTop.length});state.feel=0;render()};
 document.querySelectorAll('[data-feel]').forEach(b=>b.onclick=()=>{const id=state.finalTop[state.feel].id;state.feelings[id]=b.dataset.feel;trackQuizEvent('quiz_feel_answer',{issue_id:id,feeling_code:feelingCodeMap[b.dataset.feel]||'unknown',feeling_label:b.dataset.feel});state.feel++;if(state.feel>=state.finalTop.length){emitQuizFinalSnapshot();location.hash='result';}else render()});
 const fb=document.querySelector('[data-feel-back]');if(fb)fb.onclick=()=>{if(state.feel>0){state.feel--;render();}else{state.finalTop=[];render();}};
-const rr=document.querySelector('[data-restart]');if(rr)rr.onclick=()=>{trackQuizEvent('quiz_restart',{previous_attempt_completed:state.finalSnapshotSent?'yes':'no'});state={qi:0,sel:qs.map(()=>[]),candidates:[],confirmed:[],finalTop:[],feel:0,feelings:{},responseId:null,started:false,finalSnapshotSent:false};location.hash='quiz';render()};
+const rr=document.querySelector('[data-restart]');if(rr)rr.onclick=()=>{trackQuizEvent('quiz_restart',{previous_attempt_completed:state.finalSnapshotSent?'yes':'no'});state={qi:0,sel:qs.map(()=>[]),candidates:[],confirmed:[],finalTop:[],feel:0,feelings:{},responseId:null,started:false,finalSnapshotSent:false,researchBackground:{residency:'',district:'',submitted:false,viewed:false}};location.hash='quiz';render()};
+const bgCard=document.querySelector('[data-research-background-card]');
+if(bgCard){
+  const bg=state.researchBackground;
+  const districtWrap=bgCard.querySelector('[data-research-district-wrap]');
+  const districtSelect=bgCard.querySelector('[data-research-district]');
+  const submit=bgCard.querySelector('[data-research-background-submit]');
+  const status=bgCard.querySelector('[data-research-background-status]');
+  const updateBackgroundUI=()=>{
+    const needsDistrict=bg.residency==='resident'||bg.residency==='active_connection';
+    districtWrap.classList.toggle('hidden',!needsDistrict);
+    if(!needsDistrict){bg.district='';districtSelect.value='';}
+    submit.disabled=bg.submitted||!bg.residency||(needsDistrict&&!bg.district);
+    if(!bg.submitted) status.textContent='';
+  };
+  bgCard.querySelectorAll('input[name="research-residency"]').forEach(input=>input.addEventListener('change',()=>{
+    if(bg.submitted)return;
+    bg.residency=input.value;
+    updateBackgroundUI();
+  }));
+  districtSelect?.addEventListener('change',()=>{
+    if(bg.submitted)return;
+    bg.district=districtSelect.value;
+    updateBackgroundUI();
+  });
+  submit?.addEventListener('click',()=>{
+    if(bg.submitted||!bg.residency)return;
+    const needsDistrict=bg.residency==='resident'||bg.residency==='active_connection';
+    if(needsDistrict&&!bg.district)return;
+    trackQuizEvent('research_background_submit',{
+      research_context_version:RESEARCH_CONTEXT_VERSION,
+      residency_status:bg.residency,
+      district_code:needsDistrict?bg.district:'not_applicable'
+    });
+    bg.submitted=true;
+    bgCard.querySelectorAll('input[name="research-residency"]').forEach(input=>input.disabled=true);
+    if(districtSelect) districtSelect.disabled=true;
+    submit.disabled=true;
+    submit.textContent='已送出';
+    status.textContent='已送出，謝謝你。';
+  });
+  if(!bg.viewed&&'IntersectionObserver' in window){
+    const bgObserver=new IntersectionObserver(entries=>{
+      if(!entries.some(entry=>entry.isIntersecting))return;
+      bg.viewed=true;
+      trackQuizEvent('research_background_view',{research_context_version:RESEARCH_CONTEXT_VERSION});
+      bgObserver.disconnect();
+    },{threshold:.25});
+    bgObserver.observe(bgCard);
+  }
+}
+
 document.querySelectorAll('.result-pick a[href^="#"]').forEach(a=>a.addEventListener('click',()=>trackQuizEvent('quiz_result_issue_click',{route:a.getAttribute('href').slice(1)})));
 document.querySelectorAll('.quiz-priority-chip').forEach(a=>a.addEventListener('click',()=>trackQuizEvent('quiz_priority_nav_click',{route:a.getAttribute('href').slice(1)})));
 document.querySelectorAll('.issue-explore-card').forEach(a=>a.addEventListener('click',()=>trackEvent('issue_page_click',{route:a.getAttribute('href').slice(1)})));

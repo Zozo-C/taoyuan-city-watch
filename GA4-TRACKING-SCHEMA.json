@@ -1,30 +1,142 @@
 {
   "measurement_id": "G-NBDFBEEENQ",
   "versions": {
-    "tracking_version": "ga-v1.1",
+    "tracking_version": "ga-v1.2",
     "quiz_version": "v1",
-    "content_version": "2026-09-v1"
+    "content_version": "2026-09-v1",
+    "research_context_version": "v1"
   },
   "spa_pageviews": {
     "event": "page_view",
-    "parameters": ["page_title", "page_location", "page_referrer", "page_route", "page_group", "issue_id", "tracking_version", "content_version"],
+    "parameters": [
+      "page_title",
+      "page_location",
+      "page_referrer",
+      "page_route",
+      "page_group",
+      "issue_id",
+      "tracking_version",
+      "content_version"
+    ],
     "utm_query_preserved_in_page_location": true,
     "research_event": "research_page_view",
-    "research_routes": ["urban", "culture", "economy", "care", "transport", "safety", "finance", "education", "environment", "health", "housing", "labor", "government"]
+    "research_routes": [
+      "urban",
+      "culture",
+      "economy",
+      "care",
+      "transport",
+      "safety",
+      "finance",
+      "education",
+      "environment",
+      "health",
+      "housing",
+      "labor",
+      "government"
+    ]
   },
   "research_engagement": {
-    "research_section_view": ["issue_id", "page_route", "section_id", "section_label", "response_id"],
-    "source_expand": ["page_route", "page_group", "issue_id"],
-    "source_click": ["page_route", "page_group", "issue_id", "source_domain", "source_url", "source_index", "source_label"]
+    "research_section_view": [
+      "issue_id",
+      "page_route",
+      "section_id",
+      "section_label",
+      "response_id"
+    ],
+    "source_expand": [
+      "page_route",
+      "page_group",
+      "issue_id"
+    ],
+    "source_click": [
+      "page_route",
+      "page_group",
+      "issue_id",
+      "source_domain",
+      "source_url",
+      "source_index",
+      "source_label"
+    ]
   },
   "quiz_flow": {
-    "quiz_restart": ["response_id", "quiz_version", "previous_attempt_completed"]
+    "quiz_restart": [
+      "response_id",
+      "quiz_version",
+      "previous_attempt_completed"
+    ]
   },
   "analysis_events": {
-    "quiz_answer_final": ["response_id", "quiz_version", "question_id", "question_index", "option_id", "option_label", "issue_id"],
-    "quiz_priority_final": ["response_id", "quiz_version", "issue_id", "issue_label", "priority_set_size"],
-    "quiz_feeling_final": ["response_id", "quiz_version", "issue_id", "issue_label", "feeling_code", "feeling_label"],
-    "quiz_complete": ["response_id", "quiz_version", "issue_ids", "issue_count", "selected_option_count"]
+    "quiz_answer_final": [
+      "response_id",
+      "quiz_version",
+      "question_id",
+      "question_index",
+      "option_id",
+      "option_label",
+      "issue_id"
+    ],
+    "quiz_priority_final": [
+      "response_id",
+      "quiz_version",
+      "issue_id",
+      "issue_label",
+      "priority_set_size"
+    ],
+    "quiz_feeling_final": [
+      "response_id",
+      "quiz_version",
+      "issue_id",
+      "issue_label",
+      "feeling_code",
+      "feeling_label"
+    ],
+    "quiz_complete": [
+      "response_id",
+      "quiz_version",
+      "issue_ids",
+      "issue_count",
+      "selected_option_count"
+    ]
   },
-  "response_id": "anonymous per-quiz-attempt id; do not register as GA custom dimension"
+  "response_id": "anonymous per-quiz-attempt id; do not register as GA custom dimension",
+  "optional_research_background": {
+    "research_background_view": [
+      "response_id",
+      "quiz_version",
+      "research_context_version"
+    ],
+    "research_background_submit": [
+      "response_id",
+      "quiz_version",
+      "research_context_version",
+      "residency_status",
+      "district_code"
+    ],
+    "residency_status_values": [
+      "resident",
+      "active_connection",
+      "low_connection",
+      "prefer_not"
+    ],
+    "district_code_values": [
+      "taoyuan",
+      "zhongli",
+      "pingzhen",
+      "bade",
+      "yangmei",
+      "luzhu",
+      "daxi",
+      "guishan",
+      "dayuan",
+      "longtan",
+      "xinwu",
+      "guanyin",
+      "fuxing",
+      "multi_area",
+      "prefer_not",
+      "not_applicable"
+    ],
+    "note": "Optional result-page research background. Does not affect quiz scoring or result."
+  }
 }

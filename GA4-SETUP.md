@@ -1,4 +1,4 @@
-# GA4 Tracking Final V1.1
+# GA4 Tracking Final V1.2
 
 Measurement ID: `G-NBDFBEEENQ`
 
@@ -53,7 +53,7 @@ Measurement ID: `G-NBDFBEEENQ`
 `response_id` 是每次測驗隨機產生的匿名 ID，不含姓名、Email、電話或其他個資。它用於 BigQuery 把同一份作答的事件接回來。
 
 ## 版本欄位
-- `tracking_version = ga-v1.1`：追蹤規格版本。
+- `tracking_version = ga-v1.2`：追蹤規格版本。
 - `quiz_version = v1`：測驗題目／mapping 版本。
 - `content_version = 2026-09-v1`：網站研究內容版本。
 
@@ -78,6 +78,9 @@ Measurement ID: `G-NBDFBEEENQ`
 - `quiz_version`
 - `content_version`
 - `tracking_version`
+- `residency_status`
+- `district_code`
+- `research_context_version`
 
 `page_referrer` 是 GA 標準頁面欄位，不需要另外建立自訂維度。
 
@@ -105,3 +108,22 @@ Measurement ID: `G-NBDFBEEENQ`
 
 ## BigQuery
 若要做完整交叉分析，請在 GA4 管理介面另外啟用 BigQuery Link。網站端已送出 `response_id` 和所需事件參數，啟用匯出後即可依 `response_id` 還原每一份匿名作答。
+
+## 6. 結果頁選填研究背景
+原本三階段測驗、結果與研究頁導流不變；只在結果頁最下方新增獨立選填卡片。
+
+- `research_background_view`：選填卡片真正進入畫面時送一次，用來計算選填回覆率。
+- `research_background_submit`：使用者主動按「送出選填資料」後才送。
+  - `residency_status`：`resident` / `active_connection` / `low_connection` / `prefer_not`
+  - `district_code`：13 個行政區、`multi_area`、`prefer_not`；若不需要回答行政區則為 `not_applicable`。
+  - `research_context_version = v1`
+- 事件會沿用同一份測驗的 `response_id`，因此 BigQuery 可與第一階段選項、最後 3 類、體感答案做匿名交叉分析。
+- 不蒐集姓名、電話、Email 或地址；行政區為使用者自願選擇的分類。
+
+### 可新增的分析問題
+- 桃園居民 vs 非居民，優先議題分布是否不同。
+- 不同行政區的交通、醫療、住宅等體感是否不同。
+- 各行政區最後選入 3 類的比例。
+- 選填卡片曝光人數 vs 實際送出人數（回覆率）。
+
+> 注意：即使有行政區資料，仍屬本站自選樣本；對外應寫「本站作答者中」，不能直接代表全體桃園市民。

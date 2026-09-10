@@ -20,3 +20,10 @@
 13. Preview 與 GA 都正常後再切 Production。
 
 更多 GA 設定見 `GA4-SETUP.md`。
+
+## V1.2 選填研究背景驗證
+完成一次測驗進結果頁後：
+1. 滑到「選填｜研究背景」，Realtime / DebugView 應看到 `research_background_view`。
+2. 選「是，目前居住在桃園」後，行政區選單才出現。
+3. 選一個行政區並送出，應看到 `research_background_submit`，參數至少有 `residency_status`、`district_code`、`research_context_version`。
+4. 選「與桃園關聯較少」或「不想回答」時，不要求行政區。
