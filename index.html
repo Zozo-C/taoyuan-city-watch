@@ -1599,9 +1599,9 @@ body[data-route="issues"] .issues-entry-grid .dashboard-entry > .btn{
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-NBDFBEEENQ');
+  gtag('config', 'G-NBDFBEEENQ', { send_page_view: false });
 </script>
-<!-- GA4: G-NBDFBEEENQ 已啟用；自訂事件追蹤沿用下方既有 trackEvent。 -->
+<!-- GA4: G-NBDFBEEENQ 已啟用；SPA page_view、測驗最終答案與研究頁事件於下方統一送出。 -->
 </head>
 <body>
 <header class="site-header">
@@ -1673,7 +1673,7 @@ const map={
 
 const issueAppearances=qs.flat().reduce((acc,o)=>{const id=map[o];acc[id]=(acc[id]||0)+1;return acc;},{});
 
-let state={qi:0,sel:qs.map(()=>[]),candidates:[],confirmed:[],finalTop:[],feel:0,feelings:{}};
+let state={qi:0,sel:qs.map(()=>[]),candidates:[],confirmed:[],finalTop:[],feel:0,feelings:{},responseId:null,started:false,finalSnapshotSent:false};
 
 function home(){
 return `
@@ -1727,12 +1727,144 @@ return `<section class="section"><div class="container">
 <div class="issues-explore-grid" id="issues-card-grid">${issues.map((x,i)=>`<a id="issue-card-${x.id}" href="${x.active?'#'+x.route:'#issues'}" class="issue-explore-card"><div><div class="issue-explore-top"><div class="issue-explore-icon"><i data-lucide="${x.icon}" aria-hidden="true"></i></div><div class="issue-explore-no">${String(i+1).padStart(2,'0')}</div></div><h2 class="issue-explore-title">${x.title}</h2><p class="issue-explore-question">${issueQuestions[x.id]||''}</p></div><div class="issue-explore-link"><span>查看研究</span><i data-lucide="arrow-right" aria-hidden="true"></i></div></a>`).join('')}</div>
 </div></section>`}
 
-function trackEvent(name, params={}){
-  if(typeof window.gtag==='function') window.gtag('event', name, params);
+const routeMeta={
+  home:{title:'桃園城市觀察｜首頁',group:'core'},
+  quiz:{title:'我的桃園｜測驗',group:'quiz'},
+  result:{title:'我的桃園｜結果',group:'quiz'},
+  issues:{title:'13 類城市議題｜桃園城市觀察',group:'core'},
+  dashboard:{title:'任期行動總覽｜桃園城市觀察',group:'core'},
+  method:{title:'研究方法｜桃園城市觀察',group:'core'}
+};
+issues.forEach(x=>{routeMeta[x.route]={title:`${x.title}｜桃園城市觀察`,group:'research',issue_id:x.id};});
+const feelingCodeMap={'明顯變好':'much_better','有一點變好':'slightly_better','差不多':'same','變差':'worse'};
+const TRACKING_VERSION='ga-v1.1';
+const QUIZ_VERSION='v1';
+const CONTENT_VERSION='2026-09-v1';
+let lastTrackedRoute=null;
+let lastVirtualPageLocation=document.referrer||'';
+let researchSectionObserver=null;
+let researchSectionSeen=new Set();
+let researchSectionRoute=null;
+
+function makeResponseId(){
+  if(window.crypto&&typeof window.crypto.randomUUID==='function') return window.crypto.randomUUID();
+  return `r_${Date.now().toString(36)}_${Math.random().toString(36).slice(2,12)}`;
 }
-function trackOnce(key,name,params={}){
-  try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,'1');}catch(e){}
-  trackEvent(name,params);
+function ensureResponseId(){
+  if(!state.responseId) state.responseId=makeResponseId();
+  return state.responseId;
+}
+function questionId(index){return `q${String(index+1).padStart(2,'0')}`;}
+function optionId(questionIndex, option){
+  const idx=qs[questionIndex].indexOf(option);
+  return `${questionId(questionIndex)}_o${String(Math.max(idx,0)+1).padStart(2,'0')}`;
+}
+function trackEvent(name, params={}){
+  if(typeof window.gtag==='function') window.gtag('event', name, {tracking_version:TRACKING_VERSION,content_version:CONTENT_VERSION,...params});
+}
+function trackQuizEvent(name, params={}){
+  trackEvent(name,{response_id:ensureResponseId(),quiz_version:QUIZ_VERSION,...params});
+}
+function virtualPageLocation(route){
+  const base=location.pathname.replace(/\/index\.html$/,'').replace(/\/$/,'');
+  return `${location.origin}${base}/${route}${location.search||''}`;
+}
+function trackVirtualPage(route){
+  if(lastTrackedRoute===route) return;
+  const meta=routeMeta[route]||{title:'桃園城市觀察',group:'other'};
+  const pageLocation=virtualPageLocation(route);
+  const pageReferrer=lastVirtualPageLocation||document.referrer||'';
+  lastTrackedRoute=route;
+  trackEvent('page_view',{
+    page_title:meta.title,
+    page_location:pageLocation,
+    page_referrer:pageReferrer,
+    page_route:route,
+    page_group:meta.group,
+    ...(meta.issue_id?{issue_id:meta.issue_id}:{})
+  });
+  if(meta.group==='research'){
+    researchSectionRoute=route;
+    researchSectionSeen=new Set();
+    const params={issue_id:meta.issue_id,page_route:route,page_title:meta.title,page_referrer:pageReferrer};
+    if(state.responseId) params.response_id=state.responseId;
+    trackEvent('research_page_view',params);
+  }else{
+    researchSectionRoute=null;
+    researchSectionSeen=new Set();
+  }
+  lastVirtualPageLocation=pageLocation;
+}
+function currentRoute(){return (location.hash||'#home').slice(1).split('/')[0];}
+function currentRouteMeta(){return routeMeta[currentRoute()]||{title:'桃園城市觀察',group:'other'};}
+function sectionLabel(el){
+  const label=el.querySelector('.k-side-title,.k-main-title,.num,h2,h3');
+  return (label?.textContent||el.id||'').replace(/\s+/g,' ').trim().slice(0,90);
+}
+function setupResearchSectionTracking(route){
+  if(researchSectionObserver){researchSectionObserver.disconnect();researchSectionObserver=null;}
+  const meta=routeMeta[route];
+  if(!meta||meta.group!=='research') return;
+  if(researchSectionRoute!==route){researchSectionRoute=route;researchSectionSeen=new Set();}
+  const sections=[...document.querySelectorAll('#app .k-section[id],#app section[id]')];
+  if(!sections.length||!('IntersectionObserver' in window)) return;
+  researchSectionObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(!entry.isIntersecting) return;
+      const id=entry.target.id;
+      if(!id||researchSectionSeen.has(id)) return;
+      researchSectionSeen.add(id);
+      const params={issue_id:meta.issue_id,page_route:route,section_id:id,section_label:sectionLabel(entry.target)};
+      if(state.responseId) params.response_id=state.responseId;
+      trackEvent('research_section_view',params);
+    });
+  },{root:null,rootMargin:'-18% 0px -68% 0px',threshold:0});
+  sections.forEach(section=>researchSectionObserver.observe(section));
+}
+function emitQuizFinalSnapshot(){
+  if(state.finalSnapshotSent) return;
+  state.finalSnapshotSent=true;
+  const responseId=ensureResponseId();
+  state.sel.forEach((selected,qi)=>{
+    selected.forEach(option=>{
+      trackEvent('quiz_answer_final',{
+        response_id:responseId,
+        quiz_version:QUIZ_VERSION,
+        question_id:questionId(qi),
+        question_index:qi+1,
+        option_id:optionId(qi,option),
+        option_label:option,
+        issue_id:map[option]||'unknown'
+      });
+    });
+  });
+  state.finalTop.forEach(x=>{
+    trackEvent('quiz_priority_final',{
+      response_id:responseId,
+      quiz_version:QUIZ_VERSION,
+      issue_id:x.id,
+      issue_label:x.title,
+      priority_set_size:state.finalTop.length
+    });
+  });
+  state.finalTop.forEach(x=>{
+    const feeling=state.feelings[x.id]||'未作答';
+    trackEvent('quiz_feeling_final',{
+      response_id:responseId,
+      quiz_version:QUIZ_VERSION,
+      issue_id:x.id,
+      issue_label:x.title,
+      feeling_code:feelingCodeMap[feeling]||'unanswered',
+      feeling_label:feeling
+    });
+  });
+  trackEvent('quiz_complete',{
+    response_id:responseId,
+    quiz_version:QUIZ_VERSION,
+    issue_ids:state.finalTop.map(x=>x.id).join(','),
+    issue_count:state.finalTop.length,
+    selected_option_count:state.sel.reduce((sum,a)=>sum+a.length,0)
+  });
 }
 function clearQuizDerived(){state.candidates=[];state.confirmed=[];state.finalTop=[];state.feel=0;state.feelings={};}
 function requiredConfirmCount(){return Math.min(3, Math.max(state.candidates.length, 0));}
@@ -1759,7 +1891,7 @@ function quiz(){
     <div class="options">${q.map(o=>`<button class="option ${selected.includes(o)?'selected':''}" data-option="${o}"><span class="dot"></span><span>${o}</span></button>`).join('')}</div>
     <div class="quiz-actions"><button class="btn ghost" data-qback ${state.qi===0?'disabled':''}>上一題</button><span class="small">已選 ${selected.length} / 2</span><button class="btn primary" data-qnext ${selected.length===0?'disabled':''}>下一題</button></div></section></div>`
   }
-  if(!state.candidates.length){calcCandidates();trackEvent('quiz_candidate_generated',{candidate_count:state.candidates.length});}
+  if(!state.candidates.length){calcCandidates();trackQuizEvent('quiz_candidate_generated',{candidate_count:state.candidates.length,candidate_issue_ids:state.candidates.map(x=>x.id).join(',')});}
   const needed = Math.min(3, state.candidates.length);
   if(state.confirmed.length!==needed || !state.finalTop.length){
     return `<div class="quiz-wrap"><div class="eyebrow">我的桃園｜第二階段</div><div class="progress"><span style="width:${((qs.length+1)/totalSteps)*100}%"></span></div><section class="quiz-card">
@@ -5467,7 +5599,8 @@ const parts=raw.split('/');
 const r=parts[0];
 const anchor=parts[1]||null;
 document.body.dataset.route=r;
-if(r==='quiz') trackOnce('ty_quiz_start','quiz_start');
+if(r==='quiz'&&!state.started){state.started=true;trackQuizEvent('quiz_start');}
+trackVirtualPage(r);
 let v;
 if(r==='home')v=home();else if(r==='quiz')v=quiz();else if(r==='result')v=result();else if(r==='issues')v=issueGrid();else if(r==='dashboard')v=dashboard();else if(r==='method')v=method();else if(r==='transport')v=transport();else if(r==='housing')v=housing();else if(r==='health')v=health();else if(r==='care')v=care();else if(r==='safety')v=safety();else if(r==='education')v=education();else if(r==='environment')v=environment();else if(r==='finance')v=finance();else if(r==='labor')v=labor();else if(r==='economy')v=economy();else if(r==='urban')v=urban();else if(r==='culture')v=culture();else if(r==='government')v=government();else v=home();
 const trail=priorityTrail(r);
@@ -5475,6 +5608,7 @@ document.body.dataset.quizContext=trail?'true':'false';
 document.getElementById('app').innerHTML=trail+v;
 if(window.lucide) lucide.createIcons({attrs:{'aria-hidden':'true'}});
 bind();
+setupResearchSectionTracking(r);
 if(anchor){
   requestAnimationFrame(()=>{
     const target=document.getElementById(anchor);
@@ -5487,17 +5621,19 @@ if(anchor){
 function bind(){
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go);
 document.querySelectorAll('[data-option]').forEach(b=>b.onclick=()=>{let a=state.sel[state.qi],o=b.dataset.option;if(a.includes(o))a.splice(a.indexOf(o),1);else if(a.length<2)a.push(o);clearQuizDerived();render()});
-const n=document.querySelector('[data-qnext]');if(n)n.onclick=()=>{trackEvent('quiz_question_submit',{question_index:state.qi+1,selected_count:state.sel[state.qi].length});if(state.qi===qs.length-1){trackEvent('quiz_stage1_complete',{question_count:qs.length});}state.qi++;render()};
+const n=document.querySelector('[data-qnext]');if(n)n.onclick=()=>{const selected=state.sel[state.qi];trackQuizEvent('quiz_question_submit',{question_id:questionId(state.qi),question_index:state.qi+1,selected_count:selected.length,selected_option_ids:selected.map(o=>optionId(state.qi,o)).join(','),selected_issue_ids:[...new Set(selected.map(o=>map[o]).filter(Boolean))].join(',')});if(state.qi===qs.length-1){trackQuizEvent('quiz_stage1_complete',{question_count:qs.length,selected_option_count:state.sel.reduce((sum,a)=>sum+a.length,0)});}state.qi++;render()};
 const p=document.querySelector('[data-qback]');if(p)p.onclick=()=>{if(state.qi>0)state.qi--;render()};
 document.querySelectorAll('[data-candidate]').forEach(b=>b.onclick=()=>{const id=b.dataset.candidate;const needed=Math.min(3,state.candidates.length);if(state.confirmed.includes(id))state.confirmed=state.confirmed.filter(x=>x!==id);else if(state.confirmed.length<needed)state.confirmed=[...state.confirmed,id];state.finalTop=[];render()});
 const cb=document.querySelector('[data-confirm-back]');if(cb)cb.onclick=()=>{state.qi=Math.max(qs.length-1,0);state.confirmed=[];state.finalTop=[];state.feel=0;state.feelings={};render()};
-const cn=document.querySelector('[data-confirm-next]');if(cn)cn.onclick=()=>{buildFinalTop();trackEvent('quiz_priority_selected',{issue_ids:state.finalTop.map(x=>x.id).join(','),issue_count:state.finalTop.length});state.feel=0;render()};
-document.querySelectorAll('[data-feel]').forEach(b=>b.onclick=()=>{const id=state.finalTop[state.feel].id;state.feelings[id]=b.dataset.feel;trackEvent('quiz_feel_answer',{issue_id:id,feeling:b.dataset.feel});state.feel++;if(state.feel>=state.finalTop.length){trackEvent('quiz_complete',{issue_ids:state.finalTop.map(x=>x.id).join(',')});location.hash='result';}else render()});
+const cn=document.querySelector('[data-confirm-next]');if(cn)cn.onclick=()=>{buildFinalTop();trackQuizEvent('quiz_priority_selected',{issue_ids:state.finalTop.map(x=>x.id).join(','),issue_count:state.finalTop.length});state.feel=0;render()};
+document.querySelectorAll('[data-feel]').forEach(b=>b.onclick=()=>{const id=state.finalTop[state.feel].id;state.feelings[id]=b.dataset.feel;trackQuizEvent('quiz_feel_answer',{issue_id:id,feeling_code:feelingCodeMap[b.dataset.feel]||'unknown',feeling_label:b.dataset.feel});state.feel++;if(state.feel>=state.finalTop.length){emitQuizFinalSnapshot();location.hash='result';}else render()});
 const fb=document.querySelector('[data-feel-back]');if(fb)fb.onclick=()=>{if(state.feel>0){state.feel--;render();}else{state.finalTop=[];render();}};
-const rr=document.querySelector('[data-restart]');if(rr)rr.onclick=()=>{state={qi:0,sel:qs.map(()=>[]),candidates:[],confirmed:[],finalTop:[],feel:0,feelings:{}};location.hash='quiz';render()};
-document.querySelectorAll('.result-pick a[href^="#"]').forEach(a=>a.addEventListener('click',()=>trackEvent('quiz_result_issue_click',{route:a.getAttribute('href').slice(1)})));
-document.querySelectorAll('.quiz-priority-chip').forEach(a=>a.addEventListener('click',()=>trackEvent('quiz_priority_nav_click',{route:a.getAttribute('href').slice(1)})));
+const rr=document.querySelector('[data-restart]');if(rr)rr.onclick=()=>{trackQuizEvent('quiz_restart',{previous_attempt_completed:state.finalSnapshotSent?'yes':'no'});state={qi:0,sel:qs.map(()=>[]),candidates:[],confirmed:[],finalTop:[],feel:0,feelings:{},responseId:null,started:false,finalSnapshotSent:false};location.hash='quiz';render()};
+document.querySelectorAll('.result-pick a[href^="#"]').forEach(a=>a.addEventListener('click',()=>trackQuizEvent('quiz_result_issue_click',{route:a.getAttribute('href').slice(1)})));
+document.querySelectorAll('.quiz-priority-chip').forEach(a=>a.addEventListener('click',()=>trackQuizEvent('quiz_priority_nav_click',{route:a.getAttribute('href').slice(1)})));
 document.querySelectorAll('.issue-explore-card').forEach(a=>a.addEventListener('click',()=>trackEvent('issue_page_click',{route:a.getAttribute('href').slice(1)})));
+document.querySelectorAll('details[class$="source-more"],details[class*="source-more "],details.site-source-more').forEach(d=>d.addEventListener('toggle',()=>{if(!d.open)return;const meta=currentRouteMeta();trackEvent('source_expand',{page_route:currentRoute(),page_group:meta.group,...(meta.issue_id?{issue_id:meta.issue_id}:{})});}));
+document.querySelectorAll('.site-source-list a,.j-source-list a,.d-source-list a,.f-source-list a,.h-source-list a,.env-source-list a,.fin-source-list a,.lab-source-list a,.eco-source-list a,.urb-source-list a,.pub-source-list a,.gov-source-list a').forEach((a,index)=>a.addEventListener('click',()=>{const meta=currentRouteMeta();let domain='';try{domain=new URL(a.href,location.href).hostname;}catch(e){}trackEvent('source_click',{page_route:currentRoute(),page_group:meta.group,...(meta.issue_id?{issue_id:meta.issue_id}:{}),source_domain:domain,source_url:a.href.slice(0,100),source_index:index+1,source_label:(a.childNodes[0]?.textContent||a.textContent||'').replace(/\s+/g,' ').trim().slice(0,90)});}));
 document.querySelectorAll('[data-jump-issue]').forEach(b=>b.onclick=()=>{const target=document.getElementById('issue-card-'+b.dataset.jumpIssue);if(!target)return;target.scrollIntoView({behavior:'smooth',block:'center'});target.classList.add('issue-flash');window.setTimeout(()=>target.classList.remove('issue-flash'),1400);});
 }
 window.addEventListener('hashchange',render);render();
