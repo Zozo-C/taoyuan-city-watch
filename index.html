@@ -1740,122 +1740,369 @@ body[data-route="issues"] .issues-entry-grid .dashboard-entry > .btn{
 </style>
 
 
-<!-- Mobile compact reading test v1.4.2: CSS only; scoped to K｜住宅 and E｜交通; no research content changes -->
-<style id="mobile-compact-test-v142">
+<!-- Mobile compact reading v1.4.3: CSS only; applied to all 13 research pages; no research content changes -->
+<style id="mobile-compact-all-research-v143">
 @media(max-width:640px){
-  /* 實機回饋：整體手機字級再收斂。僅調呈現，不改研究資料。 */
-  body[data-route="housing"],
-  body[data-route="transport"]{font-size:16px}
+  /* 已確認手機字級：套用至 13 個研究頁。只調呈現，不改研究資料。 */
+  body:is(
+    [data-route="urban"],[data-route="culture"],[data-route="economy"],[data-route="care"],
+    [data-route="transport"],[data-route="safety"],[data-route="finance"],[data-route="education"],
+    [data-route="environment"],[data-route="health"],[data-route="housing"],[data-route="labor"],
+    [data-route="government"]
+  ){font-size:16px}
 
   /* Header */
-  body[data-route="housing"] .site-header,
-  body[data-route="transport"] .site-header{height:58px;padding:0 12px;gap:10px}
-  body[data-route="housing"] .brand,
-  body[data-route="transport"] .brand{font-size:13px;gap:8px}
-  body[data-route="housing"] .brand-mark,
-  body[data-route="transport"] .brand-mark{width:32px;height:32px;border-radius:10px;font-size:15px}
-  body[data-route="housing"] .site-header>.btn,
-  body[data-route="transport"] .site-header>.btn{font-size:14px;padding:10px 16px}
-  body[data-route="housing"] .mobile,
-  body[data-route="transport"] .mobile{width:38px;height:38px;font-size:16px}
+  body:is(
+    [data-route="urban"],[data-route="culture"],[data-route="economy"],[data-route="care"],
+    [data-route="transport"],[data-route="safety"],[data-route="finance"],[data-route="education"],
+    [data-route="environment"],[data-route="health"],[data-route="housing"],[data-route="labor"],
+    [data-route="government"]
+  ) .site-header{height:58px;padding:0 12px;gap:10px}
+  body:is(
+    [data-route="urban"],[data-route="culture"],[data-route="economy"],[data-route="care"],
+    [data-route="transport"],[data-route="safety"],[data-route="finance"],[data-route="education"],
+    [data-route="environment"],[data-route="health"],[data-route="housing"],[data-route="labor"],
+    [data-route="government"]
+  ) .brand{font-size:13px;gap:8px}
+  body:is(
+    [data-route="urban"],[data-route="culture"],[data-route="economy"],[data-route="care"],
+    [data-route="transport"],[data-route="safety"],[data-route="finance"],[data-route="education"],
+    [data-route="environment"],[data-route="health"],[data-route="housing"],[data-route="labor"],
+    [data-route="government"]
+  ) .brand-mark{width:32px;height:32px;border-radius:10px;font-size:15px}
+  body:is(
+    [data-route="urban"],[data-route="culture"],[data-route="economy"],[data-route="care"],
+    [data-route="transport"],[data-route="safety"],[data-route="finance"],[data-route="education"],
+    [data-route="environment"],[data-route="health"],[data-route="housing"],[data-route="labor"],
+    [data-route="government"]
+  ) .site-header>.btn{font-size:14px;padding:10px 16px}
+  body:is(
+    [data-route="urban"],[data-route="culture"],[data-route="economy"],[data-route="care"],
+    [data-route="transport"],[data-route="safety"],[data-route="finance"],[data-route="education"],
+    [data-route="environment"],[data-route="health"],[data-route="housing"],[data-route="labor"],
+    [data-route="government"]
+  ) .mobile{width:38px;height:38px;font-size:16px}
 
   /* Secondary sticky nav */
-  body[data-route="housing"] .k-subnav,
-  body[data-route="transport"] .k-subnav{top:58px}
-  body[data-route="housing"] .k-subnav .inner,
-  body[data-route="transport"] .k-subnav .inner{gap:16px;padding:11px 0}
-  body[data-route="housing"] .k-subnav a,
-  body[data-route="transport"] .k-subnav a{font-size:13px}
+  .k-subnav{top:58px}
+  .k-subnav .inner{gap:16px;padding:11px 0}
+  .k-subnav a{font-size:13px}
 
-  /* Hero / section heading scale */
-  body[data-route="housing"] .k-hero,
-  body[data-route="transport"] .k-hero{padding:34px 0 22px}
-  body[data-route="housing"] .k-title,
-  body[data-route="transport"] .k-title{font-size:27px;line-height:1.2;margin-bottom:10px}
-  body[data-route="housing"] .k-subtitle,
-  body[data-route="transport"] .k-subtitle{font-size:15.5px;line-height:1.68}
-  body[data-route="housing"] .k-main-title,
-  body[data-route="transport"] .k-main-title{font-size:22px;line-height:1.42}
-  body[data-route="housing"] .k-main-note,
-  body[data-route="transport"] .k-main-note{font-size:15px;line-height:1.72}
-  body[data-route="housing"] .k-side-title,
-  body[data-route="transport"] .k-side-title{font-size:18px;line-height:1.45}
-  body[data-route="housing"] .k-side-no,
-  body[data-route="transport"] .k-side-no,
-  body[data-route="housing"] .k-side-note,
-  body[data-route="transport"] .k-side-note{font-size:13px}
-  body[data-route="housing"] .k-section,
-  body[data-route="transport"] .k-section{padding:34px 0}
-  body[data-route="housing"] .k-section-head,
-  body[data-route="transport"] .k-section-head{margin-bottom:18px;gap:10px}
+  /* Shared research-page scale */
+  .k-hero{padding:34px 0 22px}
+  .k-title{font-size:27px;line-height:1.2;margin-bottom:10px}
+  .k-subtitle{font-size:15.5px;line-height:1.68}
+  .k-main-title{font-size:22px;line-height:1.42}
+  .k-main-note{font-size:15px;line-height:1.72}
+  .k-side-title{font-size:18px;line-height:1.45}
+  .k-side-no,.k-side-note{font-size:13px}
+  .k-section{padding:34px 0}
+  .k-section-head{margin-bottom:18px;gap:10px}
 
-  /* Main reading text */
-  body[data-route="housing"] .k-answer,
-  body[data-route="transport"] .k-answer{padding:16px;border-radius:17px}
-  body[data-route="housing"] .k-answer strong,
-  body[data-route="transport"] .k-answer strong{font-size:16.5px;line-height:1.7}
-  body[data-route="housing"] .k-answer small,
-  body[data-route="transport"] .k-answer small,
-  body[data-route="housing"] .k-answer-meta,
-  body[data-route="transport"] .k-answer-meta{font-size:12.5px}
-  body[data-route="housing"] .k-card,
-  body[data-route="transport"] .k-card,
-  body[data-route="housing"] .k-chart-card,
-  body[data-route="transport"] .k-chart-card{padding:16px;border-radius:16px}
-  body[data-route="housing"] .k-card p,
-  body[data-route="transport"] .k-card p,
-  body[data-route="housing"] .k-card li,
-  body[data-route="transport"] .k-card li,
-  body[data-route="housing"] .k-chart-card p,
-  body[data-route="transport"] .k-chart-card p,
-  body[data-route="housing"] .k-period-card p,
-  body[data-route="transport"] .k-period-card p,
-  body[data-route="housing"] .k-period-card li,
-  body[data-route="transport"] .k-period-card li{font-size:15px;line-height:1.72}
+  .k-answer{padding:16px;border-radius:17px}
+  .k-answer strong{font-size:16.5px;line-height:1.7}
+  .k-answer small,.k-answer-meta{font-size:12.5px}
+  .k-card,.k-chart-card{padding:16px;border-radius:16px}
+  .k-card p,.k-card li,.k-chart-card p,.k-period-card p,.k-period-card li{font-size:15px;line-height:1.72}
 
-  /* Summary numbers */
-  body[data-route="housing"] .k-stat-grid,
-  body[data-route="transport"] .k-stat-grid{gap:8px;padding-bottom:20px}
-  body[data-route="housing"] .k-stat,
-  body[data-route="transport"] .k-stat{padding:13px 12px;border-radius:14px}
-  body[data-route="housing"] .k-stat small,
-  body[data-route="transport"] .k-stat small{font-size:12.5px}
-  body[data-route="housing"] .k-stat strong,
-  body[data-route="transport"] .k-stat strong{font-size:18px;margin-top:5px}
-  body[data-route="housing"] .k-chart-head strong,
-  body[data-route="transport"] .k-chart-head strong{font-size:18px;line-height:1.48}
-  body[data-route="housing"] .k-kicker,
-  body[data-route="transport"] .k-kicker{font-size:12.5px}
-  body[data-route="housing"] .k-big-num,
-  body[data-route="transport"] .k-big-num{font-size:28px}
-  body[data-route="housing"] .k-dark-stat strong,
-  body[data-route="transport"] .k-dark-stat strong{font-size:34px}
-  body[data-route="housing"] .k-control .level,
-  body[data-route="transport"] .k-control .level{font-size:34px}
+  .k-stat-grid{gap:8px;padding-bottom:20px}
+  .k-stat{padding:13px 12px;border-radius:14px}
+  .k-stat small{font-size:12.5px}
+  .k-stat strong{font-size:18px;margin-top:5px}
+  .k-chart-head strong{font-size:18px;line-height:1.48}
+  .k-kicker{font-size:12.5px}
+  .k-big-num{font-size:28px}
+  .k-dark-stat strong,.k-control .level{font-size:34px}
 
-  /* Period / comparison cards */
-  body[data-route="housing"] .k-periods,
-  body[data-route="transport"] .k-periods{margin-top:20px}
-  body[data-route="housing"] .k-period,
-  body[data-route="transport"] .k-period{font-size:14px;padding:10px 8px}
-  body[data-route="housing"] .k-period-card,
-  body[data-route="transport"] .k-period-card{padding:16px;border-radius:16px}
-  body[data-route="housing"] .k-period-card h3,
-  body[data-route="transport"] .k-period-card h3{font-size:19px}
-  body[data-route="housing"] .k-period-card .role,
-  body[data-route="transport"] .k-period-card .role{font-size:15.5px;margin:16px 0 9px}
-  body[data-route="housing"] .k-highlight,
-  body[data-route="transport"] .k-highlight,
-  body[data-route="housing"] .k-question,
-  body[data-route="transport"] .k-question{font-size:15px;padding:13px 14px}
+  .k-periods{margin-top:20px}
+  .k-period{font-size:14px;padding:10px 8px}
+  .k-period-card{padding:16px;border-radius:16px}
+  .k-period-card h3{font-size:19px}
+  .k-period-card .role{font-size:15.5px;margin:16px 0 9px}
+  .k-highlight,.k-question{font-size:15px;padding:13px 14px}
 
-  /* End conclusion */
-  body[data-route="housing"] .k-final,
-  body[data-route="transport"] .k-final{padding:58px 0}
-  body[data-route="housing"] .k-final h2,
-  body[data-route="transport"] .k-final h2{font-size:30px;line-height:1.2;margin:18px 0 26px}
-  body[data-route="housing"] .k-final p,
-  body[data-route="transport"] .k-final p{font-size:16px;line-height:1.78}
+  .k-final{padding:58px 0}
+  .k-final h2{font-size:30px;line-height:1.2;margin:18px 0 26px}
+  .k-final p{font-size:16px;line-height:1.78}
+
+  /* Route-specific research components: keep the same compact visual hierarchy. */
+  :is(.j-life-card,.d-life-card,.f-card,.h-card,.env-card,.fin-card,.lab-card,.eco-card,.urb-card,.pub-card,.gov-card,
+      .j-project,.j-news,.j-reading,.d-time-card,.d-case,.d-reading,.d-protect-step,.d-evidence,.d-audit,
+      .f-break,.f-year,.f-scam,.f-read,.h-step,.h-warning,.h-case,.h-support,.h-news-card,.h-read,
+      .env-year,.env-case,.env-warning,.env-read,.fin-year,.fin-case,.fin-warning,.fin-read,
+      .lab-year,.lab-case,.lab-warning,.lab-read,.eco-year,.eco-case,.eco-warning,.eco-read,
+      .urb-year,.urb-case,.urb-warning,.urb-read,.pub-year,.pub-case,.pub-warning,.pub-read,
+      .gov-year,.gov-case,.gov-warning,.gov-read){padding:16px}
+
+  :is(.j-life-card .q,.d-life-card .q,.f-card .q,.h-card .q,.env-card .q,.fin-card .q,.lab-card .q,.eco-card .q,.urb-card .q,.pub-card .q,.gov-card .q){font-size:18px;line-height:1.45}
+  :is(.j-project-title,.d-evidence h3,.h-news-card strong){font-size:18px;line-height:1.45}
+  :is(.j-data-point strong,.d-time-card strong,.f-year strong,.f-scam strong,.h-step strong,.h-support strong,
+      .env-year strong,.fin-year strong,.lab-year strong,.eco-year strong,.urb-year strong,.pub-year strong,.gov-year strong){font-size:20px}
+  :is(.j-gap-dark strong,.d-gap-dark strong,.d-case .big,.h-case .big,.env-case .big,.fin-case .big,.lab-case .big,
+      .eco-case .big,.urb-case .big,.pub-case .big,.gov-case .big){font-size:30px;line-height:1.08}
+  :is(.j-reading .neq,.d-reading .neq,.f-read .neq,.h-read .neq,.env-read .neq,.fin-read .neq,.lab-read .neq,
+      .eco-read .neq,.urb-read .neq,.pub-read .neq,.gov-read .neq){font-size:20px}
+  :is(.d-audit strong,.h-warning strong,.env-warning strong,.fin-warning strong,.lab-warning strong,.eco-warning strong,
+      .urb-warning strong,.pub-warning strong,.gov-warning strong){font-size:19px;line-height:1.45}
+  :is(.d-protect-step strong){font-size:18px}
+  :is(.j-range span,.d-range span,.f-range span,.h-range span,.env-range span,.fin-range span,.lab-range span,
+      .eco-range span,.urb-range span,.pub-range span,.gov-range span){font-size:13px;padding:7px 10px}
+
+  :is(.j-fact,.d-fact,.f-fact,.h-fact,.env-fact,.fin-fact,.lab-fact,.eco-fact,.urb-fact,.pub-fact,.gov-fact,
+      .j-attrib-row,.d-attrib-row,.f-attrib-row,.h-attrib-row,.env-attrib-row,.fin-attrib-row,.lab-attrib-row,
+      .eco-attrib-row,.urb-attrib-row,.pub-attrib-row,.gov-attrib-row){font-size:14.5px;line-height:1.68}
+
+  :is(.j-source-list a,.d-source-list a,.f-source-list a,.h-source-list a,.env-source-list a,.fin-source-list a,
+      .lab-source-list a,.eco-source-list a,.urb-source-list a,.pub-source-list a,.gov-source-list a){padding:12px 14px}
+  :is(.j-source-list small,.d-source-list small,.f-source-list small,.h-source-list small,.env-source-list small,
+      .fin-source-list small,.lab-source-list small,.eco-source-list small,.urb-source-list small,.pub-source-list small,
+      .gov-source-list small){font-size:13px;line-height:1.6}
+}
+</style>
+
+
+
+<!-- V1.5 全站閱讀密度統一：首頁／測驗／結果／13 類入口／研究方法／Dashboard／13 研究頁／桌機＋手機。CSS only；不改研究資料與測驗邏輯。 -->
+<style id="site-compact-v150">
+/* =========================
+   Desktop / shared scale
+   ========================= */
+body{font-size:16px;line-height:1.72}
+p,li{line-height:1.74}
+.site-header{height:64px;gap:18px;padding:0 max(24px,calc((100vw - var(--max))/2))}
+.brand{font-size:14px;gap:10px}
+.brand-mark{width:34px;height:34px;border-radius:11px}
+.nav{gap:24px}.nav a{font-size:14px}
+.btn{padding:11px 18px;font-size:14px}
+.container{width:min(var(--max),calc(100% - 52px))}
+.section{padding:68px 0}
+.hero{padding:66px 0 54px}
+.display{font-size:clamp(44px,5vw,64px);line-height:1.1}
+.h1{font-size:clamp(30px,3.5vw,44px);line-height:1.18}
+.h2{font-size:clamp(26px,3vw,38px);line-height:1.22}
+.h3{font-size:18px;line-height:1.42}
+.lead{font-size:clamp(16px,1.45vw,19px);line-height:1.7}
+.eyebrow{font-size:13px;line-height:1.45;margin-bottom:13px}
+.card{padding:24px}
+.footer{width:min(var(--max),calc(100% - 52px));font-size:13.5px;line-height:1.68;padding:30px 0 46px}
+.footer strong{margin-bottom:7px}
+
+.issue-subnav{top:64px}
+.issue-subnav .inner{padding:8px 0;gap:6px}
+.issue-subnav a{font-size:12.5px;padding:7px 10px}
+.quiz-priority-trail{top:64px}
+.quiz-priority-trail .inner{min-height:52px}
+.quiz-priority-chip,.quiz-priority-label,.quiz-priority-back{font-size:12.5px}
+
+/* Home */
+.home-hero{min-height:500px}
+.home-hero .container{padding-top:62px;padding-bottom:62px}
+.home-hero-copy{max-width:720px}
+.home-hero .lead{font-size:18px;line-height:1.68}
+.home-handnote{font-size:15px;top:76px}
+.home-fact{padding:22px 24px}
+.home-fact .icon{font-size:26px;margin-bottom:5px}
+.home-fact strong{font-size:16px}
+.home-fact span{font-size:12.5px}
+.home-section{padding:58px 0}
+.home-section .h2{font-size:clamp(26px,2.6vw,38px)}
+.home-research-split{gap:52px}
+.home-question-band{padding:46px 0}
+.home-stagnation-grid{gap:13px;margin-top:22px}
+.home-stagnation{padding:19px}
+.home-stagnation .no{font-size:24px;margin-bottom:7px}
+.home-stagnation h3{font-size:17px}
+.home-stagnation p{font-size:15px;line-height:1.65}
+.home-topic-intro{margin-bottom:20px}
+.home-topic-card{min-height:104px;padding:12px 7px}
+.home-level-grid{gap:15px;margin-top:22px}
+.home-level{padding:21px}
+.home-level .level-no{width:32px;height:32px;margin-bottom:12px}
+.home-level h3{font-size:18px}
+.home-level p{font-size:15px;line-height:1.68}
+.home-periods{margin-top:22px}.home-period{padding:13px}
+.home-closing{min-height:148px}.home-closing strong{font-size:26px;line-height:1.55}
+
+/* Quiz + result */
+.quiz-wrap{width:min(820px,calc(100% - 40px));padding:44px 0 70px}
+.progress{margin:15px 0 28px}
+.quiz-card{padding:28px;border-radius:22px}
+.options{gap:11px;margin-top:20px}
+.option{padding:14px 15px;min-height:78px;font-size:15.5px}
+.quiz-actions{margin-top:20px}
+.small{font-size:13px}
+.pick-grid{gap:14px;margin-top:22px}
+.pick-card{min-height:150px;padding:18px 52px 18px 18px;border-radius:18px}
+.pick-title{font-size:19px}
+.pick-meta,.mini-badge{font-size:12.5px}
+.quiz-confirm-hint{font-size:13.5px;line-height:1.58;padding:12px 14px}
+.result-picks{gap:14px;margin-top:24px}
+.result-pick{padding:20px;border-radius:18px}
+.result-pick .priority-mark{width:34px;height:34px;margin-bottom:12px}
+.result-pick .result-note,.result-intro-note{font-size:13.5px}
+.research-bg-card{padding:22px;border-radius:18px}
+.research-bg-card h2{font-size:20px}
+.research-bg-intro{font-size:13.5px}
+.research-bg-fieldset{margin-top:18px}
+.research-bg-option{font-size:14px;padding:11px 12px}
+.research-bg-actions{margin-top:18px}
+
+/* 13-category entry */
+body[data-route="issues"] .section{padding-top:52px}
+body[data-route="issues"] .issues-guide{font-size:14px;line-height:1.7}
+body[data-route="issues"] .issues-explore-grid{gap:15px;margin-top:28px}
+body[data-route="issues"] .issue-explore-card{min-height:210px;padding:19px;border-radius:18px}
+body[data-route="issues"] .issue-explore-icon{width:43px;height:43px;border-radius:12px}
+body[data-route="issues"] .issue-explore-title{font-size:19px;margin:16px 0 6px}
+body[data-route="issues"] .issue-explore-question{font-size:14px;line-height:1.68}
+body[data-route="issues"] .issue-explore-link{font-size:12.5px;margin-top:17px;padding-top:13px}
+body[data-route="issues"] .issues-start-panel{padding:22px}
+body[data-route="issues"] .issues-start-panel h2{font-size:20px}
+body[data-route="issues"] .issues-start-panel p{font-size:14px;line-height:1.68}
+body[data-route="issues"] .dashboard-entry strong{font-size:15px}
+body[data-route="issues"] .dashboard-entry p{font-size:12.5px;line-height:1.6}
+
+/* Method */
+.method{grid-template-columns:48px 1fr;gap:15px;padding:16px 0}
+.method-no{width:38px;height:38px;border-radius:11px;font-size:14px}
+.method-deep{margin-top:42px;padding-top:28px}
+.method-deep-head{gap:38px}
+.method-accordion summary{font-size:17px;padding:16px 42px 16px 0}
+.method-answer{font-size:15px;line-height:1.72;padding-bottom:18px}
+.method-ai{margin-top:18px}.method-ai summary{font-size:15px;padding-top:14px;padding-bottom:14px}
+
+/* Dashboard (core page, kept consistent although research content is untouched) */
+.term-dash .dash-section{margin-top:34px}
+.term-dash .dash-section-head h2{font-size:22px}
+.term-dash .dash-section-head p,.term-dash .dash-note p{font-size:13px;line-height:1.65}
+.term-dash .dash-actions{margin-top:22px}
+
+/* 13 research pages — desktop compact scale */
+.k-wrap,.k-subnav .inner{width:min(1240px,calc(100% - 52px))}
+.k-hero{padding:56px 0 30px}
+.k-hero-grid{gap:42px}
+.k-kicker{font-size:13px;margin-bottom:13px}
+.k-title{font-size:clamp(38px,4.2vw,54px);line-height:1.12;margin-bottom:14px}
+.k-subtitle{font-size:17px;line-height:1.7}
+.k-answer{padding:22px;border-radius:19px}
+.k-answer small{font-size:13px;margin-bottom:10px}
+.k-answer strong{font-size:19px;line-height:1.62}
+.k-answer-meta{font-size:13px;margin-top:14px}
+.k-stat-grid{gap:12px;padding-bottom:30px}
+.k-stat{padding:18px;border-radius:15px}
+.k-stat strong{font-size:22px;margin-top:7px}
+.k-section{padding:58px 0}
+.k-section-head{grid-template-columns:220px 1fr;gap:48px;margin-bottom:26px}
+.k-side-no,.k-side-note{font-size:13px}
+.k-side-title{font-size:22px;margin-top:7px}
+.k-main-title{font-size:clamp(27px,2.8vw,40px);line-height:1.3}
+.k-main-note{font-size:16.5px;line-height:1.72;margin-top:9px}
+.k-card{padding:22px;border-radius:18px}
+.k-chart-card{padding:22px;border-radius:18px}
+.k-chart-head strong{font-size:21px}
+.k-big-num{font-size:35px}
+.k-periods{margin-top:34px}
+.k-highlight,.k-question{padding:15px 17px;font-size:15.5px}
+.k-dark-stat{padding:26px;border-radius:18px}.k-dark-stat strong{font-size:44px}
+.k-bars{padding:22px;border-radius:18px}
+.k-control{margin-top:24px;border-radius:18px}.k-control>div{padding:24px}.k-control .level{font-size:50px}
+.k-supply-pair{margin-top:24px}.k-supply{padding:22px;border-radius:18px}.k-supply strong{font-size:34px}
+.k-pipeline{margin-top:14px}.k-pipe-row{padding:16px;gap:18px}.k-pipe-title{font-size:16px}.k-pipe-count{font-size:25px}
+.k-footnote{padding:18px}
+.k-period-card-grid{gap:13px;margin-top:22px}.k-period-card{padding:19px;border-radius:17px}.k-period-card h3{font-size:21px}.k-period-card .role{font-size:16px;margin:16px 0 9px}
+.k-score-top{margin-top:21px}.k-score{padding:16px}.k-score strong{font-size:23px;margin:11px 0 3px}
+.k-cell{padding:13px}.k-cell strong{font-size:20px}
+.k-final{padding:76px 0;max-width:820px}.k-final h2{font-size:clamp(34px,4.2vw,50px);margin:20px 0 30px}.k-final p{font-size:18px;line-height:1.78}
+.k-subnav{top:64px}.k-subnav .inner{gap:20px;padding:12px 0}.k-subnav a{font-size:13px}
+
+/* Route-specific research cards: keep hierarchy compact on desktop too */
+:is(.j-life-card .q,.d-life-card .q,.f-card .q,.h-card .q,.env-card .q,.fin-card .q,.lab-card .q,.eco-card .q,.urb-card .q,.pub-card .q,.gov-card .q){font-size:19px}
+:is(.j-data-point strong,.d-time-card strong,.f-year strong,.f-scam strong,.h-step strong,.h-support strong,.env-year strong,.fin-year strong,.lab-year strong,.eco-year strong,.urb-year strong,.pub-year strong,.gov-year strong){font-size:25px}
+:is(.j-gap-dark strong,.d-gap-dark strong,.d-case .big,.h-case .big,.env-case .big,.fin-case .big,.lab-case .big,.eco-case .big,.urb-case .big,.pub-case .big,.gov-case .big){font-size:40px}
+:is(.j-reading .neq,.d-reading .neq,.f-read .neq,.h-read .neq,.env-read .neq,.fin-read .neq,.lab-read .neq,.eco-read .neq,.urb-read .neq,.pub-read .neq,.gov-read .neq){font-size:22px}
+
+/* =========================
+   Mobile — confirmed compact direction
+   ========================= */
+@media(max-width:640px){
+  body{font-size:16px;line-height:1.68}
+  p,li{line-height:1.7}
+  .site-header{height:58px;padding:0 12px;gap:9px}
+  .brand{font-size:13px;gap:8px}.brand-mark{width:32px;height:32px;border-radius:10px;font-size:15px}
+  .site-header>.btn{font-size:14px;padding:9px 14px}.mobile{width:38px;height:38px}
+  .container,.quiz-wrap,.footer{width:calc(100% - 28px)}
+  .section{padding:38px 0}.hero{padding:34px 0 30px}
+  .display{font-size:32px;line-height:1.16;letter-spacing:-.035em}
+  .h1{font-size:27px;line-height:1.22}.h2{font-size:23px;line-height:1.3}.h3{font-size:17px}
+  .lead{font-size:15px;line-height:1.68}
+  .eyebrow{font-size:12.5px;margin-bottom:10px}
+  .btn{font-size:14px;padding:10px 14px}
+  .footer{font-size:13px;padding:24px 0 36px}
+
+  .issue-subnav{top:58px}.issue-subnav .inner{padding:7px 0}.issue-subnav a{font-size:12px;padding:6px 9px}
+  .quiz-priority-trail{top:58px}.quiz-priority-trail .inner{min-height:52px}.quiz-priority-chip,.quiz-priority-back{font-size:12px;padding:8px 10px}
+
+  /* Home mobile */
+  .home-hero{min-height:auto;background-position:62% center}
+  .home-hero .container{padding-top:38px;padding-bottom:38px}
+  .home-hero .lead{font-size:15px;line-height:1.66}
+  .home-fact{padding:15px 18px}.home-fact .icon{font-size:21px}.home-fact strong{font-size:15px}.home-fact span{font-size:12px}
+  .home-section{padding:36px 0}.home-section .h2{font-size:23px}
+  .home-research-split{gap:20px}.home-question-band{padding:34px 0}
+  .home-stagnation-grid{gap:10px;margin-top:17px}.home-stagnation{padding:15px;border-radius:15px}.home-stagnation .no{font-size:21px}.home-stagnation h3{font-size:16px}.home-stagnation p{font-size:14px}
+  .home-topic-intro{gap:10px;margin-bottom:16px}.home-topic-card{min-height:90px;padding:10px 6px}.home-topic-card .topic-icon{margin-bottom:4px}.home-topic-card .topic-name{font-size:11.5px}
+  .home-level-grid{gap:10px;margin-top:16px}.home-level{padding:16px;border-radius:15px}.home-level .level-no{width:29px;height:29px;margin-bottom:9px}.home-level h3{font-size:16px}.home-level p{font-size:14px}
+  .home-periods{gap:9px;margin-top:16px}.home-period{padding:11px;font-size:14px}.home-closing{min-height:120px}.home-closing strong{font-size:21px}
+
+  /* Quiz + result mobile */
+  .quiz-wrap{padding:28px 0 48px}
+  .progress{height:6px;margin:12px 0 20px}
+  .quiz-card{padding:18px;border-radius:18px}
+  .options{gap:9px;margin-top:16px}
+  .option{min-height:64px;padding:12px 13px;font-size:15px;border-radius:13px}
+  .quiz-actions{margin-top:16px;gap:8px}
+  .pick-grid{gap:10px;margin-top:16px}.pick-card{min-height:88px;padding:15px 48px 15px 15px;border-radius:15px}.pick-title{font-size:17px}.pick-meta,.mini-badge{font-size:11.5px}.pick-card p{font-size:13px;line-height:1.55}
+  .quiz-confirm-hint{font-size:12.5px;padding:11px 12px}
+  .result-picks{gap:10px;margin-top:18px}.result-pick{padding:16px;border-radius:15px}.result-pick .priority-mark{width:30px;height:30px}.result-pick .kicker,.result-pick .feel{font-size:11.5px}.result-pick .result-note,.result-intro-note{font-size:12.5px}
+  .research-bg-card{margin-top:20px;padding:16px;border-radius:16px}.research-bg-card h2{font-size:18px}.research-bg-intro{font-size:12.5px}.research-bg-fieldset legend{font-size:14px}.research-bg-option{font-size:13.5px;padding:10px 11px}.research-bg-actions{gap:9px;margin-top:15px}
+
+  /* 13-category entry mobile */
+  body[data-route="issues"] .section{padding-top:34px}
+  body[data-route="issues"] .issues-start-panel{padding:16px;border-radius:16px}
+  body[data-route="issues"] .issues-start-panel h2{font-size:18px}
+  body[data-route="issues"] .issues-start-panel p{font-size:13px}
+  body[data-route="issues"] .issues-explore-grid{gap:10px;margin-top:20px}
+  body[data-route="issues"] .issue-explore-card{padding:15px;border-radius:15px}
+  body[data-route="issues"] .issue-explore-icon{width:38px;height:38px}
+  body[data-route="issues"] .issue-explore-title{font-size:17px;margin:13px 0 5px}
+  body[data-route="issues"] .issue-explore-question{font-size:13px;line-height:1.62}
+  body[data-route="issues"] .issue-explore-link{font-size:12px;margin-top:13px;padding-top:11px}
+  body[data-route="issues"] .issues-quick-chip{font-size:12.5px;padding:7px 10px}
+
+  /* Method mobile */
+  .method{grid-template-columns:36px 1fr;gap:11px;padding:13px 0}.method-no{width:32px;height:32px;font-size:12px}
+  .method-deep{margin-top:30px;padding-top:22px}.method-deep-head{gap:8px}.method-accordion summary{font-size:15.5px;padding:13px 34px 13px 0}.method-answer{font-size:14px;line-height:1.68;padding-right:8px}.method-ai summary{font-size:14px}
+
+  /* Dashboard mobile */
+  .term-dash .dash-section{margin-top:26px}.term-dash .dash-section-head h2{font-size:19px}.term-dash .dash-section-head p,.term-dash .dash-note p{font-size:12.5px}
+
+  /* Research mobile: preserve the v1.4.2/v1.4.3 scale the user approved */
+  .k-wrap,.k-subnav .inner{width:calc(100% - 28px)}
+  .k-hero{padding:34px 0 22px}.k-hero-grid{gap:20px}
+  .k-title{font-size:27px;line-height:1.2;margin-bottom:10px}.k-subtitle{font-size:15.5px;line-height:1.68}
+  .k-answer{padding:16px;border-radius:17px}.k-answer strong{font-size:16.5px;line-height:1.7}.k-answer small,.k-answer-meta{font-size:12.5px}
+  .k-stat-grid{gap:8px;padding-bottom:20px}.k-stat{padding:13px 12px}.k-stat small{font-size:12.5px}.k-stat strong{font-size:18px}
+  .k-section{padding:34px 0}.k-section-head{gap:10px;margin-bottom:18px}.k-side-no,.k-side-note{font-size:13px}.k-side-title{font-size:18px}.k-main-title{font-size:22px;line-height:1.42}.k-main-note{font-size:15px;line-height:1.72}
+  .k-card,.k-chart-card{padding:16px;border-radius:16px}.k-card p,.k-card li,.k-chart-card p,.k-period-card p,.k-period-card li{font-size:15px;line-height:1.72}
+  .k-chart-head strong{font-size:18px}.k-big-num{font-size:28px}.k-dark-stat strong,.k-control .level{font-size:34px}
+  .k-period-card{padding:16px}.k-period-card h3{font-size:19px}.k-period-card .role{font-size:15.5px;margin:16px 0 9px}.k-highlight,.k-question{font-size:15px;padding:13px 14px}
+  .k-final{padding:58px 0}.k-final h2{font-size:30px;line-height:1.2;margin:18px 0 26px}.k-final p{font-size:16px;line-height:1.78}
+  .k-subnav{top:58px}.k-subnav .inner{gap:16px;padding:11px 0}.k-subnav a{font-size:13px}
+
+  :is(.j-life-card .q,.d-life-card .q,.f-card .q,.h-card .q,.env-card .q,.fin-card .q,.lab-card .q,.eco-card .q,.urb-card .q,.pub-card .q,.gov-card .q){font-size:18px;line-height:1.45}
+  :is(.j-data-point strong,.d-time-card strong,.f-year strong,.f-scam strong,.h-step strong,.h-support strong,.env-year strong,.fin-year strong,.lab-year strong,.eco-year strong,.urb-year strong,.pub-year strong,.gov-year strong){font-size:20px}
+  :is(.j-gap-dark strong,.d-gap-dark strong,.d-case .big,.h-case .big,.env-case .big,.fin-case .big,.lab-case .big,.eco-case .big,.urb-case .big,.pub-case .big,.gov-case .big){font-size:30px}
+  :is(.j-reading .neq,.d-reading .neq,.f-read .neq,.h-read .neq,.env-read .neq,.fin-read .neq,.lab-read .neq,.eco-read .neq,.urb-read .neq,.pub-read .neq,.gov-read .neq){font-size:20px}
 }
 </style>
 
