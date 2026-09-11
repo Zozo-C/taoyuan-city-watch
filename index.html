@@ -1739,6 +1739,126 @@ body[data-route="issues"] .issues-entry-grid .dashboard-entry > .btn{
 }
 </style>
 
+
+<!-- Mobile compact reading test v1.4.2: CSS only; scoped to K｜住宅 and E｜交通; no research content changes -->
+<style id="mobile-compact-test-v142">
+@media(max-width:640px){
+  /* 實機回饋：整體手機字級再收斂。僅調呈現，不改研究資料。 */
+  body[data-route="housing"],
+  body[data-route="transport"]{font-size:16px}
+
+  /* Header */
+  body[data-route="housing"] .site-header,
+  body[data-route="transport"] .site-header{height:58px;padding:0 12px;gap:10px}
+  body[data-route="housing"] .brand,
+  body[data-route="transport"] .brand{font-size:13px;gap:8px}
+  body[data-route="housing"] .brand-mark,
+  body[data-route="transport"] .brand-mark{width:32px;height:32px;border-radius:10px;font-size:15px}
+  body[data-route="housing"] .site-header>.btn,
+  body[data-route="transport"] .site-header>.btn{font-size:14px;padding:10px 16px}
+  body[data-route="housing"] .mobile,
+  body[data-route="transport"] .mobile{width:38px;height:38px;font-size:16px}
+
+  /* Secondary sticky nav */
+  body[data-route="housing"] .k-subnav,
+  body[data-route="transport"] .k-subnav{top:58px}
+  body[data-route="housing"] .k-subnav .inner,
+  body[data-route="transport"] .k-subnav .inner{gap:16px;padding:11px 0}
+  body[data-route="housing"] .k-subnav a,
+  body[data-route="transport"] .k-subnav a{font-size:13px}
+
+  /* Hero / section heading scale */
+  body[data-route="housing"] .k-hero,
+  body[data-route="transport"] .k-hero{padding:34px 0 22px}
+  body[data-route="housing"] .k-title,
+  body[data-route="transport"] .k-title{font-size:27px;line-height:1.2;margin-bottom:10px}
+  body[data-route="housing"] .k-subtitle,
+  body[data-route="transport"] .k-subtitle{font-size:15.5px;line-height:1.68}
+  body[data-route="housing"] .k-main-title,
+  body[data-route="transport"] .k-main-title{font-size:22px;line-height:1.42}
+  body[data-route="housing"] .k-main-note,
+  body[data-route="transport"] .k-main-note{font-size:15px;line-height:1.72}
+  body[data-route="housing"] .k-side-title,
+  body[data-route="transport"] .k-side-title{font-size:18px;line-height:1.45}
+  body[data-route="housing"] .k-side-no,
+  body[data-route="transport"] .k-side-no,
+  body[data-route="housing"] .k-side-note,
+  body[data-route="transport"] .k-side-note{font-size:13px}
+  body[data-route="housing"] .k-section,
+  body[data-route="transport"] .k-section{padding:34px 0}
+  body[data-route="housing"] .k-section-head,
+  body[data-route="transport"] .k-section-head{margin-bottom:18px;gap:10px}
+
+  /* Main reading text */
+  body[data-route="housing"] .k-answer,
+  body[data-route="transport"] .k-answer{padding:16px;border-radius:17px}
+  body[data-route="housing"] .k-answer strong,
+  body[data-route="transport"] .k-answer strong{font-size:16.5px;line-height:1.7}
+  body[data-route="housing"] .k-answer small,
+  body[data-route="transport"] .k-answer small,
+  body[data-route="housing"] .k-answer-meta,
+  body[data-route="transport"] .k-answer-meta{font-size:12.5px}
+  body[data-route="housing"] .k-card,
+  body[data-route="transport"] .k-card,
+  body[data-route="housing"] .k-chart-card,
+  body[data-route="transport"] .k-chart-card{padding:16px;border-radius:16px}
+  body[data-route="housing"] .k-card p,
+  body[data-route="transport"] .k-card p,
+  body[data-route="housing"] .k-card li,
+  body[data-route="transport"] .k-card li,
+  body[data-route="housing"] .k-chart-card p,
+  body[data-route="transport"] .k-chart-card p,
+  body[data-route="housing"] .k-period-card p,
+  body[data-route="transport"] .k-period-card p,
+  body[data-route="housing"] .k-period-card li,
+  body[data-route="transport"] .k-period-card li{font-size:15px;line-height:1.72}
+
+  /* Summary numbers */
+  body[data-route="housing"] .k-stat-grid,
+  body[data-route="transport"] .k-stat-grid{gap:8px;padding-bottom:20px}
+  body[data-route="housing"] .k-stat,
+  body[data-route="transport"] .k-stat{padding:13px 12px;border-radius:14px}
+  body[data-route="housing"] .k-stat small,
+  body[data-route="transport"] .k-stat small{font-size:12.5px}
+  body[data-route="housing"] .k-stat strong,
+  body[data-route="transport"] .k-stat strong{font-size:18px;margin-top:5px}
+  body[data-route="housing"] .k-chart-head strong,
+  body[data-route="transport"] .k-chart-head strong{font-size:18px;line-height:1.48}
+  body[data-route="housing"] .k-kicker,
+  body[data-route="transport"] .k-kicker{font-size:12.5px}
+  body[data-route="housing"] .k-big-num,
+  body[data-route="transport"] .k-big-num{font-size:28px}
+  body[data-route="housing"] .k-dark-stat strong,
+  body[data-route="transport"] .k-dark-stat strong{font-size:34px}
+  body[data-route="housing"] .k-control .level,
+  body[data-route="transport"] .k-control .level{font-size:34px}
+
+  /* Period / comparison cards */
+  body[data-route="housing"] .k-periods,
+  body[data-route="transport"] .k-periods{margin-top:20px}
+  body[data-route="housing"] .k-period,
+  body[data-route="transport"] .k-period{font-size:14px;padding:10px 8px}
+  body[data-route="housing"] .k-period-card,
+  body[data-route="transport"] .k-period-card{padding:16px;border-radius:16px}
+  body[data-route="housing"] .k-period-card h3,
+  body[data-route="transport"] .k-period-card h3{font-size:19px}
+  body[data-route="housing"] .k-period-card .role,
+  body[data-route="transport"] .k-period-card .role{font-size:15.5px;margin:16px 0 9px}
+  body[data-route="housing"] .k-highlight,
+  body[data-route="transport"] .k-highlight,
+  body[data-route="housing"] .k-question,
+  body[data-route="transport"] .k-question{font-size:15px;padding:13px 14px}
+
+  /* End conclusion */
+  body[data-route="housing"] .k-final,
+  body[data-route="transport"] .k-final{padding:58px 0}
+  body[data-route="housing"] .k-final h2,
+  body[data-route="transport"] .k-final h2{font-size:30px;line-height:1.2;margin:18px 0 26px}
+  body[data-route="housing"] .k-final p,
+  body[data-route="transport"] .k-final p{font-size:16px;line-height:1.78}
+}
+</style>
+
 </head>
 <body>
 <header class="site-header">
