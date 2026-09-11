@@ -1,3 +1,6 @@
-# Taoyuan City Watch V1.6.4
+# 桃園城市觀察 V1.6.6 手機測試版
 
-Mobile government-performance comparison test for the first three research pages. Research content is unchanged.
+以 V1.6.5 為基礎：
+- 第一批三個研究頁的收合標題重新建立主／副層級。
+- 手機政府表現統一為「三任快速比較 + 點分數看原因」。
+- 研究內容與資料不變。

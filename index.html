@@ -2324,6 +2324,81 @@ body[data-route="issues"] .dashboard-entry p{font-size:12.5px;line-height:1.6}
 }
 </style>
 
+
+<style id="mobile-collapsed-hierarchy-v166">
+/* V1.6.6 — mobile-only visual hierarchy cleanup for the first three accordion research pages.
+   Research copy/data/scoring/attribution and desktop layout are unchanged. */
+@media (max-width:640px){
+  /* Collapsed section = compact scan mode. Keep the question prominent, make the conclusion secondary. */
+  body[data-route="urban"] .mobile-research-section.is-collapsed,
+  body[data-route="transport"] .mobile-research-section.is-collapsed,
+  body[data-route="housing"] .mobile-research-section.is-collapsed{
+    padding-top:24px;
+    padding-bottom:24px;
+  }
+  body[data-route="urban"] .mobile-research-section.is-collapsed .k-side-no,
+  body[data-route="transport"] .mobile-research-section.is-collapsed .k-side-no,
+  body[data-route="housing"] .mobile-research-section.is-collapsed .k-side-no{
+    font-size:12.5px;
+    line-height:1.4;
+    font-weight:850;
+  }
+  body[data-route="urban"] .mobile-research-section.is-collapsed .k-side-title,
+  body[data-route="transport"] .mobile-research-section.is-collapsed .k-side-title,
+  body[data-route="housing"] .mobile-research-section.is-collapsed .k-side-title{
+    margin-top:5px;
+    font-size:16.5px;
+    line-height:1.48;
+    font-weight:760;
+    letter-spacing:-.01em;
+  }
+  body[data-route="urban"] .mobile-research-section.is-collapsed .k-main-title,
+  body[data-route="transport"] .mobile-research-section.is-collapsed .k-main-title,
+  body[data-route="housing"] .mobile-research-section.is-collapsed .k-main-title{
+    margin-top:10px;
+    font-size:15px;
+    line-height:1.68;
+    font-weight:620;
+    letter-spacing:0;
+    color:#405A6D;
+  }
+  body[data-route="urban"] .mobile-research-section.is-collapsed .k-main-note,
+  body[data-route="transport"] .mobile-research-section.is-collapsed .k-main-note,
+  body[data-route="housing"] .mobile-research-section.is-collapsed .k-main-note{
+    margin-top:7px;
+    font-size:13.5px;
+    line-height:1.68;
+    font-weight:400;
+    color:#718493;
+  }
+
+  /* Question cards follow the same hierarchy: question first, no oversized/bold wall of text. */
+  body[data-route="urban"] .mobile-question-accordion.is-collapsed .mobile-question-title > .k-kicker,
+  body[data-route="transport"] .mobile-question-accordion.is-collapsed .mobile-question-title > .k-kicker,
+  body[data-route="housing"] .mobile-question-accordion.is-collapsed .mobile-question-title > .k-kicker{
+    font-size:12.5px;
+    line-height:1.4;
+    font-weight:850;
+  }
+  body[data-route="urban"] .mobile-question-accordion.is-collapsed .mobile-question-title > .q,
+  body[data-route="transport"] .mobile-question-accordion.is-collapsed .mobile-question-title > .role,
+  body[data-route="housing"] .mobile-question-accordion.is-collapsed .mobile-question-title > .role{
+    font-size:16px;
+    line-height:1.55;
+    font-weight:720;
+    letter-spacing:-.005em;
+  }
+
+  /* Government performance on mobile: keep only the 3-term quick matrix + tapped-cell explanation.
+     The five standalone current-term cards remain in the source/desktop layout but are hidden on mobile. */
+  body[data-route="urban"] .has-mobile-score-compare > .k-wrap > .k-score-top,
+  body[data-route="transport"] .has-mobile-score-compare > .k-wrap > .k-score-top,
+  body[data-route="housing"] .has-mobile-score-compare > .k-wrap > .k-score-top{
+    display:none !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <header class="site-header">

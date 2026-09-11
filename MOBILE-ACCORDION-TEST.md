@@ -1,8 +1,9 @@
-# V1.6.4 mobile score comparison test
+# V1.6.6 手機檢查重點
 
-Trial routes: 01 Urban renewal, 05 Transport, 11 Housing.
+請用手機優先檢查都市更新、交通、住宅三頁：
 
-Open Government performance on a phone. You should see a compact score matrix, followed by three term rows. Tap a term to read the original scoring explanations. Widening the viewport restores the original desktop table.
-
-## V1.6.5
-政府表現手機版改為互動評分矩陣：直接點分數格，在矩陣下方顯示該格評分理由；不再為每個任期另外建立展開卡。
+1. 收合的「四個時期／怎麼讀數字／政府表現」：題目應比摘要明顯，但兩者不再同時是大粗體。
+2. 六問卡片：收合時問題仍清楚，但字級與字重較輕。
+3. 政府表現：只看到三任快速比較矩陣；不再看到現任市長五張獨立評分卡。
+4. 點任一分數格，下方應出現對應評分原因；再點同一格可收起。
+5. 桌機寬度應維持原版完整表格與現任五項評分卡。
