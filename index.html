@@ -1624,6 +1624,121 @@ body[data-route="issues"] .issues-entry-grid .dashboard-entry > .btn{
 @media(max-width:640px){.research-bg-card{padding:20px}.research-bg-options{grid-template-columns:1fr}.research-bg-district select{max-width:none}}
 </style>
 <!-- GA4: G-NBDFBEEENQ 已啟用；SPA page_view、測驗最終答案與研究頁事件於下方統一送出。 -->
+
+
+<!-- Mobile readability test v1.4: CSS only; scoped to K｜住宅 and E｜交通; no research content changes -->
+<style id="mobile-readability-test-v14">
+@media(max-width:640px){
+  /* 僅測試 K｜住宅、E｜交通。研究文字、數字、來源、結論完全不動。 */
+  body[data-route="housing"] .k-hero,
+  body[data-route="transport"] .k-hero{padding:48px 0 28px}
+
+  body[data-route="housing"] .k-hero-grid,
+  body[data-route="transport"] .k-hero-grid{gap:24px}
+
+  body[data-route="housing"] .k-title,
+  body[data-route="transport"] .k-title{font-size:36px;line-height:1.13;letter-spacing:-.035em;margin-bottom:14px}
+
+  body[data-route="housing"] .k-subtitle,
+  body[data-route="transport"] .k-subtitle{font-size:18px;line-height:1.7}
+
+  body[data-route="housing"] .k-answer,
+  body[data-route="transport"] .k-answer{padding:20px;border-radius:20px}
+
+  body[data-route="housing"] .k-answer small,
+  body[data-route="transport"] .k-answer small{margin-bottom:9px}
+
+  body[data-route="housing"] .k-answer strong,
+  body[data-route="transport"] .k-answer strong{font-size:19px;line-height:1.66}
+
+  body[data-route="housing"] .k-answer-meta,
+  body[data-route="transport"] .k-answer-meta{margin-top:14px}
+
+  /* 純數字摘要卡：手機保留兩欄，減少無意義的垂直長度 */
+  body[data-route="housing"] .k-stat-grid,
+  body[data-route="transport"] .k-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-bottom:28px}
+
+  body[data-route="housing"] .k-stat,
+  body[data-route="transport"] .k-stat{padding:16px 14px;border-radius:16px;min-width:0}
+
+  body[data-route="housing"] .k-stat strong,
+  body[data-route="transport"] .k-stat strong{font-size:22px;line-height:1.25;margin-top:7px;overflow-wrap:anywhere}
+
+  body[data-route="housing"] .k-section,
+  body[data-route="transport"] .k-section{padding:42px 0}
+
+  body[data-route="housing"] .k-section-head,
+  body[data-route="transport"] .k-section-head{gap:14px;margin-bottom:24px}
+
+  body[data-route="housing"] .k-side-title,
+  body[data-route="transport"] .k-side-title{font-size:22px;line-height:1.4;margin-top:6px}
+
+  body[data-route="housing"] .k-side-note,
+  body[data-route="transport"] .k-side-note{margin-top:4px}
+
+  body[data-route="housing"] .k-main-title,
+  body[data-route="transport"] .k-main-title{font-size:30px;line-height:1.3}
+
+  body[data-route="housing"] .k-main-note,
+  body[data-route="transport"] .k-main-note{font-size:17px;line-height:1.7;margin-top:8px}
+
+  body[data-route="housing"] .k-card,
+  body[data-route="transport"] .k-card,
+  body[data-route="housing"] .k-chart-card,
+  body[data-route="transport"] .k-chart-card{padding:19px;border-radius:18px}
+
+  body[data-route="housing"] .k-card + .k-card,
+  body[data-route="transport"] .k-card + .k-card{margin-top:12px}
+
+  body[data-route="housing"] .k-pre-grid,
+  body[data-route="transport"] .k-pre-grid{gap:10px;margin-top:14px}
+
+  body[data-route="housing"] .k-pre-box,
+  body[data-route="transport"] .k-pre-box{padding:15px;border-radius:14px}
+
+  body[data-route="housing"] .k-chart-head,
+  body[data-route="transport"] .k-chart-head{gap:12px}
+
+  body[data-route="housing"] .k-chart-head strong,
+  body[data-route="transport"] .k-chart-head strong{font-size:22px}
+
+  body[data-route="housing"] .k-big-num,
+  body[data-route="transport"] .k-big-num{font-size:36px}
+
+  body[data-route="housing"] .k-periods,
+  body[data-route="transport"] .k-periods{margin-top:28px}
+
+  body[data-route="housing"] .k-highlight,
+  body[data-route="transport"] .k-highlight,
+  body[data-route="housing"] .k-question,
+  body[data-route="transport"] .k-question{padding:15px 16px;border-radius:14px}
+
+  body[data-route="housing"] .k-six-grid,
+  body[data-route="transport"] .k-six-grid{gap:14px;margin-top:22px}
+
+  body[data-route="housing"] .k-dark-stat,
+  body[data-route="transport"] .k-dark-stat,
+  body[data-route="housing"] .k-bars,
+  body[data-route="transport"] .k-bars{padding:20px;border-radius:18px}
+
+  body[data-route="housing"] .k-dark-stat strong,
+  body[data-route="transport"] .k-dark-stat strong{font-size:46px}
+
+  body[data-route="housing"] .k-control,
+  body[data-route="transport"] .k-control{margin-top:22px;border-radius:18px}
+
+  body[data-route="housing"] .k-control>div,
+  body[data-route="transport"] .k-control>div{padding:20px}
+
+  body[data-route="housing"] .k-control .level,
+  body[data-route="transport"] .k-control .level{font-size:50px}
+
+  /* 不縮正文，只讓導航與容器在手機上更有效率 */
+  body[data-route="housing"] .k-subnav .inner,
+  body[data-route="transport"] .k-subnav .inner{gap:12px}
+}
+</style>
+
 </head>
 <body>
 <header class="site-header">
