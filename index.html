@@ -2106,6 +2106,224 @@ body[data-route="issues"] .dashboard-entry p{font-size:12.5px;line-height:1.6}
 }
 </style>
 
+
+<!-- V1.5.1 手機內文流式閱讀修正：CSS only；不改研究資料、數字、來源、判讀或 JS。 -->
+<style id="mobile-flow-fix-v151">
+@media(max-width:640px){
+  /* V1.5 的桌機 compact 規則出現在原本 mobile breakpoint 之後，
+     會把 section head 的 220px + 1fr 兩欄帶回手機。手機強制恢復單欄。 */
+  .k-section-head{
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:8px !important;
+    margin-bottom:18px;
+  }
+  .k-section-head>div{min-width:0;width:100%}
+  .k-side-title{font-size:17px;line-height:1.5;margin-top:5px}
+  .k-main-title{font-size:20px;line-height:1.52;letter-spacing:-.015em}
+  .k-main-note{font-size:14.5px;line-height:1.75;margin-top:8px}
+
+  /* 最後判讀原本沒有手機左右安全邊界，文字會貼齊螢幕。 */
+  .k-final{
+    width:calc(100% - 32px);
+    max-width:820px;
+    margin-inline:auto;
+    padding:44px 0;
+  }
+  .k-final .num{font-size:13px}
+  .k-final h2{font-size:27px;line-height:1.25;margin:16px 0 22px}
+  .k-final p{font-size:15.5px;line-height:1.82;margin:0 0 16px}
+
+  /* 問答卡在手機降低整段粗體密度，保留題目與關鍵字的層級。 */
+  :is(.j-life-card,.d-life-card,.f-card,.h-card,.env-card,.fin-card,.lab-card,.eco-card,.urb-card,.pub-card,.gov-card) .q{
+    font-size:17px;line-height:1.48;margin:10px 0 12px;
+  }
+  :is(.j-life-card,.d-life-card,.f-card,.h-card,.env-card,.fin-card,.lab-card,.eco-card,.urb-card,.pub-card,.gov-card) .a{
+    font-size:14.5px;line-height:1.78;font-weight:700;
+  }
+  :is(.j-fact,.d-fact,.f-fact,.h-fact,.env-fact,.fin-fact,.lab-fact,.eco-fact,.urb-fact,.pub-fact,.gov-fact){
+    font-size:13.5px;line-height:1.68;
+  }
+
+  /* 研究卡片的長文保持舒適行距，不再用過度粗重的視覺壓迫。 */
+  .k-card p,.k-card li,.k-chart-card p,.k-period-card p,.k-period-card li{
+    font-size:15px;line-height:1.78;
+  }
+  .k-card strong,.k-chart-card strong,.k-period-card strong{overflow-wrap:anywhere}
+}
+</style>
+
+<style id="v1-5-2-dashboard-mobile-flow-fix">
+@media(max-width:640px){
+  /* 任期行動總覽：手機 section header 改為單欄，避免右側摘要被壓成窄直欄 */
+  body[data-route="dashboard"] .term-dash .dash-section-head{
+    display:block;
+    margin-bottom:16px;
+  }
+  body[data-route="dashboard"] .term-dash .dash-section-head > div{
+    width:100%;
+    min-width:0;
+  }
+  body[data-route="dashboard"] .term-dash .dash-section-head h2{
+    width:100%;
+    max-width:none;
+    margin:0;
+    font-size:19px;
+    line-height:1.48;
+  }
+  body[data-route="dashboard"] .term-dash .dash-section-head > p{
+    width:100%;
+    max-width:none;
+    margin:8px 0 0;
+    font-size:12.5px;
+    line-height:1.65;
+    text-align:left;
+  }
+}
+</style>
+
+<style id="mobile-research-accordion-v1-1">
+/* V1.6.1 batch 1: card-header chevron accordion, mobile only, A/E/K research pages.
+   Research copy, figures, sources, scoring and attribution remain unchanged. */
+.mobile-research-head,
+.mobile-question-head{display:none}
+@media (max-width:640px){
+  body[data-route="urban"] .mobile-research-head,
+  body[data-route="transport"] .mobile-research-head,
+  body[data-route="housing"] .mobile-research-head,
+  body[data-route="urban"] .mobile-question-head,
+  body[data-route="transport"] .mobile-question-head,
+  body[data-route="housing"] .mobile-question-head{display:block}
+
+  /* One familiar affordance: whole header is tappable; chevron sits on the right. */
+  .mobile-research-head,
+  .mobile-question-head{
+    width:100%;position:relative;border:0;background:transparent;color:inherit;
+    padding:0 34px 0 0;margin:0;text-align:left;font:inherit;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .mobile-research-head:focus-visible,
+  .mobile-question-head:focus-visible{outline:2px solid #2B6E96;outline-offset:4px;border-radius:8px}
+  .mobile-chevron{
+    position:absolute;right:4px;top:50%;width:10px;height:10px;
+    border:solid #17364D;border-width:0 2px 2px 0;
+    transform:translateY(-60%) rotate(-45deg);
+    transform-origin:center;transition:transform .18s ease;
+  }
+  .mobile-research-head[aria-expanded="true"] .mobile-chevron,
+  .mobile-question-head[aria-expanded="true"] .mobile-chevron{
+    transform:translateY(-70%) rotate(45deg);
+  }
+
+  /* Major evidence sections: heading stays visible; evidence opens directly beneath it. */
+  .mobile-research-section.is-collapsed > .k-wrap > .mobile-section-body{display:none}
+  .mobile-research-section > .k-wrap > .mobile-section-body{
+    border-top:1px solid #E4EBF0;margin-top:14px;padding-top:16px;
+  }
+  .mobile-research-section .mobile-research-head > .k-section-head{margin-bottom:0}
+
+  /* Six-question cards: kicker + question are the card header; answer/evidence opens inside same card. */
+  .mobile-question-accordion.is-collapsed > .mobile-question-body{display:none}
+  .mobile-question-body{border-top:1px solid #E4EBF0;margin-top:14px;padding-top:14px}
+  .mobile-question-title{min-width:0}
+  .mobile-question-title > .k-kicker{margin-bottom:7px}
+  .mobile-question-title > .q,
+  .mobile-question-title > .role{margin-bottom:0}
+
+  /* Keep compact card rhythm in the three trial pages. */
+  body[data-route="urban"] #urb-q .urb-card,
+  body[data-route="transport"] #e-life .k-period-card,
+  body[data-route="housing"] #k-q .k-period-card{padding-bottom:16px}
+}
+</style>
+
+
+<style id="mobile-card-cleanup-v162">
+/* V1.6.2 — first 3 research pages, mobile presentation cleanup only.
+   No research figures, scoring, source links or attribution logic changed. */
+@media(max-width:640px){
+  /* 1 + 4. Question / role text sits directly in the card; remove the nested thin box. */
+  body[data-route="urban"] .k-period-card .role,
+  body[data-route="transport"] .k-period-card .role,
+  body[data-route="housing"] .k-period-card .role,
+  body[data-route="urban"] .mobile-question-title > .q,
+  body[data-route="transport"] .mobile-question-title > .role,
+  body[data-route="housing"] .mobile-question-title > .role{
+    background:transparent !important;
+    border:0 !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+    padding:0 !important;
+  }
+
+  /* 3. Chart/card header: mobile always reads top-to-bottom instead of left/right. */
+  body[data-route="urban"] .k-chart-head,
+  body[data-route="transport"] .k-chart-head,
+  body[data-route="housing"] .k-chart-head{
+    display:block !important;
+  }
+  body[data-route="urban"] .k-chart-head > div + div,
+  body[data-route="transport"] .k-chart-head > div + div,
+  body[data-route="housing"] .k-chart-head > div + div{
+    margin-top:10px;
+    text-align:left;
+  }
+
+  /* Period labels are labels, not cards. Keep three-column scanability without nested boxes. */
+  body[data-route="urban"] .k-period,
+  body[data-route="transport"] .k-period,
+  body[data-route="housing"] .k-period{
+    background:transparent !important;
+    border:0 !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+    padding:8px 4px !important;
+  }
+}
+</style>
+
+
+<style id="mobile-score-compare-v165">
+/* V1.6.5 — A/E/K mobile government-performance comparison.
+   Tap a score cell to reveal that single explanation below the matrix.
+   Desktop table and all source research copy/scores remain unchanged. */
+@media(max-width:640px){
+  .has-mobile-score-compare > .k-wrap .k-score-table{display:none!important}
+  .mobile-score-compare{margin-top:18px}
+  .mobile-score-compare-title{font-size:13px;font-weight:900;color:#5E7486;margin:0 0 10px}
+  .mobile-score-summary{
+    display:grid;grid-template-columns:68px repeat(5,minmax(0,1fr));
+    border:1px solid #D8E2E9;border-radius:14px;overflow:hidden;background:#fff;
+  }
+  .mobile-score-summary > .head,
+  .mobile-score-summary > .term,
+  .mobile-score-summary > .score{
+    min-width:0;text-align:center;border-right:1px solid #E5ECF1;border-bottom:1px solid #E5ECF1;
+  }
+  .mobile-score-summary > :nth-child(6n){border-right:0}
+  .mobile-score-summary > :nth-last-child(-n+6){border-bottom:0}
+  .mobile-score-summary .head{padding:9px 2px;background:#F2F6F9;color:#526B7D;font-size:10px;font-weight:900;line-height:1.2}
+  .mobile-score-summary .term{padding:10px 3px;font-size:10.5px;font-weight:900;line-height:1.25;color:#17364D;display:flex;align-items:center;justify-content:center;background:#FAFCFD}
+  .mobile-score-summary .score{
+    appearance:none;-webkit-appearance:none;border-top:0;border-left:0;background:#fff;color:#17364D;
+    padding:10px 2px;font:inherit;font-size:16px;font-weight:900;line-height:1;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .mobile-score-summary .score:focus-visible{outline:2px solid #2B6E96;outline-offset:-3px}
+  .mobile-score-summary .score.is-selected{background:#E9F2F8;color:#0F4D70;box-shadow:inset 0 0 0 2px #8AB7D0}
+
+  .mobile-score-detail-panel{
+    display:none;margin-top:10px;padding:14px 15px 15px;border-radius:14px;background:#F6F9FB;
+    border:1px solid #DDE6EC;
+  }
+  .mobile-score-detail-panel.is-open{display:block}
+  .mobile-score-detail-kicker{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .mobile-score-detail-label{font-size:13px;font-weight:900;color:#17364D}
+  .mobile-score-detail-score{font-size:18px;font-weight:900;color:#17364D;white-space:nowrap}
+  .mobile-score-detail-meta{font-size:11.5px;color:#6B8293;margin-top:2px;line-height:1.45}
+  .mobile-score-detail-copy{font-size:14px;line-height:1.75;color:#536B7D;margin-top:8px}
+}
+</style>
+
 </head>
 <body>
 <header class="site-header">
@@ -6141,6 +6359,336 @@ function priorityTrail(currentRoute){
   return `<div class="quiz-priority-trail"><div class="inner"><span class="quiz-priority-label">你的 3 個優先議題</span>${state.finalTop.map(x=>{const z=issues.find(v=>v.id===x.id);const current=z.route===currentRoute;return `<a class="quiz-priority-chip ${current?'current':''}" href="#${z.route}">${current?'<span class="check">✓</span>':''}${z.title}</a>`}).join('')}<a class="quiz-priority-back" href="#result">回測驗結果</a></div></div>`;
 }
 
+
+
+function teardownMobileScoreComparisons(){
+  document.querySelectorAll('.mobile-score-compare').forEach(el=>el.remove());
+  document.querySelectorAll('.has-mobile-score-compare').forEach(el=>el.classList.remove('has-mobile-score-compare'));
+}
+
+function setupMobileScoreComparison(route){
+  const scoreSectionIds={urban:'urb-score',transport:'e-score',housing:'k-score'};
+  const sectionId=scoreSectionIds[route];
+  if(!sectionId || !mobileResearchMql.matches) return;
+  const section=document.getElementById(sectionId);
+  if(!section || section.querySelector('.mobile-score-compare')) return;
+  const source=section.querySelector('.k-score-table');
+  if(!source) return;
+  const cells=Array.from(source.children).filter(el=>el.classList.contains('k-cell'));
+  if(cells.length<12 || cells.length%6!==0) return;
+
+  const labels=cells.slice(0,6).map(el=>el.textContent.trim());
+  const rows=[];
+  for(let i=6;i<cells.length;i+=6){
+    const rowCells=cells.slice(i,i+6);
+    if(rowCells.length<6) continue;
+    const termCell=rowCells[0];
+    rows.push({
+      name:(termCell.querySelector('strong')?.textContent||termCell.textContent).trim(),
+      period:(termCell.querySelector('small')?.textContent||'').trim(),
+      metrics:rowCells.slice(1).map((cell,idx)=>({
+        label:labels[idx+1]||'',
+        score:(cell.querySelector('strong')?.textContent||'—').trim(),
+        copy:(cell.querySelector('small')?.textContent||'').trim()
+      }))
+    });
+  }
+  if(!rows.length) return;
+
+  const shortName=name=>name
+    .replace('鄭文燦第一任','鄭一')
+    .replace('鄭文燦第二任','鄭二')
+    .replace('張善政第一任','張一')
+    .replace('吳志揚','吳');
+  const cleanPeriod=(period,name)=>{
+    let out=period.replace(/\s*[｜|]\s*鄭文燦\s*$/,'').replace(/\s*[｜|]\s*張善政[＊*]?\s*$/,'').replace(/\s*[｜|]\s*吳志揚\s*$/,'');
+    return out.trim();
+  };
+
+  const root=document.createElement('div');
+  root.className='mobile-score-compare';
+
+  const title=document.createElement('div');
+  title.className='mobile-score-compare-title';
+  title.textContent='三任分數快速比較｜點分數看原因';
+  root.appendChild(title);
+
+  const summary=document.createElement('div');
+  summary.className='mobile-score-summary';
+  labels.forEach(label=>{
+    const cell=document.createElement('div');
+    cell.className='head';
+    cell.textContent=label;
+    summary.appendChild(cell);
+  });
+
+  const detail=document.createElement('div');
+  detail.className='mobile-score-detail-panel';
+  detail.id=`${sectionId}-score-detail`;
+  detail.setAttribute('aria-live','polite');
+
+  let selectedButton=null;
+  const closeDetail=()=>{
+    if(selectedButton){
+      selectedButton.classList.remove('is-selected');
+      selectedButton.setAttribute('aria-pressed','false');
+    }
+    selectedButton=null;
+    detail.classList.remove('is-open');
+    detail.replaceChildren();
+  };
+
+  const showDetail=(button,row,metric)=>{
+    if(selectedButton===button){closeDetail();return;}
+    if(selectedButton){
+      selectedButton.classList.remove('is-selected');
+      selectedButton.setAttribute('aria-pressed','false');
+    }
+    selectedButton=button;
+    button.classList.add('is-selected');
+    button.setAttribute('aria-pressed','true');
+
+    const top=document.createElement('div');
+    top.className='mobile-score-detail-kicker';
+    const label=document.createElement('div');
+    label.className='mobile-score-detail-label';
+    label.textContent=metric.label;
+    const score=document.createElement('div');
+    score.className='mobile-score-detail-score';
+    score.textContent=`${metric.score} 分`;
+    top.append(label,score);
+
+    const meta=document.createElement('div');
+    meta.className='mobile-score-detail-meta';
+    const period=cleanPeriod(row.period,row.name);
+    meta.textContent=period?`${row.name}｜${period}`:row.name;
+
+    detail.replaceChildren(top,meta);
+    if(metric.copy){
+      const copy=document.createElement('div');
+      copy.className='mobile-score-detail-copy';
+      copy.textContent=metric.copy;
+      detail.appendChild(copy);
+    }
+    detail.classList.add('is-open');
+  };
+
+  rows.forEach(row=>{
+    const term=document.createElement('div');
+    term.className='term';
+    term.textContent=shortName(row.name);
+    summary.appendChild(term);
+    row.metrics.forEach(metric=>{
+      const score=document.createElement('button');
+      score.type='button';
+      score.className='score';
+      score.textContent=metric.score;
+      score.setAttribute('aria-pressed','false');
+      score.setAttribute('aria-controls',detail.id);
+      score.setAttribute('aria-label',`${row.name}，${metric.label} ${metric.score} 分，查看評分原因`);
+      score.addEventListener('click',()=>showDetail(score,row,metric));
+      summary.appendChild(score);
+    });
+  });
+  root.append(summary,detail);
+
+  source.insertAdjacentElement('beforebegin',root);
+  section.classList.add('has-mobile-score-compare');
+}
+
+const MOBILE_RESEARCH_ROUTES=new Set(['urban','transport','housing']);
+const mobileResearchMql=window.matchMedia('(max-width: 640px)');
+
+function teardownMobileResearchAccordions(){
+  teardownMobileScoreComparisons();
+  // Restore section DOM exactly to its desktop structure.
+  document.querySelectorAll('.mobile-research-section').forEach(section=>{
+    const wrap=section.querySelector(':scope > .k-wrap');
+    const btn=wrap?.querySelector(':scope > .mobile-research-head');
+    const body=wrap?.querySelector(':scope > .mobile-section-body');
+    const head=btn?.querySelector(':scope > .k-section-head');
+    if(wrap && btn && body && head){
+      wrap.insertBefore(head,btn);
+      while(body.firstChild) wrap.appendChild(body.firstChild);
+      btn.remove();
+      body.remove();
+    }
+    section.classList.remove('mobile-research-section','is-collapsed');
+  });
+
+  // Restore question cards exactly to their original desktop order.
+  document.querySelectorAll('.mobile-question-accordion').forEach(card=>{
+    const btn=card.querySelector(':scope > .mobile-question-head');
+    const body=card.querySelector(':scope > .mobile-question-body');
+    const titleWrap=btn?.querySelector(':scope > .mobile-question-title');
+    if(btn && body && titleWrap){
+      const titleNodes=Array.from(titleWrap.childNodes);
+      titleNodes.forEach(n=>card.insertBefore(n,btn));
+      while(body.firstChild) card.insertBefore(body.firstChild,btn);
+      btn.remove();
+      body.remove();
+    }
+    card.classList.remove('mobile-question-accordion','is-collapsed');
+  });
+
+  // Restore labels that were visually shortened only on mobile.
+  document.querySelectorAll('[data-mobile-original-text]').forEach(el=>{
+    el.textContent=el.dataset.mobileOriginalText;
+    delete el.dataset.mobileOriginalText;
+  });
+}
+
+function setupMobileResearchAccordions(route, anchor){
+  if(!MOBILE_RESEARCH_ROUTES.has(route)) return;
+  if(!mobileResearchMql.matches){
+    teardownMobileResearchAccordions();
+    return;
+  }
+
+  // Avoid duplicate transforms if viewport callbacks fire more than once.
+  if(document.querySelector('.mobile-research-section, .mobile-question-accordion')) return;
+
+  // V1.6.3: mobile-only duplicate-name cleanup is reversible on viewport widening.
+  document.querySelectorAll('.k-period-card').forEach(card=>{
+    const heading=card.querySelector(':scope > h3');
+    const meta=card.querySelector(':scope > .muted');
+    if(!heading || !meta) return;
+    const names=['吳志揚','鄭文燦','張善政'];
+    const repeated=names.find(name=>heading.textContent.includes(name));
+    if(!repeated) return;
+    meta.dataset.mobileOriginalText=meta.textContent;
+    meta.textContent=meta.textContent.replace(new RegExp('｜'+repeated+'(?:＊)?$'),'');
+  });
+  document.querySelectorAll('.k-periods .k-period small').forEach(meta=>{
+    meta.dataset.mobileOriginalText=meta.textContent;
+    meta.textContent=meta.textContent.replace(/｜(?:吳志揚|鄭文燦|張善政)(?:＊)?$/,'');
+  });
+
+  const sectionConfig={
+    urban:['urb-history','urb-aging','urb-public','urb-oldcity','urb-control','urb-period','urb-reading','urb-score','urb-sources'],
+    transport:['e-long','e-control','e-period','e-feel','e-score','e-sources'],
+    housing:['k-long','k-six','k-control','k-support','k-period','k-score','k-sources']
+  };
+  const questionConfig={urban:'#urb-q .urb-card',transport:'#e-life .k-period-card',housing:'#k-q .k-period-card'};
+
+  const setSectionState=(section,open,emit=false)=>{
+    section.classList.toggle('is-collapsed',!open);
+    const btn=section.querySelector(':scope > .k-wrap > .mobile-research-head');
+    if(btn) btn.setAttribute('aria-expanded',open?'true':'false');
+    if(open && emit){
+      const meta=currentRouteMeta();
+      trackEvent('research_section_expand',{page_route:route,...(meta.issue_id?{issue_id:meta.issue_id}:{}),section_id:section.id});
+    }
+  };
+
+  (sectionConfig[route]||[]).forEach((id,index)=>{
+    const section=document.getElementById(id);
+    if(!section) return;
+    const wrap=section.querySelector(':scope > .k-wrap');
+    const head=wrap?.querySelector(':scope > .k-section-head');
+    if(!wrap || !head) return;
+    section.classList.add('mobile-research-section');
+
+    const body=document.createElement('div');
+    body.className='mobile-section-body';
+    body.id=`${id}-mobile-body`;
+    let node=head.nextSibling;
+    const toMove=[];
+    while(node){toMove.push(node);node=node.nextSibling;}
+    toMove.forEach(n=>body.appendChild(n));
+
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.className='mobile-research-head';
+    btn.setAttribute('aria-expanded','false');
+    btn.setAttribute('aria-controls',body.id);
+    btn.setAttribute('aria-label','展開或收合本區資料');
+    head.remove();
+    btn.appendChild(head);
+    const chevron=document.createElement('span');
+    chevron.className='mobile-chevron';
+    chevron.setAttribute('aria-hidden','true');
+    btn.appendChild(chevron);
+    btn.addEventListener('click',()=>setSectionState(section,section.classList.contains('is-collapsed'),true));
+    wrap.prepend(btn);
+    wrap.appendChild(body);
+    setSectionState(section,false,false);
+  });
+
+  document.querySelectorAll(questionConfig[route]).forEach((card,index)=>{
+    const kicker=card.querySelector(':scope > .k-kicker');
+    const title=card.querySelector(':scope > .q, :scope > .role');
+    if(!title) return;
+    card.classList.add('mobile-question-accordion');
+
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.className='mobile-question-head';
+    const body=document.createElement('div');
+    body.className='mobile-question-body';
+    body.id=`${card.id||`${route}-q${index+1}`}-mobile-body`;
+    btn.setAttribute('aria-expanded','false');
+    btn.setAttribute('aria-controls',body.id);
+    btn.setAttribute('aria-label','展開或收合答案與資料');
+
+    const titleWrap=document.createElement('div');
+    titleWrap.className='mobile-question-title';
+    if(kicker) titleWrap.appendChild(kicker);
+    titleWrap.appendChild(title);
+    btn.appendChild(titleWrap);
+    const chevron=document.createElement('span');
+    chevron.className='mobile-chevron';
+    chevron.setAttribute('aria-hidden','true');
+    btn.appendChild(chevron);
+
+    Array.from(card.childNodes).forEach(n=>body.appendChild(n));
+    card.appendChild(btn);
+    card.appendChild(body);
+
+    const setQuestionState=(open,emit=false)=>{
+      card.classList.toggle('is-collapsed',!open);
+      btn.setAttribute('aria-expanded',open?'true':'false');
+      if(open && emit){
+        const meta=currentRouteMeta();
+        trackEvent('research_question_expand',{page_route:route,...(meta.issue_id?{issue_id:meta.issue_id}:{}),question_id:card.id||`${route}-q${index+1}`});
+      }
+    };
+    btn.addEventListener('click',()=>setQuestionState(card.classList.contains('is-collapsed'),true));
+    setQuestionState(false,false);
+  });
+
+  setupMobileScoreComparison(route);
+
+  if(anchor){
+    const target=document.getElementById(anchor);
+    if(target){
+      const section=target.classList.contains('mobile-research-section')?target:target.closest('.mobile-research-section');
+      if(section)setSectionState(section,true,false);
+      const card=target.classList.contains('mobile-question-accordion')?target:target.closest('.mobile-question-accordion');
+      if(card){
+        card.classList.remove('is-collapsed');
+        const btn=card.querySelector(':scope > .mobile-question-head');
+        if(btn) btn.setAttribute('aria-expanded','true');
+      }
+    }
+  }
+}
+
+// Keep the layout truly responsive when a browser is resized across the mobile breakpoint.
+// No rerender/page_view is triggered: only the accordion DOM is mounted/unmounted.
+mobileResearchMql.addEventListener('change',()=>{
+  const raw=(location.hash||'#home').slice(1);
+  const parts=raw.split('/');
+  const route=parts[0];
+  const anchor=parts[1]||null;
+  if(!MOBILE_RESEARCH_ROUTES.has(route)) return;
+  if(mobileResearchMql.matches){
+    setupMobileResearchAccordions(route,anchor);
+  }else{
+    teardownMobileResearchAccordions();
+  }
+});
+
 function render(){
 const raw=(location.hash||'#home').slice(1);
 const parts=raw.split('/');
@@ -6156,6 +6704,7 @@ document.body.dataset.quizContext=trail?'true':'false';
 document.getElementById('app').innerHTML=trail+v;
 if(window.lucide) lucide.createIcons({attrs:{'aria-hidden':'true'}});
 bind();
+setupMobileResearchAccordions(r,anchor);
 setupResearchSectionTracking(r);
 if(anchor){
   requestAnimationFrame(()=>{

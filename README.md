@@ -1,5 +1,3 @@
-# 桃園城市觀察 V1.5 — 全站緊湊閱讀版
+# Taoyuan City Watch V1.6.4
 
-基於 V1.4.3，只調整全站 Typography / Spacing / RWD。研究資料與測驗邏輯均保持不變。
-
-正式上線前建議先部署到 Vercel Preview，用手機與桌機各跑一次首頁、測驗、結果、入口頁、研究方法與研究頁。
+Mobile government-performance comparison test for the first three research pages. Research content is unchanged.
