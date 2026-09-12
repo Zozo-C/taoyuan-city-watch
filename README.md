@@ -1,20 +1,7 @@
-# 桃園城市觀察 V1
+# 桃園城市觀察 V1.6.9｜任期行動總覽手機收合測試
 
-正式 RC 上線版，GA4 Measurement ID：`G-NBDFBEEENQ`。
+基底：V1.6.8。
 
-## GA Tracking V1.3
-目前包含：
-- SPA 各頁 `page_view` 與虛擬 `page_referrer`
-- 13 類 `research_page_view`
-- 研究章節 `research_section_view`
-- 資料來源 `source_expand` / `source_click`
-- 測驗流程與 `quiz_restart`
-- 完整作答最終快照：`quiz_answer_final` / `quiz_priority_final` / `quiz_feeling_final`
-- 匿名 `response_id`，供 BigQuery 交叉分析
-- `tracking_version` / `quiz_version` / `content_version`
-- UTM query 保留於虛擬 `page_location`
-- 3 類體感完成後、結果頁前的選填研究背景：`research_background_view` / `research_background_submit` / `research_background_skip`（居住關係＋行政區分類）
+本版只新增「任期行動總覽」手機收合呈現，不修改既有研究資料、數字、逐筆查核內容或來源。
 
-核心測驗仍是原本的 8 題 → 最後 3 類 → 3 類體感；研究背景為額外選填，不影響測驗結果，也可直接略過。
-
-詳細事件與 GA4 自訂維度設定請見 `GA4-SETUP.md` 與 `GA4-TRACKING-SCHEMA.json`。
+請優先在 390px 左右手機寬度測試 dashboard。桌機仍維持原展開方式。
