@@ -1411,6 +1411,8 @@ body[data-route="dashboard"]{background:#F7F9FB}
 .term-dash .term-card.current{border-color:#9FB4C5;background:#FBFDFE}
 .term-dash .term-period{font-size:13px;font-weight:800;color:#728495;margin-bottom:7px}
 .term-dash .term-name{font-size:24px;font-weight:900;color:#20303D;margin-bottom:22px}
+.term-dash .term-core-count{font-size:18px;font-weight:850;color:#48677F;margin-left:10px;white-space:nowrap}
+.term-dash .term-subhead{font-size:15px;font-weight:850;color:#48677F;margin:0 0 14px}
 .term-dash .metric{padding:16px 0;border-top:1px solid #E7EDF2}
 .term-dash .metric:first-of-type{border-top:0;padding-top:0}
 .term-dash .metric-head{display:flex;justify-content:space-between;gap:12px;align-items:center}
@@ -2396,6 +2398,350 @@ body[data-route="issues"] .dashboard-entry p{font-size:12.5px;line-height:1.6}
   body[data-route="housing"] .has-mobile-score-compare > .k-wrap > .k-score-top{
     display:none !important;
   }
+}
+</style>
+
+
+<style id="mobile-priority-fixes-v167">
+/* V1.6.7 — mobile-only fixes driven by live GA priority + usability review.
+   - Stable accordion header typography: opening a section no longer makes headings jump larger.
+   - Government performance: quick comparison is the only mobile score presentation on trial pages.
+   - Culture page joins the mobile accordion priority set (GA top 3: transport / urban / culture).
+   Research copy, figures, scoring, attribution, sources, desktop content and GA event definitions are unchanged. */
+@media (max-width:640px){
+  /* Culture uses the same accordion affordance as the existing trial pages. */
+  body[data-route="culture"] .mobile-research-head,
+  body[data-route="culture"] .mobile-question-head{display:block}
+  body[data-route="culture"] #pub-q .pub-card{padding-bottom:16px}
+
+  /* Keep the header hierarchy identical before and after expansion. */
+  body[data-route="urban"] .mobile-research-section,
+  body[data-route="transport"] .mobile-research-section,
+  body[data-route="housing"] .mobile-research-section,
+  body[data-route="culture"] .mobile-research-section{
+    padding-top:24px;
+    padding-bottom:24px;
+  }
+  body[data-route="urban"] .mobile-research-section .k-side-no,
+  body[data-route="transport"] .mobile-research-section .k-side-no,
+  body[data-route="housing"] .mobile-research-section .k-side-no,
+  body[data-route="culture"] .mobile-research-section .k-side-no{
+    font-size:12.5px!important;
+    line-height:1.4!important;
+    font-weight:850!important;
+  }
+  body[data-route="urban"] .mobile-research-section .k-side-title,
+  body[data-route="transport"] .mobile-research-section .k-side-title,
+  body[data-route="housing"] .mobile-research-section .k-side-title,
+  body[data-route="culture"] .mobile-research-section .k-side-title{
+    margin-top:5px!important;
+    font-size:16.5px!important;
+    line-height:1.48!important;
+    font-weight:760!important;
+    letter-spacing:-.01em!important;
+  }
+  body[data-route="urban"] .mobile-research-section .k-main-title,
+  body[data-route="transport"] .mobile-research-section .k-main-title,
+  body[data-route="housing"] .mobile-research-section .k-main-title,
+  body[data-route="culture"] .mobile-research-section .k-main-title{
+    margin-top:10px!important;
+    font-size:15px!important;
+    line-height:1.68!important;
+    font-weight:620!important;
+    letter-spacing:0!important;
+    color:#405A6D!important;
+  }
+  body[data-route="urban"] .mobile-research-section .k-main-note,
+  body[data-route="transport"] .mobile-research-section .k-main-note,
+  body[data-route="housing"] .mobile-research-section .k-main-note,
+  body[data-route="culture"] .mobile-research-section .k-main-note{
+    margin-top:7px!important;
+    font-size:13.5px!important;
+    line-height:1.68!important;
+    font-weight:400!important;
+    color:#718493!important;
+  }
+
+  /* Question headers also keep one size when opening/closing. */
+  body[data-route="urban"] .mobile-question-accordion .mobile-question-title > .k-kicker,
+  body[data-route="transport"] .mobile-question-accordion .mobile-question-title > .k-kicker,
+  body[data-route="housing"] .mobile-question-accordion .mobile-question-title > .k-kicker,
+  body[data-route="culture"] .mobile-question-accordion .mobile-question-title > .k-kicker{
+    font-size:12.5px!important;
+    line-height:1.4!important;
+    font-weight:850!important;
+  }
+  body[data-route="urban"] .mobile-question-accordion .mobile-question-title > .q,
+  body[data-route="transport"] .mobile-question-accordion .mobile-question-title > .role,
+  body[data-route="housing"] .mobile-question-accordion .mobile-question-title > .role,
+  body[data-route="culture"] .mobile-question-accordion .mobile-question-title > .q{
+    font-size:16px!important;
+    line-height:1.55!important;
+    font-weight:720!important;
+    letter-spacing:-.005em!important;
+  }
+
+  /* Robust descendant selector: accordion DOM wraps score cards inside .mobile-section-body,
+     so the old direct-child selector could miss them after transformation. */
+  body[data-route="urban"] .has-mobile-score-compare .k-score-top,
+  body[data-route="transport"] .has-mobile-score-compare .k-score-top,
+  body[data-route="housing"] .has-mobile-score-compare .k-score-top{
+    display:none!important;
+  }
+}
+</style>
+
+
+<style id="v1-6-9-dashboard-mobile-accordion">
+/* V1.6.9 — 任期行動總覽手機收合測試。只改呈現，不改既有資料、數字或查核內容。 */
+.dash-mobile-acc-head{display:none}
+.dash-mobile-static-head{display:none}
+.dash-mobile-acc-body{display:block}
+@media(max-width:640px){
+  body[data-route="dashboard"] .dash-mobile-accordion{
+    margin-top:18px;
+    border-bottom:1px solid #DCE5EB;
+  }
+  body[data-route="dashboard"] .dash-mobile-acc-head{
+    appearance:none;
+    width:100%;
+    border:0;
+    background:transparent;
+    padding:16px 2px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    text-align:left;
+    color:#243746;
+    cursor:pointer;
+    font:inherit;
+  }
+  body[data-route="dashboard"] .dash-mobile-acc-title{
+    display:block;
+    font-size:17px;
+    line-height:1.45;
+    font-weight:800;
+    letter-spacing:.01em;
+  }
+  body[data-route="dashboard"] .dash-mobile-acc-meta{
+    display:block;
+    margin-top:4px;
+    color:#758592;
+    font-size:12.5px;
+    line-height:1.55;
+    font-weight:500;
+  }
+  body[data-route="dashboard"] .dash-mobile-acc-chevron{
+    width:9px;
+    height:9px;
+    border-right:1.8px solid #60788A;
+    border-bottom:1.8px solid #60788A;
+    transform:rotate(-45deg);
+    transition:transform .18s ease;
+    flex:0 0 auto;
+    margin-right:5px;
+  }
+  body[data-route="dashboard"] .dash-mobile-accordion.is-open .dash-mobile-acc-chevron{
+    transform:rotate(45deg);
+  }
+  body[data-route="dashboard"] .dash-mobile-accordion:not(.is-open) > .dash-mobile-acc-body{
+    display:none;
+  }
+  body[data-route="dashboard"] .dash-mobile-acc-body{
+    padding:0 0 18px;
+  }
+  /* 手機外層已有收合表頭，展開後不再重複原本 section header。桌機仍照原樣顯示。 */
+  body[data-route="dashboard"] .dash-mobile-accordion > .dash-mobile-acc-body > .dash-section{
+    margin-top:0;
+  }
+  body[data-route="dashboard"] .dash-mobile-accordion > .dash-mobile-acc-body > .dash-section > .dash-section-head{
+    display:none !important;
+  }
+  /* 「這些數字怎麼算」展開後減少框中框；內容文字完全保留。 */
+  body[data-route="dashboard"] .dash-mobile-accordion-definitions .definition-grid{
+    gap:0;
+  }
+  body[data-route="dashboard"] .dash-mobile-accordion-definitions .definition{
+    border:0;
+    border-radius:0;
+    background:transparent;
+    padding:15px 2px;
+    box-shadow:none;
+    border-top:1px solid #E7EDF2;
+  }
+  body[data-route="dashboard"] .dash-mobile-accordion-definitions .definition:first-child{
+    border-top:0;
+    padding-top:4px;
+  }
+  body[data-route="dashboard"] .dash-mobile-accordion-definitions .definition .icon{
+    width:34px;height:34px;border-radius:10px;margin-bottom:10px;
+  }
+  body[data-route="dashboard"] .dash-mobile-accordion-definitions .definition .icon svg{width:18px;height:18px}
+  body[data-route="dashboard"] .dash-mobile-accordion-definitions .definition h3{font-size:15.5px;line-height:1.45}
+  body[data-route="dashboard"] .dash-mobile-accordion-definitions .definition p{font-size:13px;line-height:1.72}
+  /* 「為什麼要特別看新啟動」改成單列收合；展開後沿用完整原文，不重複顯示標題卡。 */
+  body[data-route="dashboard"] .dash-mobile-accordion-why .why-start{
+    margin:0;
+    border:0;
+    border-radius:0;
+    background:transparent;
+    box-shadow:none;
+    padding:2px 2px 4px;
+  }
+  body[data-route="dashboard"] .dash-mobile-accordion-why .why-start h2{display:none}
+
+  /* 公平比較規則展開後沿用原內容，但拿掉第二層醒目側線，避免框層太多。 */
+  body[data-route="dashboard"] .dash-mobile-accordion-method .method-strip{
+    margin-top:0;
+    border-left:0;
+    border-radius:14px;
+    padding:15px 16px;
+    font-size:12.8px;
+    line-height:1.72;
+  }
+  /* 13 類分布：桌機保留完整矩陣；手機改為任期切換＋非 0 類別摘要。 */
+  body[data-route="dashboard"] .dash-mobile-accordion-matrix .matrix{
+    -webkit-overflow-scrolling:touch;
+  }
+  body[data-route="dashboard"] .dashboard-matrix-desktop{display:none!important}
+  body[data-route="dashboard"] .dashboard-matrix-mobile{display:block}
+  body[data-route="dashboard"] .matrix-term-tabs{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:6px;
+    margin:2px 0 16px;
+  }
+  body[data-route="dashboard"] .matrix-term-tab{
+    appearance:none;
+    border:1px solid #D7E2EA;
+    border-radius:13px;
+    background:#F5F8FA;
+    color:#496171;
+    padding:10px 6px 9px;
+    min-width:0;
+    font:inherit;
+    text-align:center;
+    cursor:pointer;
+  }
+  body[data-route="dashboard"] .matrix-term-tab strong{
+    display:block;
+    font-size:14px;
+    line-height:1.25;
+    font-weight:800;
+    color:inherit;
+  }
+  body[data-route="dashboard"] .matrix-term-tab span{
+    display:block;
+    margin-top:3px;
+    font-size:11.5px;
+    line-height:1.25;
+    font-weight:650;
+    color:inherit;
+    opacity:.82;
+  }
+  body[data-route="dashboard"] .matrix-term-tab.is-active{
+    background:#214C66;
+    border-color:#214C66;
+    color:#fff;
+  }
+  body[data-route="dashboard"] .matrix-mobile-panel{display:none}
+  body[data-route="dashboard"] .matrix-mobile-panel.is-active{display:block}
+  body[data-route="dashboard"] .matrix-focus-list{
+    display:grid;
+    gap:12px;
+  }
+  body[data-route="dashboard"] .matrix-focus-row{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:5px 12px;
+    align-items:center;
+    padding:0 1px;
+  }
+  body[data-route="dashboard"] .matrix-focus-row a{
+    color:#263B4A;
+    text-decoration:none;
+    font-size:14px;
+    line-height:1.45;
+    font-weight:720;
+  }
+  body[data-route="dashboard"] .matrix-focus-count{
+    color:#214C66;
+    font-size:13px;
+    font-weight:800;
+    white-space:nowrap;
+  }
+  body[data-route="dashboard"] .matrix-focus-track{
+    grid-column:1 / -1;
+    height:5px;
+    border-radius:999px;
+    background:#EDF2F5;
+    overflow:hidden;
+  }
+  body[data-route="dashboard"] .matrix-focus-bar{
+    height:100%;
+    width:var(--matrix-pct);
+    border-radius:999px;
+    background:#9AB5C5;
+  }
+  body[data-route="dashboard"] .matrix-zero-details,
+  body[data-route="dashboard"] .matrix-full-details{
+    margin-top:15px;
+    border-top:1px solid #E3EAEF;
+  }
+  body[data-route="dashboard"] .matrix-zero-details summary,
+  body[data-route="dashboard"] .matrix-full-details summary{
+    list-style:none;
+    cursor:pointer;
+    padding:13px 1px 2px;
+    color:#617583;
+    font-size:12.5px;
+    line-height:1.5;
+    font-weight:700;
+  }
+  body[data-route="dashboard"] .matrix-zero-details summary::-webkit-details-marker,
+  body[data-route="dashboard"] .matrix-full-details summary::-webkit-details-marker{display:none}
+  body[data-route="dashboard"] .matrix-zero-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+    padding-top:10px;
+  }
+  body[data-route="dashboard"] .matrix-zero-list a{
+    display:inline-flex;
+    padding:6px 9px;
+    border-radius:999px;
+    background:#F1F4F6;
+    color:#70818D;
+    text-decoration:none;
+    font-size:11.5px;
+    line-height:1.3;
+  }
+  body[data-route="dashboard"] .matrix-full-scroll{
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    margin-top:10px;
+    padding-bottom:4px;
+  }
+  body[data-route="dashboard"] .matrix-full-scroll .matrix{min-width:620px}
+  body[data-route="dashboard"] .dash-mobile-accordion-matrix .dash-footnote{
+    margin-top:14px;
+    font-size:11.5px;
+    line-height:1.65;
+  }
+  body[data-route="dashboard"] .dash-mobile-accordion-matrix .dash-footnote{display:none!important}
+  body[data-route="dashboard"] .dash-mobile-static-head{
+    display:block;
+    margin:0 0 16px;
+  }
+  body[data-route="dashboard"] .dash-mobile-static-head .dash-mobile-acc-title,
+  body[data-route="dashboard"] .dash-mobile-static-head .dash-mobile-acc-meta{display:block}
+  body[data-route="dashboard"] .dashboard-matrix-section > .dash-section-head{display:none!important}
+  body[data-route="dashboard"] .dashboard-matrix-section .dash-footnote{display:none!important}
+}
+@media(min-width:641px){
+  body[data-route="dashboard"] .dashboard-matrix-mobile{display:none!important}
+  body[data-route="dashboard"] .dashboard-matrix-desktop{display:block}
 }
 </style>
 
@@ -6137,10 +6483,10 @@ return `<div class="k-page">
 <section class="k-section white pub-section" id="pub-score"><div class="k-wrap"><div class="k-section-head"><div><div class="k-side-no">09｜政府表現</div><div class="k-side-title">把跨任期工程拆開後，<br>各任地方政府做得怎麼樣？</div></div><div><h2 class="k-main-title">公共空間與文化是地方可直接控制的領域，所以真正完成並開放市民使用比政策宣布更重要。</h2></div></div>
 <div class="k-score-table">
 <div class="k-cell head">任期</div><div class="k-cell head">執行</div><div class="k-cell head">觸及</div><div class="k-cell head">成果</div><div class="k-cell head">影響</div><div class="k-cell head">公平</div>
-<div class="k-cell"><strong>鄭文燦第一任</strong><br><small>2014–2018｜鄭文燦</small></div><div class="k-cell"><strong>4</strong></div><div class="k-cell"><strong>3</strong></div><div class="k-cell"><strong>3</strong></div><div class="k-cell"><strong>2</strong></div><div class="k-cell"><strong>3</strong></div>
-<div class="k-cell"><strong>鄭文燦第二任</strong><br><small>2018–2022｜鄭文燦</small></div><div class="k-cell"><strong>4</strong></div><div class="k-cell"><strong>4</strong></div><div class="k-cell"><strong>4</strong></div><div class="k-cell"><strong>3</strong></div><div class="k-cell"><strong>3</strong></div>
-<div class="k-cell"><strong>張善政第一任</strong><br><small>2022–2026｜張善政＊</small></div><div class="k-cell"><strong>4</strong></div><div class="k-cell"><strong>4</strong></div><div class="k-cell"><strong>3</strong></div><div class="k-cell"><strong>3</strong></div><div class="k-cell"><strong>3</strong></div>
-</div><div class="k-footnote"><strong>吳志揚任期：</strong>既有文化與公園基礎存在，但缺少足夠完整、可與升格後同口徑比較的2010–2014｜吳志揚使用與品質資料，因此不硬打完整五項分數。</div></div></section>
+<div class="k-cell"><strong>鄭文燦第一任</strong><br><small>2014–2018｜鄭文燦</small></div><div class="k-cell"><strong>4</strong><br><small>木博館、土地公文化館實際開館，也把橫山、新總圖與桃美館推進正式執行；但大型代表館舍多數任內尚未完成。</small></div><div class="k-cell"><strong>3</strong><br><small>已有新館舍實際提供服務，但整體公共文化覆蓋仍未進入後來大型硬體大量投入使用的規模。</small></div><div class="k-cell"><strong>3</strong><br><small>文化館舍供給與機構多樣性確實增加，鐵玫瑰也走向專業策展；但主要大型成果仍待後續任期兌現。</small></div><div class="k-cell"><strong>2</strong><br><small>對後續文化結構影響很大，但任期內還不足以證明桃園日常文化生活已廣泛改變。</small></div><div class="k-cell"><strong>N/A</strong><br><small>有公共文化擴張方向，但缺完整同口徑的區域可近性、人口與不同族群使用資料，不硬評公平性。</small></div>
+<div class="k-cell"><strong>鄭文燦第二任</strong><br><small>2018–2022｜鄭文燦</small></div><div class="k-cell"><strong>4</strong><br><small>橫山、新總圖真正開放，桃美館主體大幅推進，特色／共融公園制度也逐步成形。</small></div><div class="k-cell"><strong>3</strong><br><small>館舍、文化品牌與公園體系的覆蓋增加；但新總圖接近任期末才開館，後續大量使用不能全部回算這一任。</small></div><div class="k-cell"><strong>4</strong><br><small>大型閱讀與書藝設施真正可用，特色公園也從零散案例走向制度化，直接改善相對明確。</small></div><div class="k-cell"><strong>3</strong><br><small>城市文化結構已有明顯變化，但更大規模的日常使用與體感是在下一任才繼續展開。</small></div><div class="k-cell"><strong>N/A</strong><br><small>有「一區一旗艦」等均衡布局意圖，但缺完整同口徑的每區人均文化資源、交通可近性與族群使用資料。</small></div>
+<div class="k-cell"><strong>張善政第一任</strong><br><small>2022–2026｜張善政＊</small></div><div class="k-cell"><strong>4</strong><br><small>七座旗艦公園完成、兒美館開館、中原開放、淘動漫活化，活動與場館營運持續深化；但公園維護問題使執行尚不到滿分。</small></div><div class="k-cell"><strong>3</strong><br><small>營運、活化與品牌深化確實觸及大量人群，但不少熱門場域屬跨任期資產，不能把全部人流歸給本任。</small></div><div class="k-cell"><strong>3</strong><br><small>成熟與跨任期資產真正投入使用，策展與品牌深化有進步；但公園可靠度、回訪率、滿意度與成本效率證據仍不足。</small></div><div class="k-cell"><strong>3</strong><br><small>公園、兒美館、中原與文化活動已形成可感知變化，但屬跨任期共享成果，尚不足證明全市已形成高密度日常文化生活。</small></div><div class="k-cell"><strong>N/A</strong><br><small>有一區一旗艦、藝術巡演與全齡設計等公平性意圖，但缺每區人均資源、交通可近性與不同所得／年齡使用率資料。</small></div>
+</div><div class="k-footnote"><strong>吳志揚任期：</strong>既有文化與公園基礎存在，但缺少足夠完整、可與升格後同口徑比較的2010–2014｜吳志揚使用與品質資料，因此不硬打完整五項分數。<br><strong>公平性：</strong>三任皆暫列 N/A；不是代表沒有均衡布局，而是目前缺足夠完整、同口徑的區域可近性與不同族群使用資料，不能硬給分。</div></div></section>
 
 <section class="k-section dark pub-section" id="pub-final"><div class="k-final"><div class="num">10｜最後判讀</div><h2>所以，桃園這些年的公共空間和文化生活，有真的進步嗎？</h2><p><strong>有，而且這一類是比較容易直接看得到的進步。</strong>公園從傳統遊具轉向共融與特色化，圖書館館舍、館藏與借閱都成長，桃園也逐步長出木博館、書法館、兒童美術館與文創園區。</p><p><strong>鄭文燦八年</strong>最大的特色是補文化設施與公共空間基礎量能；<strong>張善政任內</strong>則延續跨任期館舍，並把既有公園與文化場館往品質與營運推進。這裡所稱的「張任內成果」，主要指後續施工、開放、營運與使用結果，不把鄭任內已完成的競圖、規劃或主體施工重新歸給張。</p><p>但桃園市立美術館母館至2026｜張善政仍未正式開館，而且還不能證明每個行政區居民都同樣容易享受到高品質公共空間。</p><p>所以目前最準確的結論是：<strong>公共空間與文化生活確實變豐富了；下一階段要驗證的是既有空間能不能長期好用、好營運，而且不要只集中在少數城市節點。</strong></p></div></section>
 
@@ -6301,6 +6647,23 @@ const auditGroups=(data,mode)=>termData.map(t=>`<details class="audit-group">
   <summary><span>${t.name}</span><span class="audit-count">${(data[t.key]||[]).length} 項</span></summary>
   <div class="audit-list">${(data[t.key]||[]).map(renderAuditItem).join('')}</div>
 </details>`).join('');
+const matrixShortNames=['鄭一','鄭二','張一'];
+const mobileMatrixPanels=termData.map((term,termIndex)=>{
+  const rows=categoryMatrix.map((item,categoryIndex)=>({item,count:item.counts[termIndex],categoryIndex}));
+  const nonZero=rows.filter(row=>row.count>0).sort((a,b)=>(b.count-a.count)||(a.categoryIndex-b.categoryIndex));
+  const zero=rows.filter(row=>row.count===0);
+  const maxCount=Math.max(1,...nonZero.map(row=>row.count));
+  return `<div class="matrix-mobile-panel ${termIndex===0?'is-active':''}" data-matrix-panel="${termIndex}">
+    <div class="matrix-focus-list">${nonZero.map(row=>`<div class="matrix-focus-row">
+      <a href="#${row.item.route}">${row.item.no}｜${row.item.title}</a>
+      <span class="matrix-focus-count">${row.count}項</span>
+      <div class="matrix-focus-track"><div class="matrix-focus-bar" style="--matrix-pct:${Math.round(row.count/maxCount*100)}%"></div></div>
+    </div>`).join('')}</div>
+    <details class="matrix-zero-details"><summary>其餘 ${zero.length} 類｜0項</summary><div class="matrix-zero-list">${zero.map(row=>`<a href="#${row.item.route}">${row.item.no}｜${row.item.title}</a>`).join('')}</div></details>
+  </div>`;
+}).join('');
+const mobileMatrixFull=``;
+
 
 return `<section class="term-dash"><div class="container">
   <div class="dash-hero">
@@ -6309,32 +6672,48 @@ return `<section class="term-dash"><div class="container">
       <h1 class="h1">本站目前已查核的「新啟動重點」</h1>
       <p class="lead">這裡不是在數「任內做過多少事」，而是用同一套標準確認：哪些重大制度、建設或全市服務，是真的在該任期第一次開始執行。延續前任、只把原有政策做得更大、任內完成並開始使用、中央必辦，以及無法公平比較的細項，都不計進這個數字。</p>
     </div>
-    <div class="dash-note"><strong>9／4／5 是「本站目前已查核的新啟動重點」，不是施政總分</strong><p>三任已用同一套標準完成總稽核與反方壓力測試。這些數字只回答「目前查到多少件真正新做、而且影響較大的事」，不代表任內所有工作，也不等於政策規模、完成度、影響力或市民滿意度。</p></div>
+    
   </div>
 
 
-  <section class="why-start" aria-labelledby="why-new-start-title">
-    <h2 id="why-new-start-title">為什麼要特別看「新啟動」？</h2>
-    <p>因為一座城市很多成果都會跨任期。有人負責提出、有人負責規劃、有人負責施工，也可能到下一任才正式完工或開放。</p>
-    <p>如果只看「哪一任完成」，很容易把前面的規劃與投入忽略掉；但如果只看「誰最早提過」，又可能把真正把事情推進執行的人低估。</p>
-    <p>所以我另外整理「新啟動」，想看的不是誰剪綵比較多，而是：</p>
-    <p class="why-emphasis">每一任政府到底有沒有主動開出新的政策、制度、建設或全市服務，替桃園增加新的發展方向。</p>
-    <p>這也能幫助我理解一件事：</p>
-    <p class="why-emphasis">不同任期，是在延續既有城市路線，還是有另外開出新的路？</p>
-    <p>但「新啟動比較多」不代表施政一定比較好。</p>
-    <p>有些政府的價值可能在於把前任留下的大型建設做好、把卡關案突破、或把既有制度營運得更成熟。</p>
-    <p class="why-final">所以這一頁不是政績排行榜，而是一張「每一任新開了哪些路」的城市帳本。</p>
-  </section>
+  <div class="dash-mobile-accordion dash-mobile-accordion-why" data-dashboard-accordion="why-start">
+    <button type="button" class="dash-mobile-acc-head" aria-expanded="false">
+      <span class="dash-mobile-acc-title">為什麼要特別看「新啟動」？</span>
+      <span class="dash-mobile-acc-chevron" aria-hidden="true"></span>
+    </button>
+    <div class="dash-mobile-acc-body">
+      <section class="why-start" aria-labelledby="why-new-start-title">
+        <h2 id="why-new-start-title">為什麼要特別看「新啟動」？</h2>
+        <p>因為一座城市很多成果都會跨任期。有人負責提出、有人負責規劃、有人負責施工，也可能到下一任才正式完工或開放。</p>
+        <p>如果只看「哪一任完成」，很容易把前面的規劃與投入忽略掉；但如果只看「誰最早提過」，又可能把真正把事情推進執行的人低估。</p>
+        <p>所以我另外整理「新啟動」，想看的不是誰剪綵比較多，而是：</p>
+        <p class="why-emphasis">每一任政府到底有沒有主動開出新的政策、制度、建設或全市服務，替桃園增加新的發展方向。</p>
+        <p>這也能幫助我理解一件事：</p>
+        <p class="why-emphasis">不同任期，是在延續既有城市路線，還是有另外開出新的路？</p>
+        <p>但「新啟動比較多」不代表施政一定比較好。</p>
+        <p>有些政府的價值可能在於把前任留下的大型建設做好、把卡關案突破、或把既有制度營運得更成熟。</p>
+        <p class="why-final">所以這一頁不是政績排行榜，而是一張「每一任新開了哪些路」的城市帳本。</p>
+      </section>
+    </div>
+  </div>
 
+  <div class="dash-mobile-accordion dash-mobile-accordion-definitions" data-dashboard-accordion="definitions">
+    <button type="button" class="dash-mobile-acc-head" aria-expanded="false">
+      <span><span class="dash-mobile-acc-title">這些數字怎麼算？</span><span class="dash-mobile-acc-meta">新啟動、其他新做的事、其他重要行動</span></span>
+      <span class="dash-mobile-acc-chevron" aria-hidden="true"></span>
+    </button>
+    <div class="dash-mobile-acc-body">
   <div class="definition-grid">
     <div class="definition"><div class="icon"><i data-lucide="sparkles"></i></div><h3>我們怎麼算「新啟動」？</h3><p>只計重大制度／建設或全市性服務，而且必須是桃園自己提出，或中央已有制度、桃園另外加碼／自訂做法。前朝只有口號、研議或可行性評估，不算已經開始執行。</p></div>
     <div class="definition"><div class="icon"><i data-lucide="layers-3"></i></div><h3>其他新做的事</h3><p>專項／區域服務、政府內部系統或跨局處協作機制也會逐筆保留，但不和重大建設、全市性服務一筆對一筆混算，因此另外呈現。</p></div>
     <div class="definition"><div class="icon"><i data-lucide="git-branch"></i></div><h3>其他重要行動另列</h3><p>承接前任、把原有政策做得更大／更完整、任內完成並開始使用、中央／跨政府共同推動與尚未生效制度都可能很重要，只是不重複計進「新啟動重點」。</p></div>
   </div>
+    </div>
+  </div>
 
   <div class="term-grid">
-    ${termData.map(t=>`<div class="term-card ${t.className}"><div class="term-period">${t.period}</div><div class="term-name">${t.name}</div>
-      <div class="metric"><div class="metric-head"><span class="metric-label">新啟動重點</span><span class="metric-value">${t.core}</span></div><p>符合這一頁的主要計算標準。</p></div>
+    ${termData.map(t=>`<div class="term-card ${t.className}"><div class="term-period">${t.period}</div><div class="term-name">${t.name}<span class="term-core-count">${t.core}項</span></div>
+      <div class="term-subhead">新啟動重點</div>
       <div class="term-stat-grid">
         <div class="term-stat"><span>重大制度／建設</span><strong>${t.s1}</strong></div>
         <div class="term-stat"><span>全市性服務</span><strong>${t.s2}</strong></div>
@@ -6342,17 +6721,30 @@ return `<section class="term-dash"><div class="container">
         <div class="term-stat"><span>中央已有制度，桃園另外加碼</span><strong>${t.b}</strong></div>
       </div>
       <div class="metric"><div class="metric-head"><span class="metric-label">其他新做的事</span><span class="metric-value supplement">${t.supplement}</span></div><p>專項／區域服務、政府內部系統與跨局處協作機制另外列示，不併入上方數字。</p></div>
-      <div class="term-meta-line"><strong>中央／跨政府共同推動：</strong>${t.joint} 項另列<br><strong>資料狀態：</strong>${t.status}</div>
     </div>`).join('')}
   </div>
 
-  <div class="dash-section">
+  <div class="dash-mobile-static-section dash-mobile-accordion-matrix">
+    <div class="dash-mobile-static-head">
+      <span class="dash-mobile-acc-title">每一任把新的力氣放在哪裡？</span>
+      <span class="dash-mobile-acc-meta">13 類議題分布</span>
+    </div>
+  <div class="dash-section dashboard-matrix-section">
     <div class="dash-section-head"><div><div class="eyebrow">13 類分布</div><h2>每一任把新的力氣放在哪裡？</h2></div><p>每格是目前已查核、符合上方計算標準的項目數。</p></div>
-    <div class="matrix">
-      <div class="matrix-row"><div class="matrix-cell">城市議題</div><div class="matrix-cell">鄭 2014–2018</div><div class="matrix-cell">鄭 2018–2022</div><div class="matrix-cell">張 2022–2026</div></div>
-      ${categoryMatrix.map(t=>`<div class="matrix-row data-row"><div class="matrix-cell topic"><a href="#${t.route}">${t.no}｜${t.title}</a></div>${t.counts.map(c=>`<div class="matrix-cell count"><span class="count-badge ${c===0?'zero':''}">${c}</span></div>`).join('')}</div>`).join('')}
+    <div class="dashboard-matrix-desktop">
+      <div class="matrix">
+        <div class="matrix-row"><div class="matrix-cell">城市議題</div><div class="matrix-cell">鄭 2014–2018</div><div class="matrix-cell">鄭 2018–2022</div><div class="matrix-cell">張 2022–2026</div></div>
+        ${categoryMatrix.map(t=>`<div class="matrix-row data-row"><div class="matrix-cell topic"><a href="#${t.route}">${t.no}｜${t.title}</a></div>${t.counts.map(c=>`<div class="matrix-cell count"><span class="count-badge ${c===0?'zero':''}">${c}</span></div>`).join('')}</div>`).join('')}
+      </div>
+    </div>
+    <div class="dashboard-matrix-mobile" data-mobile-matrix>
+      <div class="matrix-term-tabs" role="tablist" aria-label="切換任期">
+        ${termData.map((term,index)=>`<button type="button" class="matrix-term-tab ${index===0?'is-active':''}" data-matrix-term="${index}" role="tab" aria-selected="${index===0?'true':'false'}"><strong>${matrixShortNames[index]}</strong><span>${term.core}項</span></button>`).join('')}
+      </div>
+      ${mobileMatrixPanels}
     </div>
     <div class="dash-footnote">「0」代表目前沒有找到符合這套<strong>新啟動重點</strong>計算標準的項目，不代表該任在這個領域沒有施政、沒有承接工程或沒有成果。那些內容仍在各議題研究頁與「其他重要行動」中呈現。</div>
+  </div>
   </div>
 
   <div class="dash-section">
@@ -6371,7 +6763,15 @@ return `<section class="term-dash"><div class="container">
     <a class="btn secondary" href="https://docs.google.com/spreadsheets/d/1tSW-6fWMYJoHlLeHkMPegumqxijiI_C3/edit?gid=1786981178#gid=1786981178" target="_blank" rel="noopener noreferrer">線上查看完整查核表 →</a>
   </div>
 
+  <div class="dash-mobile-accordion dash-mobile-accordion-method" data-dashboard-accordion="method">
+    <button type="button" class="dash-mobile-acc-head" aria-expanded="false">
+      <span><span class="dash-mobile-acc-title">公平比較規則</span><span class="dash-mobile-acc-meta">任期、前任承接與中央政策怎麼處理</span></span>
+      <span class="dash-mobile-acc-chevron" aria-hidden="true"></span>
+    </button>
+    <div class="dash-mobile-acc-body">
   <div class="method-strip"><strong>公平比較規則：</strong>任期以 4 年為比較單位；張善政 2022–2026 任期尚未完全結束，因此標示資料截止日。前期倡議、研議與可行性評估不等於真正開始執行；前任已進入執行軌道者，本任即使大量施工、把規模做大或完成並開始使用，也不重複計入「新啟動重點」。中央必辦不計，中央／跨政府共同推動另列；件數不作為施政總分。</div>
+    </div>
+  </div>
   <div class="dash-actions"><a class="btn secondary" href="#issues">回 13 類城市議題</a><a class="btn ghost" href="#method">看研究方法</a></div>
 </div></section>`}
 
@@ -6442,7 +6842,7 @@ function teardownMobileScoreComparisons(){
 }
 
 function setupMobileScoreComparison(route){
-  const scoreSectionIds={urban:'urb-score',transport:'e-score',housing:'k-score'};
+  const scoreSectionIds={urban:'urb-score',transport:'e-score',housing:'k-score',culture:'pub-score'};
   const sectionId=scoreSectionIds[route];
   if(!sectionId || !mobileResearchMql.matches) return;
   const section=document.getElementById(sectionId);
@@ -6530,7 +6930,7 @@ function setupMobileScoreComparison(route){
     label.textContent=metric.label;
     const score=document.createElement('div');
     score.className='mobile-score-detail-score';
-    score.textContent=`${metric.score} 分`;
+    score.textContent=/^\d+(?:\.\d+)?$/.test(metric.score)?`${metric.score} 分`:metric.score;
     top.append(label,score);
 
     const meta=document.createElement('div');
@@ -6560,7 +6960,7 @@ function setupMobileScoreComparison(route){
       score.textContent=metric.score;
       score.setAttribute('aria-pressed','false');
       score.setAttribute('aria-controls',detail.id);
-      score.setAttribute('aria-label',`${row.name}，${metric.label} ${metric.score} 分，查看評分原因`);
+      score.setAttribute('aria-label',`${row.name}，${metric.label} ${metric.score}${/^\d+(?:\.\d+)?$/.test(metric.score)?' 分':''}，查看評分原因`);
       score.addEventListener('click',()=>showDetail(score,row,metric));
       summary.appendChild(score);
     });
@@ -6571,7 +6971,7 @@ function setupMobileScoreComparison(route){
   section.classList.add('has-mobile-score-compare');
 }
 
-const MOBILE_RESEARCH_ROUTES=new Set(['urban','transport','housing']);
+const MOBILE_RESEARCH_ROUTES=new Set(['urban','transport','housing','culture']);
 const mobileResearchMql=window.matchMedia('(max-width: 640px)');
 
 function teardownMobileResearchAccordions(){
@@ -6642,9 +7042,10 @@ function setupMobileResearchAccordions(route, anchor){
   const sectionConfig={
     urban:['urb-history','urb-aging','urb-public','urb-oldcity','urb-control','urb-period','urb-reading','urb-score','urb-sources'],
     transport:['e-long','e-control','e-period','e-feel','e-score','e-sources'],
-    housing:['k-long','k-six','k-control','k-support','k-period','k-score','k-sources']
+    housing:['k-long','k-six','k-control','k-support','k-period','k-score','k-sources'],
+    culture:['pub-park','pub-library','pub-culture','pub-life','pub-control','pub-period','pub-reading','pub-score','pub-sources']
   };
-  const questionConfig={urban:'#urb-q .urb-card',transport:'#e-life .k-period-card',housing:'#k-q .k-period-card'};
+  const questionConfig={urban:'#urb-q .urb-card',transport:'#e-life .k-period-card',housing:'#k-q .k-period-card',culture:'#pub-q .pub-card'};
 
   const setSectionState=(section,open,emit=false)=>{
     section.classList.toggle('is-collapsed',!open);
@@ -6764,6 +7165,38 @@ mobileResearchMql.addEventListener('change',()=>{
   }
 });
 
+
+function setupDashboardMobileAccordions(route){
+  if(route!=='dashboard') return;
+  document.querySelectorAll('[data-dashboard-accordion]').forEach(acc=>{
+    const btn=acc.querySelector(':scope > .dash-mobile-acc-head');
+    if(!btn || btn.dataset.bound==='true') return;
+    btn.dataset.bound='true';
+    btn.addEventListener('click',()=>{
+      const open=!acc.classList.contains('is-open');
+      acc.classList.toggle('is-open',open);
+      btn.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+  document.querySelectorAll('[data-mobile-matrix]').forEach(matrix=>{
+    matrix.querySelectorAll('[data-matrix-term]').forEach(tab=>{
+      if(tab.dataset.bound==='true') return;
+      tab.dataset.bound='true';
+      tab.addEventListener('click',()=>{
+        const index=tab.dataset.matrixTerm;
+        matrix.querySelectorAll('[data-matrix-term]').forEach(other=>{
+          const active=other.dataset.matrixTerm===index;
+          other.classList.toggle('is-active',active);
+          other.setAttribute('aria-selected',active?'true':'false');
+        });
+        matrix.querySelectorAll('[data-matrix-panel]').forEach(panel=>{
+          panel.classList.toggle('is-active',panel.dataset.matrixPanel===index);
+        });
+      });
+    });
+  });
+}
+
 function render(){
 const raw=(location.hash||'#home').slice(1);
 const parts=raw.split('/');
@@ -6780,6 +7213,7 @@ document.getElementById('app').innerHTML=trail+v;
 if(window.lucide) lucide.createIcons({attrs:{'aria-hidden':'true'}});
 bind();
 setupMobileResearchAccordions(r,anchor);
+setupDashboardMobileAccordions(r);
 setupResearchSectionTracking(r);
 if(anchor){
   requestAnimationFrame(()=>{
