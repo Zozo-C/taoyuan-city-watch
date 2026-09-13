@@ -2745,18 +2745,293 @@ body[data-route="issues"] .dashboard-entry p{font-size:12.5px;line-height:1.6}
 }
 </style>
 
+
+<style id="investigation-preview-v170">
+/* PREVIEW ONLY — V1.6.9 延伸調查提案。未改既有研究資料。 */
+body[data-route="investigations"],body[data-route="road-paving"]{background:#F7FAFC}
+.inv-wrap{width:min(1120px,calc(100% - 52px));margin:auto}
+.inv-hero{padding:64px 0 42px;border-bottom:1px solid #DCE5EB;background:#FFF}
+.inv-kicker{font-size:13px;font-weight:900;letter-spacing:.05em;color:#C65E83;margin-bottom:12px}
+.inv-title{margin:0;font-size:clamp(38px,4.6vw,60px);line-height:1.12;letter-spacing:-.035em;color:#183247}
+.inv-lead{max-width:780px;margin:16px 0 0;color:#607487;font-size:17px;line-height:1.75}
+.inv-status{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:8px 12px;border-radius:999px;background:#FFF4D9;color:#755C1C;font-size:12.5px;font-weight:900;border:1px solid #EAD8A5}
+.inv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:38px 0 72px}
+.inv-card{display:flex;flex-direction:column;min-height:300px;background:#FFF;border:1px solid #D8E2EA;border-radius:22px;padding:24px;box-shadow:0 10px 26px rgba(31,61,85,.045);transition:.18s ease}
+.inv-card:hover{transform:translateY(-3px);border-color:#9FB4C5;box-shadow:0 18px 38px rgba(31,61,85,.085)}
+.inv-card-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.inv-card-status{display:inline-flex;padding:6px 9px;border-radius:999px;background:#FFF4D9;color:#755C1C;font-size:11.5px;font-weight:900}
+.inv-card-date{font-size:12px;color:#8A99A5}
+.inv-card h2{font-size:24px;line-height:1.42;margin:22px 0 10px;color:#213646}
+.inv-card p{margin:0;color:#607487;font-size:14.5px;line-height:1.75}
+.inv-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:18px}
+.inv-tag{display:inline-flex;padding:6px 9px;border-radius:999px;background:#EEF4F8;color:#4E687D;font-size:11.5px;font-weight:800}
+.inv-card-link{margin-top:auto;padding-top:20px;border-top:1px solid #E8EEF2;color:#355A73;font-size:13px;font-weight:900;display:flex;justify-content:space-between}
+.inv-empty{border-style:dashed;background:#FAFCFD;box-shadow:none}
+
+.inv-article{padding:54px 0 84px}
+.inv-breadcrumb{font-size:13px;color:#6D7F8D;margin-bottom:22px}.inv-breadcrumb a{text-decoration:underline;text-underline-offset:3px}
+.inv-article-head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:28px;align-items:start}
+.inv-answer{background:#173A54;color:#FFF;border-radius:22px;padding:24px}
+.inv-answer small{display:block;color:#BCD0DE;font-size:12px;font-weight:900;margin-bottom:10px}
+.inv-answer strong{font-size:20px;line-height:1.65}
+.inv-answer p{margin:12px 0 0;color:#E6EEF4;font-size:13.5px;line-height:1.7}
+.inv-section{padding:48px 0;border-top:1px solid #DCE5EB}
+.inv-section h2{font-size:28px;line-height:1.35;margin:0 0 10px;color:#203646}
+.inv-section-intro{max-width:800px;color:#607487;margin:0 0 24px;line-height:1.75}
+.inv-verdict-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.inv-verdict{background:#FFF;border:1px solid #D8E2EA;border-radius:18px;padding:19px}
+.inv-verdict .mark{font-size:12px;font-weight:900;margin-bottom:8px;color:#48677F}
+.inv-verdict strong{display:block;font-size:18px;line-height:1.5;color:#243A4B}
+.inv-verdict p{margin:8px 0 0;color:#637583;font-size:13.5px;line-height:1.7}
+.inv-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.inv-flow-step{background:#FFF;border:1px solid #D8E2EA;border-radius:16px;padding:16px}
+.inv-flow-step strong{display:block;font-size:15px;color:#274257;margin-bottom:7px}
+.inv-flow-step span{font-size:12.5px;color:#718492;line-height:1.6}
+.inv-flow-step.hot{background:#EFF6FA;border-color:#AFC6D6}
+.inv-case-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.inv-case{background:#FFF;border:1px solid #D8E2EA;border-radius:18px;padding:20px}
+.inv-case .place{font-size:12px;font-weight:900;color:#6A8091}.inv-case h3{font-size:20px;margin:8px 0;color:#263E50}.inv-case .big{font-size:28px;font-weight:950;color:#244A64;margin:10px 0}.inv-case p{font-size:13px;color:#637583;line-height:1.7;margin:0}.inv-case .watch{margin-top:14px;padding-top:12px;border-top:1px solid #E8EEF2;font-size:12px;font-weight:900;color:#7A5C20}
+.inv-check-table{width:100%;border-collapse:separate;border-spacing:0 8px}.inv-check-table td{background:#FFF;border-top:1px solid #D8E2EA;border-bottom:1px solid #D8E2EA;padding:14px 16px;font-size:13.5px}.inv-check-table td:first-child{border-left:1px solid #D8E2EA;border-radius:12px 0 0 12px;font-weight:800;color:#2D4658}.inv-check-table td:last-child{border-right:1px solid #D8E2EA;border-radius:0 12px 12px 0;color:#5E7282}
+.inv-method-note{background:#F1F6F9;border-left:4px solid #66869E;padding:17px 18px;border-radius:0 14px 14px 0;color:#526B7D;font-size:13.5px;line-height:1.75}
+.inv-source-list{display:grid;gap:9px}.inv-source-list a{display:block;background:#FFF;border:1px solid #D8E2EA;border-radius:13px;padding:13px 15px;font-size:13.5px;font-weight:850}.inv-source-list small{display:block;color:#718492;font-weight:500;margin-top:4px;line-height:1.55}
+.inv-e-entry{margin:22px 0 0;background:#F4F8FB;border:1px solid #CFE0EA;border-radius:18px;padding:18px 20px;display:flex;justify-content:space-between;gap:18px;align-items:center}.inv-e-entry small{display:block;color:#C65E83;font-weight:900;margin-bottom:5px}.inv-e-entry strong{display:block;color:#233C4E;font-size:17px}.inv-e-entry p{margin:4px 0 0;color:#647786;font-size:13px;line-height:1.65}
+@media(max-width:850px){.inv-grid,.inv-article-head,.inv-case-grid{grid-template-columns:1fr}.inv-flow{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.inv-wrap{width:calc(100% - 28px)}.inv-hero{padding:38px 0 28px}.inv-title{font-size:31px}.inv-lead{font-size:15px}.inv-grid{grid-template-columns:1fr;padding:26px 0 52px}.inv-card{min-height:0;padding:18px}.inv-article{padding:32px 0 60px}.inv-section{padding:34px 0}.inv-section h2{font-size:22px}.inv-verdict-grid,.inv-flow{grid-template-columns:1fr}.inv-answer{padding:18px}.inv-answer strong{font-size:17px}.inv-e-entry{align-items:flex-start;flex-direction:column}}
+</style>
+
+
+<style id="road-heatmap-preview-v171">
+/* 延伸調查 01｜道路施工熱度圖互動版型預覽。
+   IMPORTANT: demo intensity is for UI review only; formal six-month counts are not inserted yet. */
+.heat-shell{margin:0 0 42px;padding:24px;background:#FFFFFF;border:1px solid #D8E2EA;border-radius:24px;box-shadow:0 12px 30px rgba(31,61,85,.045)}
+.heat-head{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;margin-bottom:20px}
+.heat-head h2{margin:0;color:#203646;font-size:28px;line-height:1.35}
+.heat-head p{margin:8px 0 0;max-width:720px;color:#607487;font-size:14px;line-height:1.75}
+.heat-preview-badge{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border-radius:999px;background:#FFF4D9;border:1px solid #EAD8A5;color:#755C1C;font-size:11.5px;font-weight:900;white-space:nowrap}
+.heat-controls{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 20px}
+.heat-control-group{display:flex;gap:7px;flex-wrap:wrap;padding-right:10px;border-right:1px solid #E2E9EE}.heat-control-group:last-child{border-right:0}
+.heat-chip{appearance:none;border:1px solid #D5E0E8;background:#F7FAFC;color:#496273;border-radius:999px;padding:8px 12px;font:inherit;font-size:12.5px;font-weight:850;cursor:pointer;transition:.15s ease}
+.heat-chip:hover{border-color:#99B0C0;background:#FFF}.heat-chip.is-active{background:#214C66;border-color:#214C66;color:#FFF}
+.heat-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,.6fr);gap:20px;align-items:stretch}
+.heat-map-card{position:relative;min-height:600px;overflow:hidden;border-radius:20px;background:#F2F6F9;border:1px solid #D8E2EA}
+.heat-map-base{position:absolute;inset:22px 10% 22px 6%;width:84%;height:calc(100% - 44px);object-fit:contain;opacity:.35;filter:grayscale(1) contrast(.9)}
+.heat-map-note{position:absolute;left:16px;bottom:14px;z-index:5;padding:7px 9px;border-radius:10px;background:rgba(255,255,255,.9);border:1px solid #D8E2EA;color:#6A7D8B;font-size:10.5px;line-height:1.45;max-width:250px}
+.heat-spot{--level:.3;--heat-core:rgba(255,209,59,.78);--heat-mid:rgba(255,151,41,.52);--heat-ring:rgba(255,151,41,0);position:absolute;z-index:3;transform:translate(-50%,-50%);width:clamp(62px,10vw,116px);aspect-ratio:1;border:0;background:radial-gradient(circle,var(--heat-core) 0%,var(--heat-mid) 42%,var(--heat-ring) 76%);border-radius:50%;cursor:pointer;display:grid;place-items:center;padding:0;transition:transform .16s ease,filter .16s ease,box-shadow .16s ease;-webkit-tap-highlight-color:transparent;box-shadow:0 0 0 1px rgba(255,255,255,.14) inset}
+.heat-spot:hover,.heat-spot.is-selected{transform:translate(-50%,-50%) scale(1.1);filter:saturate(1.18) contrast(1.04)}
+.heat-spot.no-heat{background:transparent!important;box-shadow:none!important;filter:none!important}
+.heat-spot.no-heat:hover,.heat-spot.no-heat.is-selected{filter:none!important}
+.heat-spot.no-heat.is-selected::after{display:none}
+.heat-spot.no-heat .heat-label{border:1px dashed #C8D4DC;color:#7B8B96;background:rgba(255,255,255,.94)}
+.heat-spot.no-heat.is-selected .heat-label{border-style:solid;border-color:#7F98A9;color:#29475C;box-shadow:0 0 0 3px rgba(127,152,169,.14)}
+.heat-spot.is-selected::after{content:'';position:absolute;width:48%;height:48%;border:2px solid rgba(83,28,119,.5);border-radius:50%;box-shadow:0 0 0 5px rgba(255,255,255,.68)}
+.heat-label{position:relative;z-index:4;display:inline-flex;align-items:center;justify-content:center;min-width:46px;padding:5px 7px;border-radius:999px;background:rgba(255,255,255,.96);box-shadow:0 2px 10px rgba(24,50,71,.12);color:#17384F;font-size:11px;font-weight:900;white-space:nowrap;pointer-events:none}
+.heat-side{display:flex;flex-direction:column;border:1px solid #D8E2EA;border-radius:20px;background:#FBFDFE;padding:20px}
+.heat-side-kicker{font-size:11.5px;font-weight:900;color:#C65E83;letter-spacing:.04em}
+.heat-side h3{margin:7px 0 4px;font-size:25px;color:#20394C;line-height:1.35}
+.heat-side .heat-read{display:inline-flex;width:max-content;margin-top:8px;padding:6px 9px;border-radius:999px;background:#EAF2F7;color:#315B76;font-size:11.5px;font-weight:900}
+.heat-data-state{margin:18px 0 0;padding:14px;border-radius:14px;background:#FFF7E6;border:1px solid #EAD9AE;color:#6E5B2B;font-size:12.5px;line-height:1.68}
+.heat-mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}.heat-mini{padding:12px;border-radius:13px;background:#FFF;border:1px solid #E0E8ED}.heat-mini span{display:block;color:#718391;font-size:10.5px;font-weight:800}.heat-mini strong{display:block;margin-top:5px;color:#2B495E;font-size:15px}.heat-mini strong.pending{font-size:12px;color:#84939E}
+.heat-case-list{display:grid;gap:8px;margin-top:17px}.heat-case{padding:11px 12px;border-radius:12px;background:#FFF;border:1px solid #E1E8ED}.heat-case strong{display:block;color:#2C475A;font-size:12.5px}.heat-case span{display:block;margin-top:3px;color:#718391;font-size:11.5px;line-height:1.55}
+.heat-side-foot{margin-top:auto;padding-top:17px;color:#6E7F8B;font-size:11.5px;line-height:1.65}
+.heat-legend{display:flex;align-items:center;gap:9px;margin-top:16px;color:#6D7E8A;font-size:11.5px;flex-wrap:wrap}.heat-legend-scale{display:flex;width:150px;height:10px;border-radius:999px;overflow:hidden;background:linear-gradient(90deg,#F8E45C 0%,#FF9F43 34%,#F2555A 68%,#7A3DF0 100%)}
+.heat-warning{margin-top:18px;padding:14px 16px;background:#F1F6F9;border-left:4px solid #66869E;border-radius:0 14px 14px 0;color:#526B7D;font-size:12.5px;line-height:1.7}
+.heat-warning strong{color:#2F4C60}
+@media(max-width:900px){.heat-grid{grid-template-columns:1fr}.heat-map-card{min-height:560px}}
+@media(max-width:640px){.heat-shell{padding:15px;border-radius:18px;margin-bottom:30px}.heat-head{display:block}.heat-head h2{font-size:22px}.heat-head p{font-size:13px}.heat-preview-badge{margin-top:12px}.heat-controls{margin:14px 0}.heat-control-group{border-right:0;padding-right:0}.heat-chip{font-size:11.5px;padding:7px 10px}.heat-map-card{min-height:490px}.heat-map-base{inset:12px 2% 12px 0;width:100%;height:calc(100% - 24px)}.heat-spot{width:78px}.heat-label{font-size:10px;min-width:40px;padding:4px 6px}.heat-side{padding:16px}.heat-side h3{font-size:21px}.heat-map-note{max-width:210px;font-size:9.5px}}
+</style>
+
+
+<style id="road-heatmap-layout-fix-v3">
+/* 2026-09-13 熱度圖資訊卡防溢出版面修正：不改研究內容 */
+.heat-grid>*{min-width:0}
+.heat-side{min-width:0;max-width:100%;overflow:hidden}
+.heat-side h3,.heat-data-state,.heat-case,.heat-side-foot,.heat-mini,.heat-mini strong,.heat-mini span{min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:break-word}
+.heat-read{display:block;width:100%;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.6}
+.heat-data-state{width:100%}
+.heat-mini-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.heat-mini{width:100%;overflow:hidden}
+.heat-case-list{min-width:0;width:100%}
+.heat-case{width:100%;overflow:hidden}
+@media(max-width:1120px){
+  .heat-grid{grid-template-columns:1fr}
+  .heat-map-card{min-height:540px}
+}
+@media(max-width:640px){
+  .heat-mini-grid{grid-template-columns:1fr}
+  .heat-map-card{min-height:470px}
+  .heat-side{padding:15px}
+  .heat-data-state,.heat-case{padding:12px}
+}
+</style>
+
+
+<style id="road-current-snapshot-v4">
+.current-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.current-meta span{display:inline-flex;padding:7px 10px;border-radius:999px;background:#EEF4F8;color:#526A7D;font-size:11.5px;font-weight:850}
+.current-event-list{display:grid;gap:9px;margin-top:16px}
+.current-event{background:#FFF;border:1px solid #E1E8ED;border-radius:13px;padding:12px 13px;min-width:0}
+.current-event-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.current-event strong{display:block;color:#29475C;font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+.current-event .etype{flex:0 0 auto;display:inline-flex;padding:4px 7px;border-radius:999px;background:#EEF4F8;color:#567085;font-size:10.5px;font-weight:850}
+.current-event small{display:block;margin-top:5px;color:#728391;font-size:11.5px;line-height:1.55}
+.election-test-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.election-test{border:1px solid #D8E2EA;background:#FFF;border-radius:18px;padding:20px}
+.election-test .level{font-size:12px;font-weight:900;color:#536D81;margin-bottom:8px}
+.election-test h3{font-size:18px;line-height:1.45;margin:0 0 9px;color:#263D50}
+.election-test p{margin:0;color:#647786;font-size:13.5px;line-height:1.75}
+.election-test.normal,.election-test.watch,.election-test.strong{border-top:1px solid #D8E2EA}
+.election-test .level{display:inline-flex;padding:5px 8px;border-radius:999px;background:#EEF4F8;color:#526A7D}
+/* V12 — 只用 badge 區分需要注意的兩種訊號；卡片本身維持全站白底／灰藍框線。 */
+.election-test.watch .level{background:#FFF2CC;color:#806018;border:1px solid #E9D596}
+.election-test.strong .level{background:#FCE6EC;color:#A23F62;border:1px solid #E9B9C9}
+/* V13 — 2026 區域案例沿用「值得追蹤」黃色 badge；較強證據仍保留粉紅紅色，只在真正達到證據門檻時使用。 */
+.case-signal-badge{display:inline-flex;margin-top:10px;padding:5px 8px;border-radius:999px;font-size:11.5px;font-weight:900;line-height:1.2}
+.case-signal-badge.watch{background:#FFF2CC;color:#806018;border:1px solid #E9D596}
+
+/* V13 — 首屏結論卡：桌機完整顯示；手機只收合補充說明段，不收合整張卡。 */
+.summary-detail-toggle{display:none}
+@media(max-width:640px){
+  body[data-route="road-paving"] .inv-summary-section{padding-top:0!important}
+  body[data-route="road-paving"] .inv-summary-section .inv-verdict-grid{gap:12px}
+  body[data-route="road-paving"] .summary-detail-card{position:relative;padding:18px}
+  body[data-route="road-paving"] .summary-detail-card strong{padding-right:0}
+  body[data-route="road-paving"] .summary-detail-card .summary-detail{display:none;margin-top:10px}
+  body[data-route="road-paving"] .summary-detail-card.is-open .summary-detail{display:block}
+  body[data-route="road-paving"] .summary-title-row{display:flex;align-items:center;gap:12px;margin-top:8px}
+  body[data-route="road-paving"] .summary-title-row strong{flex:1;min-width:0;margin:0}
+  body[data-route="road-paving"] .summary-detail-toggle{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border:0;background:transparent;color:#5F7687;padding:0;margin:0;cursor:pointer}
+  body[data-route="road-paving"] .summary-detail-toggle .mobile-chevron{position:relative;right:auto;top:auto;transform:rotate(-45deg);width:9px;height:9px;margin:0}
+  body[data-route="road-paving"] .summary-detail-card.is-open .summary-detail-toggle .mobile-chevron{transform:rotate(45deg)}
+}
+.current-caveat{margin-top:14px;padding:13px 15px;border-radius:14px;background:#F7FAFC;border:1px solid #DDE6EC;color:#5A7080;font-size:12px;line-height:1.72}
+.compare-shell{margin-top:18px;padding:18px;border-radius:18px;border:1px solid #D9E3EA;background:#FBFDFE}
+.compare-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:14px}.compare-head h3{margin:0;color:#28475B;font-size:18px}.compare-head p{margin:5px 0 0;color:#6C7F8D;font-size:12.5px;line-height:1.65}.compare-status{flex:0 0 auto;padding:6px 9px;border-radius:999px;background:#FFF4D9;border:1px solid #EAD8A5;color:#755C1C;font-size:10.5px;font-weight:900;white-space:nowrap}
+.compare-years{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.compare-group{padding:14px;border-radius:14px;background:#FFF;border:1px solid #E1E8ED}.compare-group small{display:block;color:#7A8B97;font-size:10.5px;font-weight:900;letter-spacing:.03em}.compare-group strong{display:block;margin-top:5px;color:#2A475B;font-size:15px}.compare-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.compare-chip{padding:5px 8px;border-radius:999px;background:#EEF4F8;color:#496273;font-size:10.5px;font-weight:850}.compare-chip.election{background:#F2EAFE;color:#7040A8}.compare-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.compare-metric{padding:12px;border-radius:13px;background:#FFF;border:1px solid #E0E8ED}.compare-metric span{display:block;color:#718391;font-size:10.5px;font-weight:800}.compare-metric strong{display:block;margin-top:5px;color:#2B495E;font-size:14px}.compare-note{margin-top:12px;padding:12px 14px;border-left:4px solid #7A3DF0;border-radius:0 12px 12px 0;background:#F7F2FF;color:#5B4A70;font-size:12px;line-height:1.65}
+.paving-data-wrap{margin-top:16px;overflow-x:auto;border:1px solid #DDE6EC;border-radius:14px;background:#FFF}
+.paving-data-table{width:100%;border-collapse:collapse;min-width:720px}
+.paving-data-table th,.paving-data-table td{padding:12px 14px;border-bottom:1px solid #E7EDF1;text-align:left;vertical-align:top;font-size:12px;line-height:1.55}
+.paving-data-table th{background:#F5F8FA;color:#4E6474;font-weight:900}
+.paving-data-table tr:last-child td{border-bottom:0}
+.paving-data-table td strong{color:#243E51}
+.paving-data-table .verified{font-weight:900;color:#315B76}
+.paving-data-table .pending{color:#7E8D98}
+.paving-data-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.paving-data-card{padding:14px;border:1px solid #E0E8ED;border-radius:13px;background:#FFF}
+.paving-data-card small{display:block;color:#718391;font-weight:800;font-size:10.5px}.paving-data-card strong{display:block;margin-top:4px;font-size:20px;color:#29465A}.paving-data-card span{display:block;margin-top:4px;color:#647988;font-size:11.5px;line-height:1.5}
+@media(max-width:640px){.paving-data-summary{grid-template-columns:1fr}.paving-data-wrap{border-radius:12px}.paving-data-table th,.paving-data-table td{padding:10px 11px}}
+
+@media(max-width:900px){.election-test-grid{grid-template-columns:1fr}.compare-years,.compare-metrics{grid-template-columns:1fr}.compare-head{display:block}.compare-status{display:inline-flex;margin-top:9px}}
+@media(max-width:640px){.current-event-top{display:block}.current-event .etype{margin-top:6px}.current-meta span{font-size:10.5px}}
+
+/* V7 — 延伸調查手機收合，比照 13 類研究頁：標題常駐、內容點擊展開，桌機不變。 */
+.inv-mobile-acc-head{display:none}
+@media(max-width:640px){
+  body[data-route="road-paving"] .inv-section[data-inv-mobile-accordion]{padding:0;border-top:1px solid #DCE5EB}
+  body[data-route="road-paving"] .inv-mobile-acc-head{
+    display:block;width:100%;position:relative;border:0;background:transparent;color:inherit;
+    padding:20px 38px 20px 0;margin:0;text-align:left;font:inherit;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  body[data-route="road-paving"] .inv-mobile-acc-head:focus-visible{outline:2px solid #2B6E96;outline-offset:4px;border-radius:8px}
+  body[data-route="road-paving"] .inv-mobile-acc-kicker{display:block;font-size:12px;line-height:1.4;font-weight:850;color:#C65E83;margin-bottom:5px;letter-spacing:.02em}
+  body[data-route="road-paving"] .inv-mobile-acc-title{display:block;font-size:17px;line-height:1.5;font-weight:760;letter-spacing:-.01em;color:#203646}
+  body[data-route="road-paving"] .inv-mobile-acc-body{padding:0 0 28px}
+  body[data-route="road-paving"] .inv-section.is-collapsed > .inv-mobile-acc-body{display:none}
+  body[data-route="road-paving"] .inv-mobile-acc-body > .inv-kicker:first-child,
+  body[data-route="road-paving"] .inv-mobile-acc-body > h2:first-of-type{display:none}
+  body[data-route="road-paving"] #road-heatmap .heat-head .inv-kicker,
+  body[data-route="road-paving"] #road-heatmap .heat-head h2{display:none}
+  body[data-route="road-paving"] .inv-mobile-acc-head .mobile-chevron{display:block}
+  body[data-route="road-paving"] .inv-section.is-collapsed .inv-mobile-acc-head .mobile-chevron{transform:translateY(-60%) rotate(-45deg)}
+  body[data-route="road-paving"] .inv-section:not(.is-collapsed) .inv-mobile-acc-head .mobile-chevron{transform:translateY(-70%) rotate(45deg)}
+  body[data-route="road-paving"] .inv-section.is-collapsed{padding-top:0;padding-bottom:0}
+  body[data-route="road-paving"] .inv-section:not(.is-collapsed){padding-top:0;padding-bottom:0}
+  body[data-route="road-paving"] .inv-section:not(.is-collapsed) .inv-mobile-acc-body{border-top:1px solid #E4EBF0;padding-top:18px}
+  body[data-route="road-paving"] .heat-shell{margin-bottom:0}
+}
+</style>
+
+<style id="investigation-subnav-v15">
+body[data-route="road-paving"] .inv-investigation-subnav{position:sticky;top:72px;z-index:19;background:rgba(247,250,252,.96);border-top:1px solid #DCE5EB;border-bottom:1px solid #DCE5EB;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+body[data-route="road-paving"] .inv-investigation-subnav .inner{width:min(1180px,calc(100% - 48px));margin:auto;display:flex;gap:26px;overflow-x:auto;overflow-y:hidden;padding:14px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+body[data-route="road-paving"] .inv-investigation-subnav .inner::-webkit-scrollbar{display:none}
+body[data-route="road-paving"] .inv-investigation-subnav a{font-size:14px;font-weight:900;white-space:nowrap;color:#30485F;text-decoration:none;transition:color .15s ease}
+body[data-route="road-paving"] .inv-investigation-subnav a:hover,body[data-route="road-paving"] .inv-investigation-subnav a.is-active{color:#C65E83}
+body[data-route="road-paving"] .inv-section[id]{scroll-margin-top:154px}
+@media(max-width:900px){body[data-route="road-paving"] .inv-investigation-subnav{top:58px}body[data-route="road-paving"] .inv-investigation-subnav .inner{width:calc(100% - 28px);gap:18px;padding:11px 0}body[data-route="road-paving"] .inv-investigation-subnav a{font-size:13px}body[data-route="road-paving"] .inv-section[id]{scroll-margin-top:126px}}
+</style>
+
+<style id="v1-6-9-issues-mobile-card-compact-v19">
+/* Mobile only: remove unused vertical space in 13-category issue cards. Desktop/tablet layout is unchanged. */
+@media (max-width:640px){
+  body[data-route="issues"] .issue-explore-card{
+    min-height:0;
+    height:auto;
+    justify-content:flex-start;
+  }
+  body[data-route="issues"] .issue-explore-link{
+    margin-top:12px;
+  }
+}
+</style>
+
+<style id="v1-6-9-issues-mobile-icon-title-row-v20">
+/* Mobile only: align issue icon, title and number on one row. Desktop/tablet unchanged. */
+@media (max-width:640px){
+  body[data-route="issues"] .issue-explore-card > div:first-child{
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr) auto;
+    column-gap:11px;
+    row-gap:8px;
+    align-items:center;
+    min-width:0;
+  }
+  body[data-route="issues"] .issue-explore-top{
+    display:contents;
+  }
+  body[data-route="issues"] .issue-explore-icon{
+    grid-column:1;
+    grid-row:1;
+    width:38px;
+    height:38px;
+  }
+  body[data-route="issues"] .issue-explore-title{
+    grid-column:2;
+    grid-row:1;
+    margin:0;
+    min-width:0;
+    font-size:17px;
+    line-height:1.35;
+  }
+  body[data-route="issues"] .issue-explore-no{
+    grid-column:3;
+    grid-row:1;
+    align-self:start;
+    padding-top:2px;
+  }
+  body[data-route="issues"] .issue-explore-question{
+    grid-column:1 / -1;
+    grid-row:2;
+    margin:0;
+    line-height:1.55;
+  }
+  body[data-route="issues"] .issue-explore-link{
+    margin-top:10px;
+  }
+}
+</style>
 </head>
 <body>
 <header class="site-header">
   <a class="brand" href="#home"><span class="brand-mark">桃</span><span>桃園城市觀察</span></a>
   <nav class="nav">
-    <a href="#home">首頁</a><a href="#quiz">我的桃園</a><a href="#issues">城市議題</a><a href="#method">研究方法</a>
+    <a href="#home">首頁</a><a href="#quiz">我的桃園</a><a href="#issues">城市議題</a><a href="#investigations">延伸調查</a><a href="#method">研究方法</a>
   </nav>
   <button class="btn primary" data-go="quiz">開始測驗</button>
   <button class="mobile" id="menuBtn">☰</button>
 </header>
 <div class="mobile-menu" id="mobileMenu"><div class="mobile-panel">
-<a href="#home">首頁</a><a href="#quiz">我的桃園</a><a href="#issues">城市議題</a><a href="#method">研究方法</a>
+<a href="#home">首頁</a><a href="#quiz">我的桃園</a><a href="#issues">城市議題</a><a href="#investigations">延伸調查</a><a href="#method">研究方法</a>
 <button class="btn primary" data-go="quiz">開始測驗</button></div></div>
 <main id="app"></main>
 <footer class="footer"><div><strong>桃園城市觀察</strong><p>本網站研究與資料整理過程有使用人工智慧協助查找、整理與交叉檢查公開資料；人工智慧仍可能產生錯誤，正式內容會盡量附上原始來源、資料期間與查核日期。若發現資料、歸因或解讀有誤，歡迎來信告知，我會重新查核並修正。</p><p>本站使用 Google Analytics 蒐集網站使用情形與測驗的分類統計資料，以了解頁面瀏覽、功能使用與議題關注情形；不蒐集姓名、電話、Email 或精確地址等可直接識別個人的資料。</p><p>聯絡信箱：--</p></div><div>資料版本：2026 年 9 月｜各題最新資料依頁內標示</div></footer>
@@ -2870,12 +3145,231 @@ return `<section class="section"><div class="container">
 <div class="issues-explore-grid" id="issues-card-grid">${issues.map((x,i)=>`<a id="issue-card-${x.id}" href="${x.active?'#'+x.route:'#issues'}" class="issue-explore-card"><div><div class="issue-explore-top"><div class="issue-explore-icon"><i data-lucide="${x.icon}" aria-hidden="true"></i></div><div class="issue-explore-no">${String(i+1).padStart(2,'0')}</div></div><h2 class="issue-explore-title">${x.title}</h2><p class="issue-explore-question">${issueQuestions[x.id]||''}</p></div><div class="issue-explore-link"><span>查看研究</span><i data-lucide="arrow-right" aria-hidden="true"></i></div></a>`).join('')}</div>
 </div></section>`}
 
+
+function investigations(){
+return `<div>
+<section class="inv-hero"><div class="inv-wrap">
+  <div class="inv-kicker">延伸調查</div>
+  <h1 class="inv-title">從一個具體疑問出發，<br>把體感拆回資料驗證。</h1>
+  <p class="inv-lead">13 類議題是桃園的長期體檢；延伸調查則專門處理那些更具體、跨議題、甚至正在發生中的問題。看到異常，不等於已經知道原因。</p>
+</div></section>
+<section><div class="inv-wrap"><div class="inv-grid">
+  <a class="inv-card" href="#road-paving">
+    <div class="inv-card-top"><span class="inv-card-status">持續查核中</span><span class="inv-card-date">更新｜2026.09.13</span></div>
+    <div><h2>選舉前真的比較常鋪路嗎？</h2><p>最近桃園多區出現密集道路施工體感。我們把年度路平、區公所歲修、開口契約、後續擴充，以及捷運／排水工程復舊拆開，看「真的在施工」是否在選前異常集中。</p></div>
+    <div class="inv-tags"><span class="inv-tag">交通與移動</span><span class="inv-tag">財政與預算</span><span class="inv-tag">政府效能</span></div>
+    <div class="inv-card-link"><span>看完整調查</span><span>→</span></div>
+  </a>
+  <div class="inv-card inv-empty">
+    <div class="inv-card-top"><span class="inv-card-status" style="background:#EEF4F8;color:#637583;border:0">下一篇</span></div>
+    <div><h2>延伸調查會持續增加</h2><p>之後遇到跨越單一分類、需要獨立拆解的城市問題，就會放在這裡，而不是把 13 類主研究越塞越長。</p></div>
+  </div>
+</div></div></section>
+</div>`}
+
+function roadPavingInvestigation(){
+return `<div>
+<section class="inv-hero"><div class="inv-wrap">
+  <div class="inv-breadcrumb"><a href="#investigations">延伸調查</a> ／ 道路施工與選前鋪路</div>
+  <div class="inv-article-head">
+    <div><div class="inv-kicker">延伸調查 01｜交通 × 預算 × 政府效能</div><h1 class="inv-title">最近桃園真的特別常修路嗎？</h1><p class="inv-lead">從「最近怎麼到處都在施工」這個體感出發，再一路查到另一個常見都市傳說：選舉前，政府是不是特別愛鋪路？</p><span class="inv-status">● 持續查核中｜資料仍會更新</span></div>
+    <aside class="inv-answer"><small>THIS INVESTIGATION｜這篇拆成兩題</small><strong>① 現在到底哪裡正在施工？<br>② 選前真的會異常增加鋪路嗎？</strong><p>第一題看現況；第二題才看歷史比較。兩者不能混在一起，也不能看到新柏油就直接推論是選舉操作。</p></aside>
+  </div>
+</div></section>
+<div class="inv-investigation-subnav" aria-label="延伸調查段落導覽"><div class="inner">
+  <a href="#road-paving/inv-summary" data-inv-nav="inv-summary">快速結論</a>
+  <a href="#road-paving/road-heatmap" data-inv-nav="road-heatmap">施工現況</a>
+  <a href="#road-paving/inv-read-map" data-inv-nav="inv-read-map">施工怎麼看</a>
+  <a href="#road-paving/election-cycle-test" data-inv-nav="election-cycle-test">判斷標準</a>
+  <a href="#road-paving/annual-paving-compare" data-inv-nav="annual-paving-compare">長期趨勢</a>
+  <a href="#road-paving/inv-2026-signals" data-inv-nav="inv-2026-signals">2026訊號</a>
+  <a href="#road-paving/same-month-paving-compare" data-inv-nav="same-month-paving-compare">選前集中</a>
+  <a href="#road-paving/inv-final" data-inv-nav="inv-final">最後判讀</a>
+</div></div>
+<article class="inv-article"><div class="inv-wrap">
+
+<section class="inv-section inv-summary-section" id="inv-summary" style="border-top:0;padding-top:0">
+  <div class="inv-kicker">先看結論｜目前查到哪裡</div>
+  <h2>目前比較像「有些年份、某些區域值得追」，還不能說「選舉到了才修路」。</h2>
+  <div class="inv-verdict-grid" style="margin-top:18px">
+    <div class="inv-verdict summary-detail-card"><div class="mark">現在的施工體感</div><div class="summary-title-row"><strong>有根據。</strong><button class="summary-detail-toggle" type="button" aria-expanded="false" aria-label="展開說明"><span class="mobile-chevron" aria-hidden="true"></span></button></div><p class="summary-detail">目前可以確認桃園多個行政區都有道路施工事件；但這些施工包含道路本體工程、管線挖掘、排水／捷運工程與復舊，不能全部算成「選前路平」。</p></div>
+    <div class="inv-verdict summary-detail-card"><div class="mark">吳志揚</div><div class="summary-title-row"><strong>目前不支持「到了2014選舉年才開始修」。</strong><button class="summary-detail-toggle" type="button" aria-expanded="false" aria-label="展開說明"><span class="mobile-chevron" aria-hidden="true"></span></button></div><p class="summary-detail">2012 已把路平列為專案；2013 非選舉年就有約105萬 m²、27條路段，而且9月後大規模進場。2014 選舉年約140萬 m²，確實更高，但還要看選前月份是否異常集中。</p></div>
+    <div class="inv-verdict summary-detail-card"><div class="mark">鄭文燦</div><div class="summary-title-row"><strong>年度資料目前最不符合「只在選舉年才修」。</strong><button class="summary-detail-toggle" type="button" aria-expanded="false" aria-label="展開說明"><span class="mobile-chevron" aria-hidden="true"></span></button></div><p class="summary-detail">2015–2017 的年度面積都高於2018選舉年；2022也不是第二任最高點。</p></div>
+    <div class="inv-verdict summary-detail-card"><div class="mark">張善政</div><div class="summary-title-row"><strong>2024→2026 有上升，屬值得追的弱訊號。</strong><button class="summary-detail-toggle" type="button" aria-expanded="false" aria-label="展開說明"><span class="mobile-chevron" aria-hidden="true"></span></button></div><p class="summary-detail">較能反映本任自身年度循環的規模約42.9→49.9→59.1萬 m²；但2026尚未結束，真正關鍵仍是9–11月實際刨鋪是否異常集中。</p></div>
+  </div>
+  <div class="current-caveat" style="margin-top:18px"><strong>這篇真正要驗證的是兩件事：</strong>① 現在到底哪裡在施工？② 選舉年是不是不只全年做得多，還特別把道路刨鋪集中在投票前？</div>
+</section>
+
+<section class="inv-section" style="border-top:0;padding-top:0" data-inv-mobile-accordion data-mobile-kicker="研究起點" data-mobile-title="為什麼會查這題？">
+  <h2>為什麼會查這題？</h2>
+  <p class="inv-section-intro">最近在社群上常看到「家附近又在修路」、「是不是快選舉了」這類討論。但這裡其實混著兩個不同問題：一個是<strong>現在施工到底多不多、集中在哪裡</strong>；另一個才是<strong>選舉年前的道路刨鋪，是否真的比平常年份異常增加</strong>。</p>
+  <div class="inv-method-note"><strong>所以這篇不先猜原因。</strong> 先把現在正在施工的地方找出來，再區分工程性質；最後才用選舉年與非選舉年同月份的實際刨鋪量驗證都市傳說。</div>
+</section>
+
+<section class="inv-section" id="road-heatmap" data-inv-mobile-accordion data-mobile-kicker="問題一｜先看現在" data-mobile-title="桃園目前哪裡正在施工？">
+<div class="heat-shell">
+  <div class="heat-head">
+    <div><div class="inv-kicker">問題一｜先看現在</div><h2>桃園目前哪裡正在施工？</h2><p>先回答最直白的問題：現在到底哪些區、哪些路段真的還在施工。這張圖看的是目前仍在有效施工期間的道路事件，不拿「規劃中」或「已錄案但尚未進場」來灌熱度。</p></div>
+    <span class="heat-preview-badge">● 現況快照｜查核日 2026.09.13</span>
+  </div>
+  <div class="current-meta"><span>資料來源：TDX 道路事件之桃園市公開整合頁</span><span>範圍：施工中事件</span><span>色階：依目前已核對事件密度分級</span></div>
+  <div class="heat-controls" aria-label="目前道路施工篩選">
+    <div class="heat-control-group" data-heat-type>
+      <button class="heat-chip is-active" data-heat-type-value="all">全部施工</button>
+      <button class="heat-chip" data-heat-type-value="road">道路工程通報</button>
+      <button class="heat-chip" data-heat-type-value="general">一般挖掘／管線</button>
+    </div>
+  </div>
+  <div class="heat-grid">
+    <div class="heat-map-card" aria-label="桃園市目前道路施工分布">
+      <img class="heat-map-base" alt="桃園市行政區空白地圖" src="https://upload.wikimedia.org/wikipedia/commons/1/14/Map_of_TaoyuanCity_blank.svg">
+      <div id="heat-spots"></div>
+      <div class="heat-map-note">底圖：Wikimedia Commons「Map of TaoyuanCity blank.svg」（CC BY-SA 4.0）。有核對到施工事件的行政區才上色；未核對到施工中的區域維持無色。顏色只代表事件密度，不代表選舉關聯。</div>
+    </div>
+    <aside class="heat-side" id="heat-side">
+      <div class="heat-side-kicker">點一個行政區</div>
+      <h3 id="heat-side-title">桃園全市</h3>
+      <span class="heat-read" id="heat-side-read">看現在在哪裡施工，不先推論原因</span>
+      <div class="heat-data-state" id="heat-data-state"><strong>這一張只回答「目前哪裡在施工」。</strong><br>是否屬於路平、管線、捷運復舊或排水工程，要點進行政區看個案；更不能直接由深色推論「選前鋪路」。</div>
+      <div class="heat-mini-grid">
+        <div class="heat-mini"><span>已核對施工中事件</span><strong id="heat-metric-all">—</strong></div>
+        <div class="heat-mini"><span>道路工程通報</span><strong id="heat-metric-paving">—</strong></div>
+        <div class="heat-mini"><span>一般挖掘／管線</span><strong id="heat-metric-utility">—</strong></div>
+        <div class="heat-mini"><span>目前判讀</span><strong id="heat-metric-restoration">現況觀察</strong></div>
+      </div>
+      <div class="current-event-list" id="heat-case-list"></div>
+      <div class="heat-side-foot">注意：這裡是「目前已核對到的公開事件快照」，不是完整歷史統計。若某區顏色較淺，不等於該區完全沒有任何工程。</div>
+    </aside>
+  </div>
+  <div class="heat-legend"><span>目前施工密度</span><span>低</span><span class="heat-legend-scale" aria-hidden="true"></span><span>高</span><span>｜未核對到施工＝不上色</span></div>
+  <div class="heat-warning"><strong>第一題的結論只到這裡：</strong>目前可以確認桃園多個行政區都有道路施工事件；但「現在有施工」和「因為選舉才施工」是兩個不同問題。</div>
+</div>
+</section>
+
+<section class="inv-section" id="inv-read-map" data-inv-mobile-accordion data-mobile-kicker="地圖怎麼讀" data-mobile-title="為什麼道路工程、管線挖掘要分開？">
+  <div class="inv-kicker">地圖怎麼讀｜這個分類會影響「選前修路」的判斷</div>
+  <h2>你看到的都是「路在修」，但對兩個研究問題的意義不一樣。</h2>
+  <div class="inv-verdict-grid" style="margin-top:18px">
+    <div class="inv-verdict"><div class="mark">問題一｜最近是不是很多地方在施工？</div><strong>道路工程、管線挖掘都要算。</strong><p>因為對市民來說，封路、挖路、刨掉柏油都會形成「最近一直在修路」的體感。所以現況地圖把它們都畫出來。</p></div>
+    <div class="inv-verdict"><div class="mark">問題二｜是不是快選舉才大量鋪路？</div><strong>不能把管線／復舊一起算進來。</strong><p>自來水、台電、捷運、排水工程本來就可能需要挖路，做完也必須把柏油鋪回去。這些會讓你「看到新柏油」，但不能直接證明市府臨近選舉才新增道路歲修。</p></div>
+  </div>
+  <div class="inv-method-note" style="margin-top:16px"><strong>最簡單的讀法：</strong>第一張地圖回答「現在哪裡在修」＝全部施工都看；後面的選舉檢驗回答「是不是選前鋪路」＝只留下道路歲修、路平、路面改善與實際刨鋪。甚至「道路工程通報」也不會自動算進去，仍要確認它是不是道路本體的鋪面改善。</div>
+</section>
+
+<section class="inv-section" data-inv-mobile-accordion data-mobile-kicker="先釐清" data-mobile-title="看到施工，不等於選前鋪路">
+  <div class="inv-kicker">先釐清｜看到施工，不等於選前鋪路</div>
+  <h2>市民看到的是「路被挖、柏油被刨掉」；研究上卻必須再問：這到底是哪一種工程？</h2>
+  <p class="inv-section-intro">政府說「規劃、錄案」時，市民通常沒有感覺。真正形成「最近怎麼一直在修路」體感的，是派工後的開挖、刨除與重鋪；但同樣一段新柏油，背後可能是年度路平，也可能只是捷運、排水或地下管線施工後的道路復舊。</p>
+  <div class="inv-flow"><div class="inv-flow-step"><strong>01 規劃／提報</strong><span>盤點需要改善的道路。通常還看不到施工。</span></div><div class="inv-flow-step"><strong>02 錄案／招標</strong><span>正式列入年度工程並找承包商。</span></div><div class="inv-flow-step hot"><strong>03 派工／開挖／刨鋪</strong><span>封路、挖路、刨除舊柏油、重新鋪面。這裡最有市民體感。</span></div><div class="inv-flow-step"><strong>04 完工／復舊</strong><span>工程結束，標線與路面恢復正常使用。</span></div></div>
+  <div class="inv-method-note" style="margin-top:16px"><strong>因此本調查的主指標不是「規劃幾條」，而是實際派工／施工日期。</strong> 若把不同年度的「規劃、錄案、完成」直接混在一起比，就會變成拿不同種類的數字硬比，結果容易誤導。</div>
+  <div class="inv-verdict-grid" style="margin-top:20px"><div class="inv-verdict"><div class="mark">案例｜藝文特區</div><strong>捷運綠線施工後的道路復舊。</strong><p>G10–G12 周邊已有捷運工程脈絡；道路重新鋪設是既有捷運工程生命週期的一部分，不能直接算成選前新增路平。</p></div><div class="inv-verdict"><div class="mark">案例｜蘆竹南工路</div><strong>2023 已開工的雨水下水道工程。</strong><p>即使現在正在開挖或最後鋪回新柏油，仍應歸在既有排水工程／復舊，而不是看到 2026 施工就算 2026 新啟動。</p></div></div>
+</section>
+
+<section class="inv-section" id="election-cycle-test" data-inv-mobile-accordion data-mobile-kicker="問題二｜再看選舉週期" data-mobile-title="什麼情況才算出現選前集中訊號？">
+  <div class="inv-kicker">問題二｜再看選舉週期</div>
+  <h2>什麼情況才真的值得懷疑「選前集中施工」？</h2>
+  <p class="inv-section-intro">這一題不看「所有施工」，只看道路歲修、路平、路面改善與實際刨鋪。捷運、排水、管線工程後的復舊要另外拆掉。</p>
+  <div class="election-test-grid">
+    <div class="election-test normal"><div class="level">正常年度施工</div><h3>年初就有契約，按原本年度節奏施工</h3><p>例如年初已決標的年度歲修，9 月只是照計畫做到這條路。單看「選前看到鋪路」不能證明選舉效應。</p></div>
+    <div class="election-test watch"><div class="level">值得追蹤的訊號</div><h3>選前幾個月突然新增、第二期或大額擴充</h3><p>若原年度工程之外，7–8 月又新增道路改善、第二期或擴充，接著 9–11 月密集派工，就值得進一步比較。</p></div>
+    <div class="election-test strong"><div class="level">較強的選前集中證據</div><h3>選舉年 9–11 月明顯高於非選舉年同期</h3><p>在排除捷運／排水復舊後，若選舉年的實際刨鋪件數、面積或金額都顯著高於非選舉年同月份，才有比較強的「選前集中」證據。</p></div>
+  </div>
+  <div class="current-caveat"><strong>即使最後看到「選前異常集中」，也只能證明時間上的關聯。</strong> 若沒有決策文件、指示或其他直接證據，不能再往前跳成「政府就是為了選票才鋪路」。</div>
+</section>
+
+<section class="inv-section" id="annual-paving-compare" data-inv-mobile-accordion data-mobile-kicker="先看長期" data-mobile-title="2012–2026：每年到底鋪了多少？"><div class="inv-kicker">先看長期｜面積是主指標，條數只是輔助</div><h2>2012–2026：歷任市長每年的路平規模，選舉年真的比較高嗎？</h2><p class="inv-section-intro">吳志揚的資料再往前挖後，可以至少從2012確認路平專案已被正式列管；2013則已找到年度規模。先不猜動機，把能確認的年度資料攤開，再問：<strong>選舉年全年真的比較常鋪路嗎？</strong> 主指標仍以面積為主，因為「1條短路」和「1條長路」都算1條，用件數很容易失真。</p>
+<div class="compare-shell">
+  <div class="compare-head"><div><h3>年度尺度：先看面積，再看資料狀態</h3><p>地方選舉年為 2014、2018、2022、2026。各年度官方文件有「完成／預計／錄案」等不同狀態，因此數字可以看趨勢，但不能把所有年份都當成「同一種算法算出的已完工面積」。</p></div><span class="compare-status">2012–2026｜面積優先</span></div>
+  <div class="paving-data-wrap"><table class="paving-data-table"><thead><tr><th>年份</th><th>市長</th><th>性質</th><th>面積｜主指標</th><th>條數／長度｜輔助</th><th>資料狀態／怎麼解讀</th></tr></thead><tbody>
+    <tr><td><strong>2012</strong></td><td>吳志揚</td><td>非地方選舉年</td><td class="pending">尚未找到可直接和其他年份比較的年度面積</td><td>—</td><td>桃園縣政府已正式召開「道路路平專案報告」，並設定1年內讓路平抱怨量減半的目標。可確認政策已在運作，但目前不硬補年度面積。</td></tr>
+    <tr><td><strong>2013</strong></td><td>吳志揚</td><td>非地方選舉年</td><td>約 1,050,000 m²</td><td>27 條｜65 km</td><td><strong>重要反例：</strong>公開資料寫明9月起全面啟動，除1條跨到2014年1月外，其餘預計年底前完成。表示「9月後密集施工」在非選舉年就已發生。</td></tr>
+    <tr><td><strong>2014</strong></td><td>吳志揚</td><td>地方選舉年</td><td class="verified">約 1,400,000 m²</td><td>118 km</td><td>官方後續工作報告列103年度專案性路面改善約140萬 m²。選舉年確實高於目前找到的2013規模，但2013本身已是大規模且秋季集中施工，不能說2014才開始修。</td></tr>
+    <tr><td><strong>2015</strong></td><td>鄭文燦</td><td>非地方選舉年</td><td class="verified">1,354,000 m²</td><td>33 條</td><td><strong>跨任期承接年。</strong> 路平制度原則上於前一年提報，因此部分路段可能在 2014｜吳志揚任內已被盤點／提報；施工與完工則在鄭任。</td></tr>
+    <tr><td><strong>2016</strong></td><td>鄭文燦</td><td>非地方選舉年</td><td class="verified">1,305,665 m²</td><td>38 條</td><td>官方年度專案性路面改善規模。</td></tr>
+    <tr><td><strong>2017</strong></td><td>鄭文燦</td><td>非地方選舉年</td><td class="verified">1,210,966 m²</td><td>53 條</td><td>官方列 106 年度已完成。</td></tr>
+    <tr><td><strong>2018</strong></td><td>鄭文燦</td><td>地方選舉年</td><td class="verified">835,289 m²</td><td>51 條</td><td>官方列「已完成」。面積反而低於 2015–2017。</td></tr>
+    <tr><td><strong>2019</strong></td><td>鄭文燦</td><td>非地方選舉年</td><td>724,884 m²</td><td>35 條</td><td class="pending">官方工作報告列年度預計規模；當時仍有完工、施工中與設計中案件。</td></tr>
+    <tr><td><strong>2020</strong></td><td>鄭文燦</td><td>非地方選舉年</td><td>約 500,000 m²</td><td>40 條</td><td>年度辦理 40 條；報告時 39 條已完工、1 條施工中。</td></tr>
+    <tr><td><strong>2021</strong></td><td>鄭文燦</td><td>非地方選舉年</td><td>832,820 m²*</td><td>27 條</td><td class="pending">25 條已完工、2 條施工中；面積欄含官方「路平及道路坑洞改善面積」，和其他年份只算「純路平」的方式不完全一樣。</td></tr>
+    <tr><td><strong>2022</strong></td><td>鄭文燦</td><td>地方選舉年</td><td>679,170 m²</td><td>24 條</td><td class="pending">官方列年度持續辦理／預計改善規模；不是第二任內最高的一年。</td></tr>
+    <tr><td><strong>2023</strong></td><td>張善政</td><td>非地方選舉年</td><td>727,336 m²</td><td>28 條</td><td class="pending"><strong>跨任期承接年。</strong> 年初官方列預計 28 條／727,336 m²；依前一年提報制度，其中部分路段可能源自 2022｜鄭文燦任內。後續報告另列已辦理 16 條／284,753 m²，故這列採「年度規模」而非完工量。</td></tr>
+    <tr><td><strong>2024</strong></td><td>張善政</td><td>非地方選舉年</td><td>428,884 m²</td><td>14 條</td><td class="pending">官方年中列「持續辦理／預計改善」規模；用來看年度規劃，不當成年底完成量。</td></tr>
+    <tr><td><strong>2025</strong></td><td>張善政</td><td>非地方選舉年</td><td>499,153 m²</td><td>13 條</td><td>官方列「錄案施作」；部分路段跨到 2026 完成。</td></tr>
+    <tr><td><strong>2026</strong></td><td>張善政</td><td>地方選舉年</td><td>約 591,409 m²</td><td>35 條</td><td class="pending">目前仍在進行中；為最新錄案規模，尚不是年底完成量。就目前數字看，確實高於 2024、2025，但低於 2023 年初年度規模。</td></tr>
+  </tbody></table></div>
+  <div class="inv-method-note" style="margin-top:16px"><strong>跨任期為什麼要標？</strong> 桃園養工處說明，路平路段原則上會在<strong>前一年度先提報、評估</strong>，當年度才陸續派工。因此 2015 與 2023 不能簡化成「新市長一上任就自己決定了這些路」。這不影響「哪一年真的施工」，但會影響「誰決定要修」的歸因。</div>
+  <div class="compare-note"><strong>目前從年度面積看到的三個訊號：</strong><br><strong>吳志揚：</strong>2012已確認路平專案正式運作；2013非選舉年約105萬 m²，而且公開資料直接寫9月全面啟動、年底前大致完成。2014選舉年約140萬 m²確實更高，但<strong>現有證據不支持「到了2014才開始修路」</strong>。真正還沒回答的是：2014選前3個月是否比2013或其他年份更集中。<br><strong>鄭文燦：</strong>2015–2017都在121–135萬 m²左右，2018選舉年反而降到約83.5萬；第二任的2022也不是任內高點。<strong>年度面積目前不支持「鄭只有選舉年才修路」。</strong><br><strong>張善政：</strong>2023是跨任期承接年；若只看較能反映本任自己年度循環的2024→2025→2026，年度規模約42.9→49.9→59.1萬 m²，確實呈上升。<strong>這可以形成值得追的弱訊號，但還不能證明是為了選舉。</strong></div>
+</div></section>
+
+<section class="inv-section" id="inv-2026-signals" data-inv-mobile-accordion data-mobile-kicker="再看 2026" data-mobile-title="2026 現在有哪些值得追的訊號？"><h2>2026 現在有哪些值得追的訊號？</h2><p class="inv-section-intro">看完長期年度規模，再把鏡頭拉回今年。這裡不是看哪裡柏油最新，而是看：<strong>今年是否在原本年度工程之外，年中又新增／擴充量能，並可能在選前進場。</strong></p>
+<div class="inv-case-grid">
+  <div class="inv-case"><div class="place">蘆竹區</div><span class="case-signal-badge watch">值得追蹤的訊號</span><h3>年度歲修之外，年中又出現第二期</h3><div class="big">約 7,209 萬</div><p>目前查到的 2026 年道路歲修／坑洞養護可執行規模約為年初契約 4,505 萬，再加上年中第二期約 2,704 萬。</p><div class="watch">目前判讀｜高優先：要追第二期實際派工路段與日期</div></div>
+  <div class="inv-case"><div class="place">楊梅區</div><span class="case-signal-badge watch">值得追蹤的訊號</span><h3>年度契約多次擴充，再加一筆專案改善</h3><div class="big">約 8,976 萬</div><p>原年度坑洞／路面改善契約實際擴充至約 4,736 萬；另 6 月新增約 4,240 萬專案道路改善。金額是契約量能，不等於已全部施工。</p><div class="watch">目前判讀｜高優先：要追 9–11 月是否集中刨鋪</div></div>
+  <div class="inv-case"><div class="place">中壢區</div><h3>目前較像年度常態｜施工很多，但契約形成得早</h3><div class="big">約 6,424 萬</div><p>2026 年度道路鋪面養護契約很早就進入採購，不是 9 月才突然形成；是否異常仍要和歷年中後段追加／派工比較。</p><div class="watch" style="color:#526B7D">目前判讀｜中：需要歷年同期比較</div></div>
+</div></section>
+
+<section class="inv-section" id="same-month-paving-compare" data-inv-mobile-accordion data-mobile-kicker="最後看選前集中" data-mobile-title="選舉年前 3 個月，真的特別集中嗎？"><div class="inv-kicker">最後看選前集中｜這才是「快選舉才修」的核心</div><h2>2014、2018、2022、2026：選前 9–11 月的實際刨鋪量，有沒有異常高？</h2><p class="inv-section-intro">整年度資料只能回答「那一年做得多不多」，不能回答「是不是快選舉才做」。因此最後要固定比較同一個時間窗：<strong>每年 9–11 月的實際刨鋪／完工面積，占全年多少？</strong> 再拿非選舉年同期當基準。</p>
+<div class="compare-shell">
+  <div class="compare-head"><div><h3>目前已有一個很重要的「非選舉年秋季施工」反例</h3><p>2013｜吳志揚不是地方選舉年，但公開資料明確寫「9月全面啟動路平專案」，年度27條／約105萬 m²，除1條外多數預計年底前完成。這還不能當成精確的9–11月實際完工面積，但已足以證明：<strong>秋季大規模施工並非選舉年才會出現。</strong> 2020、2025則已有較完整的逐案日期可做量化基準。</p></div><span class="compare-status">選舉年逐案日期仍待補</span></div>
+  <div class="paving-data-summary">
+    <div class="paving-data-card"><small>2020｜非選舉年｜9–11 月</small><strong>13 件｜251,127 m²</strong><span>約占當年路平總面積 50 萬 m² 的一半。</span></div>
+    <div class="paving-data-card"><small>2025｜非選舉年｜9–11 月</small><strong>7 件｜130,447 m²</strong><span>7/13 路段集中在 9–11 月，但面積只占全年 499,153 m² 約 26%。</span></div>
+  </div>
+  <div class="paving-data-wrap"><table class="paving-data-table"><thead><tr><th>年份</th><th>市長</th><th>性質</th><th>全年面積</th><th>9–11 月實際刨鋪／完工</th><th>目前資料狀態</th></tr></thead><tbody>
+    <tr><td><strong>2013</strong></td><td>吳志揚</td><td>非地方選舉年</td><td>約 1,050,000 m²</td><td class="pending">9月全面啟動；精確9–11月實際面積待補</td><td>重要質性基準：非選舉年也出現秋季集中施工。</td></tr>
+    <tr><td><strong>2014</strong></td><td>吳志揚</td><td>地方選舉年</td><td>約 1,400,000 m²</td><td>待補</td><td class="pending">要補逐案／月份資料，才能判斷2014是否比2013的秋季施工更集中。</td></tr>
+    <tr><td><strong>2018</strong></td><td>鄭文燦</td><td>地方選舉年</td><td>835,289 m²</td><td>待補</td><td class="pending">已知全年 51 條；尚未找到完整逐案完工日期表。</td></tr>
+    <tr><td><strong>2020</strong></td><td>鄭文燦</td><td>非地方選舉年</td><td>約 500,000 m²</td><td class="verified">13 件｜251,127 m²</td><td>逐案「刨鋪完成日」可核對。</td></tr>
+    <tr><td><strong>2022</strong></td><td>鄭文燦</td><td>地方選舉年</td><td>679,170 m²</td><td>待補</td><td class="pending">已知年度 24 條；目前仍缺完整逐案實際完工日期。</td></tr>
+    <tr><td><strong>2025</strong></td><td>張善政</td><td>非地方選舉年</td><td>499,153 m²</td><td class="verified">7 件｜130,447 m²</td><td>逐案完工日期與面積可核對。</td></tr>
+    <tr><td><strong>2026</strong></td><td>張善政</td><td>地方選舉年</td><td>約 591,409 m²（錄案）</td><td>進行中</td><td class="pending">9–11 月尚未結束，不能先和完整年份比較。</td></tr>
+  </tbody></table></div>
+  <div class="compare-note"><strong>所以現在能說到哪裡？</strong><br>年度面積已經讓我們看到：鄭文燦任內並不是只有選舉年才大量路平；張善政 2024→2026 的年度規模則有上升，值得追蹤。<br>但都市傳說真正說的是「<strong>快選舉了才開始鋪</strong>」，這仍要靠 2014、2018、2022、2026 的 9–11 月實際施工比例來判斷。非選舉年的 2020、2025 已證明：<strong>秋季本來就可能是道路工程集中期。</strong></div>
+  <div class="inv-method-note" style="margin-top:16px">比較只納入可確認的年度路平／道路鋪面改善；捷運、排水、地下管線等工程後的道路復舊另外拆開。這是為了避免把「工程做完依法鋪回去」誤當成「市府選前新增一批路平」。</div>
+</div></section>
+
+<section class="inv-section" id="inv-final" data-inv-mobile-accordion data-mobile-kicker="目前結論" data-mobile-title="所以，選前大量鋪路這個都市傳說成立嗎？"><div class="inv-kicker">目前結論</div><h2>所以，「選前都會大量鋪路」這個都市傳說，目前成立嗎？</h2>
+<table class="inv-check-table"><tbody>
+<tr><td>目前桃園多區真的有道路施工嗎？</td><td>🟢 支持。目前可確認多個行政區都有施工中事件。</td></tr>
+<tr><td>看到新柏油，就能算成「選前路平」嗎？</td><td>⚪ 不行。捷運、排水、地下管線工程後的復舊必須拆開。</td></tr>
+<tr><td>鄭文燦是不是只有選舉年才大量修路？</td><td>⚪ 目前年度面積不支持。2015–2017 都高於 2018 選舉年；2022 也不是第二任最高點。</td></tr>
+<tr><td>張善政是不是越接近 2026 選舉，年度路平規模越大？</td><td>🟡 有弱訊號。較能反映本任自身年度循環的 2024→2025→2026，面積約 42.9→49.9→59.1 萬 m²；但 2026 尚未完成，仍要看實際施工。</td></tr>
+<tr><td>吳志揚是不是到了2014選舉年才開始大量修路？</td><td>⚪ 目前不支持。2012已正式推路平專案；2013非選舉年約105萬 m²，且9月後就有大規模施工。2014約140萬 m²確實更高，但要再看選前3個月是否「異常集中」。</td></tr>
+<tr><td>「快選舉了才施工」目前能成立嗎？</td><td>🟡 還不能。真正關鍵是 2014、2018、2022、2026 的 9–11 月實際刨鋪占全年比例，並與非選舉年同期比較。</td></tr>
+<tr><td>工程增加是否「因為選舉」？</td><td>⚪ 即使最後證明選前異常集中，也只能先證明時間關聯；沒有直接決策證據，不能直接推論動機。</td></tr>
+</tbody></table>
+<div class="current-caveat" style="margin-top:18px"><strong>目前最穩妥的答案：</strong>「選舉年全年一定鋪更多」沒有形成一致規律；吳志揚2013非選舉年也有大規模、秋季集中的路平，鄭文燦任內更明顯不符合「只在選舉年才修」的模式。張善政任內2024–2026的年度規模確實逐年上升，值得追，但還不足以證明選舉效應。下一個真正能讓都市傳說升級或被削弱的關鍵，是把 <strong>2014、2018、2022 的9–11月逐案刨鋪／完工日期補齊</strong>，再和2013、2020、2025這類非選舉年同期比較。</div>
+</section>
+
+<section class="inv-section" data-inv-mobile-accordion data-mobile-kicker="資料來源" data-mobile-title="主要查核來源"><h2>主要查核來源</h2><div class="inv-source-list">
+<a href="https://oram.tycg.gov.tw/cp.aspx?n=9226" target="_blank" rel="noopener noreferrer">桃園市政府養護工程處｜路平專案流程<small>確認道路需求提報、年度派工及施工流程；用來區分「規劃」與「真正施工」。</small></a>
+<a href="https://gazette.tycg.gov.tw/TYBulletin/Home/ViewMain/216" target="_blank" rel="noopener noreferrer">桃園縣政府公報｜2012 路平專案報告<small>確認吳志揚任內在2012已把路平列為跨機關專案，並設定1年內讓路平抱怨量減半的目標。</small></a>
+<a href="https://www.mygonews.com/news/detail/news_id/106837" target="_blank" rel="noopener noreferrer">2013 路平專案公開資訊｜27條、65公里、約105萬 m²<small>報導引用桃園縣政府工務局資料；9月全面啟動，多數路段預計年底前完成。作為非選舉年秋季施工的重要基準。</small></a>
+<a href="https://ws.tycg.gov.tw/Download.ashx?icon=..pdf&n=5bel5YuZ5bGALeahg%2BWckuW4guitsOacg%2BesrDHlsYbnrKwx5qyh6K2w5pyD5bel5L2c5aCx5ZGKLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMS9SZWxGaWxlLzc5MjEvMjg3OTI2L%2BW3peWLmeWxgC3moYPlnJLluILorbDmnIPnrKwx5bGG56ysMeasoeitsOacg%2BW3peS9nOWgseWRii5wZGY%3D" target="_blank" rel="noopener noreferrer">桃園縣／市議會工務工作報告｜2014 路面更新<small>103 年度專案性路面更新 118 公里、約 140 萬 m²；作為吳志揚選舉年基準。</small></a>
+<a href="https://www.tycg.gov.tw/News_Content.aspx?n=95&s=288051" target="_blank" rel="noopener noreferrer">桃園市政府｜市長施政報告（2015–2016 路平）<small>確認 2015 年 33 條全數完成，並說明 2016 年度路平持續推進。</small></a>
+<a href="https://ws.tycg.gov.tw/Download.ashx?n=6K2w5pyDMS005bel5L2c5aCx5ZGKKDEwNS45LjUp5bGA6ZW35a6a56i%2F54mILnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMS9SZWxGaWxlLzc5MjEvMjg4MDM4L%2BitsOacgzEtNOW3peS9nOWgseWRiigxMDUuOS41KeWxgOmVt%2BWumueov%2BeJiC5wZGY%3D" target="_blank" rel="noopener noreferrer">桃園市議會第1屆第4次定期會｜工務局工作報告<small>2016 年 38 條、1,305,665 m²；並說明路平前一年度先列路段、規劃設計的作法。</small></a>
+<a href="https://ws.tycg.gov.tw/Download.ashx?n=5qGD5ZyS5biC6K2w5pyD56ys5LiA5bGG56ysN%2BasoeWumuacn%2Bacgy3lt6Xli5nlsYAucGRm&u=LzAwMS9VcGxvYWQvMS9SZWxGaWxlLzc5MjEvMjg4MTI3L%2Bahg%2BWckuW4guitsOacg%2BesrOS4gOWxhuesrDfmrKHlrprmnJ%2FmnIMt5bel5YuZ5bGALnBkZg%3D%3D" target="_blank" rel="noopener noreferrer">桃園市議會工務局工作報告｜2017–2018 路平<small>2017 已完成 53 條、1,210,966 m²；並列 2018 年度規模。</small></a>
+<a href="https://ws.tycg.gov.tw/Download.ashx?icon=..pdf&n=56ysMeasoeWumuacn%2Bacg%2BW3peWLmeWxgOW3peS9nOWgseWRii5wZGY%3D&u=LzAwMS9VcGxvYWQvMS9SZWxGaWxlLzc5MjEvNjQyNDgzL%2BesrDHmrKHlrprmnJ%2FmnIPlt6Xli5nlsYDlt6XkvZzloLHlkYoucGRm" target="_blank" rel="noopener noreferrer">桃園市議會工務局工作報告｜2023 年度路平規模<small>112 年持續辦理 28 條、預計 727,336 m²；2023 為跨任期承接年，需搭配前一年提報制度解讀。</small></a>
+<a href="https://ws.tycg.gov.tw/Download.ashx?icon=..pdf&n=5bel5YuZ5bGA5bel5L2c5aCx5ZGKLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMS9SZWxGaWxlLzc5MjEvMjg4MjE4L%2BW3peWLmeWxgOW3peS9nOWgseWRii5wZGY%3D" target="_blank" rel="noopener noreferrer">桃園市議會第2屆第1次定期會｜工務局工作報告<small>2018 已完成 51 條、835,289 m²；並列 2019 年度規模。</small></a>
+<a href="https://ws.tycg.gov.tw/Download.ashx?icon=..pdf&n=5qGD5ZyS5biC6K2w5pyD56ysMuWxhuesrDXmrKHlrprmnJ%2FmnIPluILplbfmlr3mlL%2FloLHlkYoucGRm&u=LzAwMS9VcGxvYWQvMS9SZWxGaWxlLzc5MjEvMjg4Mzk1L%2Bahg%2BWckuW4guitsOacg%2BesrDLlsYbnrKw15qyh5a6a5pyf5pyD5biC6ZW35pa95pS%2F5aCx5ZGKLnBkZg%3D%3D" target="_blank" rel="noopener noreferrer">桃園市議會第2屆第5次定期會｜工務局工作報告<small>2020 年辦理 40 條、約 50 萬 m²，並附逐案刨鋪完成日期。</small></a>
+<a href="https://ws.tycg.gov.tw/Download.ashx?icon=..pdf&n=5qGD5ZyS5biC6K2w5pyD56ysMuWxhuesrDfmrKHlrprmnJ%2FmnIPluILplbfmlr3mlL%2FloLHlkYoucGRm&u=LzAwMS9VcGxvYWQvMS9SZWxGaWxlLzc5MjEvMjg4NDU5L%2Bahg%2BWckuW4guitsOacg%2BesrDLlsYbnrKw35qyh5a6a5pyf5pyD5biC6ZW35pa95pS%2F5aCx5ZGKLnBkZg%3D%3D" target="_blank" rel="noopener noreferrer">桃園市議會第2屆第7次定期會｜工務局工作報告<small>2021 年 27 條（25 完工、2 施工中）；2022 年持續辦理 24 條、679,170 m²。</small></a>
+<a href="https://ws.tycg.gov.tw/Download.ashx?icon=.pdf&n=56ysM%2BWxhuesrDTmrKHlrprmnJ%2FmnIPluILplbfmlr3mlL%2FloLHlkYrlhaflrrnlrprnqL8ucGRm&u=LzAwMS9VcGxvYWQvMS9yZWxmaWxlLzc5MjEvMTM1OTU4Ny9lYjUyZDU0NC1kNmE2LTQzM2QtYWRkNC1mMjEzZTMwOGNjNTkucGRm" target="_blank" rel="noopener noreferrer">桃園市議會第3屆第4次定期會｜工務局工作報告<small>2024 年度路平路段與面積；後續報告補列實際完成 27 條、408,623 m²。</small></a>
+<a href="https://ws.tycg.gov.tw/Download.ashx?icon=.pdf&n=56ysM%2BWxhuesrDfmrKHlrprmnJ%2FmnIPlt6Xli5nlsYDlt6XkvZzloLHlkYoucGRm&u=LzAwMS9VcGxvYWQvMS9yZWxmaWxlLzc5MjEvMTYxMDQxNy9mYzQxMjFjYy0zOGZlLTQ1MGQtOTFlMS02OWQzYmNkOGE2YTQucGRm" target="_blank" rel="noopener noreferrer">桃園市議會第3屆第7次定期會｜工務局工作報告<small>2025 年錄案 13 條、499,153 m²，並附各路段辦理情形。</small></a>
+<a href="https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=1009962" target="_blank" rel="noopener noreferrer">桃園市政府｜蘆竹南工路雨水下水道工程<small>確認南工路屬既有排水工程生命週期，不應直接當成選前新增路平。</small></a>
+<a href="https://ezbid.tw/detail/3.80.56/115-12" target="_blank" rel="noopener noreferrer">蘆竹區道路歲修及路面坑洞機動養護工程（第二期）<small>查核 2026 年中新增第二期道路養護採購。</small></a>
+<a href="https://ezbid.tw/detail/3.80.55/YM-115011" target="_blank" rel="noopener noreferrer">楊梅區預約式專案道路改善工程<small>查核 2026 年 6 月新增的專案道路改善契約。</small></a>
+</div></section>
+</div></article>
+</div>`}
+
 const routeMeta={
   home:{title:'桃園城市觀察｜首頁',group:'core'},
   quiz:{title:'我的桃園｜測驗',group:'quiz'},
   result:{title:'我的桃園｜結果',group:'quiz'},
   issues:{title:'13 類城市議題｜桃園城市觀察',group:'core'},
   dashboard:{title:'任期行動總覽｜桃園城市觀察',group:'core'},
+  investigations:{title:'延伸調查｜桃園城市觀察',group:'investigation'},
+  'road-paving':{title:'選舉前真的比較常鋪路嗎？｜延伸調查',group:'investigation'},
   method:{title:'研究方法｜桃園城市觀察',group:'core'}
 };
 issues.forEach(x=>{routeMeta[x.route]={title:`${x.title}｜桃園城市觀察`,group:'research',issue_id:x.id};});
@@ -2895,11 +3389,14 @@ const districtOptions=[
 const TRACKING_VERSION='ga-v1.3';
 const QUIZ_VERSION='v1';
 const CONTENT_VERSION='2026-09-v1';
+const INVESTIGATION_ID='road_paving_2026';
 let lastTrackedRoute=null;
 let lastVirtualPageLocation=document.referrer||'';
 let researchSectionObserver=null;
 let researchSectionSeen=new Set();
 let researchSectionRoute=null;
+let investigationSectionObserver=null;
+let investigationSectionSeen=new Set();
 
 function makeResponseId(){
   if(window.crypto&&typeof window.crypto.randomUUID==='function') return window.crypto.randomUUID();
@@ -2938,6 +3435,14 @@ function trackVirtualPage(route){
     page_group:meta.group,
     ...(meta.issue_id?{issue_id:meta.issue_id}:{})
   });
+  if(route==='road-paving'){
+    trackEvent('investigation_view',{
+      investigation_id:INVESTIGATION_ID,
+      page_route:route,
+      page_title:meta.title,
+      page_referrer:pageReferrer
+    });
+  }
   if(meta.group==='research'){
     researchSectionRoute=route;
     researchSectionSeen=new Set();
@@ -3161,6 +3666,7 @@ return `<div class="k-page">
 <a href="#transport/e-feel">體感怎麼驗證</a>
 <a href="#transport/e-score">政府表現</a>
 <a href="#transport/e-final">最後判讀</a>
+<a href="#transport/e-investigation">延伸調查</a>
 <a href="#transport/e-sources">資料來源</a>
 </div></div>
 
@@ -3459,6 +3965,11 @@ ${[
 <p>但如果你說的「發展」是：<strong>我每天真的比較不塞、比較好停、公車比較可靠、走路更舒服，</strong>那目前的答案仍然是：</p>
 <p><strong>目前只能確認局部改善存在；至於多數市民的日常移動是否已同步明顯變好，現有資料不足以下這個結論。</strong></p>
 <p>歷史角色可以更簡單地讀成：<strong>鄭文燦是交通系統擴張期；張善政目前是交通既有系統改善期。</strong></p>
+</div></section>
+
+<section class="k-section beige" id="e-investigation"><div class="k-wrap">
+<div class="k-section-head"><div><div class="k-side-no">延伸調查</div><div class="k-side-title">從交通頁再往下追一層</div></div><div><h2 class="k-main-title">最近常看到「選舉前開始大量鋪路」的說法，資料真的支持嗎？</h2><div class="k-main-note">這題牽涉道路養護、採購、捷運／排水復舊與施工時點，因此獨立做成延伸調查，不塞進交通主研究的評分。</div></div></div>
+<a class="inv-e-entry" href="#road-paving"><div><small>調查 01｜持續查核中</small><strong>選舉前真的比較常鋪路嗎？</strong><p>目前可以確認近期多區施工與部分區域工程量增加；但「是否因選舉而異常集中」仍需要實際派工／刨鋪日期才能判定。</p></div><span class="btn secondary">查看調查 →</span></a>
 </div></section>
 
 <section class="k-section white" id="e-sources"><div class="k-wrap">
@@ -7165,6 +7676,16 @@ mobileResearchMql.addEventListener('change',()=>{
   }
 });
 
+mobileResearchMql.addEventListener('change',()=>{
+  const raw=(location.hash||'#home').slice(1);
+  const parts=raw.split('/');
+  const route=parts[0];
+  const anchor=parts[1]||null;
+  if(route!=='road-paving') return;
+  if(mobileResearchMql.matches) setupInvestigationMobileAccordions(route,anchor);
+  else teardownInvestigationMobileAccordions();
+});
+
 
 function setupDashboardMobileAccordions(route){
   if(route!=='dashboard') return;
@@ -7197,6 +7718,323 @@ function setupDashboardMobileAccordions(route){
   });
 }
 
+
+
+const roadHeatmapPositions={
+  dayuan:{x:44,y:13}, luzhu:{x:60,y:15}, guishan:{x:75,y:24}, taoyuan:{x:64,y:31}, bade:{x:65,y:42},
+  zhongli:{x:47,y:32}, pingzhen:{x:48,y:46}, yangmei:{x:31,y:49}, longtan:{x:47,y:60}, daxi:{x:64,y:57},
+  guanyin:{x:27,y:23}, xinwu:{x:20,y:38}, fuxing:{x:70,y:78}
+};
+
+const roadCurrentDataset={
+  updated:'2026.09.13',
+  districts:{
+    taoyuan:{name:'桃園區',note:'目前可確認多筆持續中的道路工程與挖掘案件。',events:[
+      {type:'road',road:'中正路（同德六街～同德五街；同德十一街～中寧街）',period:'2026/06/01–11/30'},
+      {type:'road',road:'成功路二段（朝陽街口～三民路口）',period:'2026/06/30–2027/01/25'},
+      {type:'road',road:'樹仁二街（建新街～樹仁二街152號）',period:'2026/09/05–10/04'},
+      {type:'road',road:'中平路（宏昌七街～宏昌十二街）',period:'2026/09/05–09/14'}]},
+    zhongli:{name:'中壢區',note:'道路工程與一般挖掘都不少，包含橋梁修繕與道路工程。',events:[
+      {type:'road',road:'中原陸橋｜橋梁修繕（全橋維修）',period:'2026/09/09–10/11'},
+      {type:'road',road:'中美路及中美路一段（新生路～元化路）',period:'2026/09/09–10/08'},
+      {type:'road',road:'龍岡路三段～龍文三街',period:'2026/09/03–09/30'},
+      {type:'general',road:'榮安一街506號～167號一帶',period:'2026/08/24–10/24'}]},
+    pingzhen:{name:'平鎮區',note:'目前已核對到多筆一般挖掘／道路施工持續到月底或10月。',events:[
+      {type:'general',road:'新富一街、新富三街、新富四街',period:'2026/09/02–10/02'},
+      {type:'general',road:'民族路二段89號～209號',period:'2026/09/01–09/30'},
+      {type:'general',road:'中豐路341巷',period:'2026/09/10–10/09'},
+      {type:'general',road:'金山街、金陵路及環南路三段321巷一帶',period:'2026/09/07–10/06'}]},
+    bade:{name:'八德區',note:'可確認道路工程、人行道與較長期挖掘案件同時存在。',events:[
+      {type:'road',road:'興豐路（建德路～豐田路）',period:'2026/08/10–09/15'},
+      {type:'road',road:'大智路99號～介壽路口｜水溝蓋改善',period:'2026/07/15–09/30'},
+      {type:'road',road:'和強路463號～447號｜人行道改善',period:'2026/09/07–11/05'},
+      {type:'general',road:'重慶街56號～172號',period:'2026/04/20–09/29'}]},
+    yangmei:{name:'楊梅區',note:'目前有道路工程與一般挖掘；選舉週期研究仍要另外看路平／歲修派工。',events:[
+      {type:'road',road:'環南路338號｜寬頻管道路基改善',period:'2026/09/11–09/14'},
+      {type:'general',road:'中山北路二段87巷一帶',period:'2026/09/11–09/14'},
+      {type:'general',road:'新農街378巷、中山北路一段390巷、金山街',period:'2026/09/12–09/15'}]},
+    luzhu:{name:'蘆竹區',note:'目前最值得看的代表案是山林路二段全路幅道路工程；同區也有一般挖掘。',events:[
+      {type:'road',road:'山林路二段（山林路90巷～赤塗路）｜全路幅',period:'2026/09/09–09/30'},
+      {type:'general',road:'五福一路210號～五福路路口一帶',period:'2026/09/11–09/14'},
+      {type:'general',road:'六福路247巷1號～六福路245號',period:'2026/09/10–09/13'}]},
+    daxi:{name:'大溪區',note:'目前有多筆較長區段的一般挖掘案件，集中於9月。',events:[
+      {type:'general',road:'仁和路一段239巷～仁和七街239號一帶',period:'2026/09/01–09/30'},
+      {type:'general',road:'石園路39巷',period:'2026/09/01–09/30'},
+      {type:'general',road:'埔頂街、公園五街、埔頂六至八街一帶',period:'2026/09/01–09/30'}]},
+    longtan:{name:'龍潭區',note:'目前道路工程通報非常密集，包含多條道路與全路幅工程。',events:[
+      {type:'road',road:'高原路｜全路幅',period:'2026/09/12–10/19'},
+      {type:'road',road:'桃68',period:'2026/09/11–10/18'},
+      {type:'road',road:'福龍路三段｜水溝蓋更新',period:'2026/09/09–10/18'},
+      {type:'road',road:'113乙（中正路～大昌路）及北龍路、東龍路等',period:'2026/09/01–10/04'}]},
+    guishan:{name:'龜山區',note:'目前已核對到一般挖掘持續案件；代表事件較少。',events:[
+      {type:'general',road:'光榮路、光明街周邊多巷弄',period:'2026/08/25–09/29'},
+      {type:'general',road:'光峯路8號～22號',period:'2026/09/10–09/13'}]},
+    dayuan:{name:'大園區',note:'目前有道路工程與一般案件持續中。',events:[
+      {type:'road',road:'中正東路三段536巷｜電桿旁',period:'2026/09/12–09/14'},
+      {type:'general',road:'南港里環區南路79號旁',period:'2026/09/11–09/14'},
+      {type:'general',road:'中山南路二段5K+700～8K+200',period:'2026/09/01–10/01'}]},
+    guanyin:{name:'觀音區',note:'目前在已核對的施工中樣本裡，尚未抓到可穩定列出的代表案；不等於全區沒有工程。',events:[]},
+    xinwu:{name:'新屋區',note:'目前已核對到的是 9/14 起的近期公告，9/13 當下不列為施工中。',events:[]},
+    fuxing:{name:'復興區',note:'目前在已核對的施工中樣本裡尚未抓到代表案；不等於全區沒有工程。',events:[]}
+  }
+};
+
+let roadHeatmapState={type:'all',selected:'city'};
+
+function heatPalette(level){
+  if(level>=4) return {core:'rgba(122,61,240,.82)',mid:'rgba(176,94,255,.56)',ring:'rgba(176,94,255,0)'};
+  if(level===3) return {core:'rgba(242,85,90,.82)',mid:'rgba(255,124,104,.56)',ring:'rgba(255,124,104,0)'};
+  if(level===2) return {core:'rgba(255,159,67,.82)',mid:'rgba(255,191,92,.56)',ring:'rgba(255,191,92,0)'};
+  if(level===1) return {core:'rgba(248,228,92,.84)',mid:'rgba(255,212,94,.55)',ring:'rgba(255,212,94,0)'};
+  return {core:'rgba(126,217,87,.58)',mid:'rgba(173,232,120,.34)',ring:'rgba(173,232,120,0)'};
+}
+function filteredEvents(d){return d.events.filter(e=>roadHeatmapState.type==='all'||e.type===roadHeatmapState.type)}
+function levelFromCount(n){return n>=4?4:n>=3?3:n>=2?2:n>=1?1:0}
+function roadDistrictArray(){return Object.entries(roadCurrentDataset.districts).map(([id,d])=>({id,name:d.name,...roadHeatmapPositions[id]}))}
+function renderRoadHeatmap(){
+  const mount=document.getElementById('heat-spots');if(!mount)return;
+  mount.innerHTML=roadDistrictArray().map(d=>{const n=filteredEvents(roadCurrentDataset.districts[d.id]).length;const p=heatPalette(levelFromCount(n));return `<button class="heat-spot ${n===0?'no-heat':''} ${roadHeatmapState.selected===d.id?'is-selected':''}" style="left:${d.x}%;top:${d.y}%;--heat-core:${p.core};--heat-mid:${p.mid};--heat-ring:${p.ring}" data-heat-district="${d.id}" aria-label="${d.name}"><span class="heat-label">${d.name}</span></button>`}).join('');
+  mount.querySelectorAll('[data-heat-district]').forEach(btn=>btn.addEventListener('click',()=>{
+    const districtId=btn.dataset.heatDistrict;
+    const district=roadCurrentDataset.districts[districtId];
+    const eventCount=district?filteredEvents(district).length:0;
+    roadHeatmapState.selected=districtId;
+    trackEvent('road_map_district_click',{
+      investigation_id:INVESTIGATION_ID,
+      page_route:'road-paving',
+      district_id:districtId,
+      district_name:district?.name||'',
+      filter_type:roadHeatmapState.type,
+      event_count:eventCount
+    });
+    renderRoadHeatmap();
+    updateHeatSide();
+  }));
+}
+function updateHeatSide(){
+  const title=document.getElementById('heat-side-title'),read=document.getElementById('heat-side-read'),stateBox=document.getElementById('heat-data-state'),list=document.getElementById('heat-case-list');
+  const mAll=document.getElementById('heat-metric-all'),mRoad=document.getElementById('heat-metric-paving'),mGen=document.getElementById('heat-metric-utility'),mJudge=document.getElementById('heat-metric-restoration');
+  if(roadHeatmapState.selected==='city'){
+    const all=Object.values(roadCurrentDataset.districts).flatMap(d=>d.events);const road=all.filter(e=>e.type==='road').length;const gen=all.filter(e=>e.type==='general').length;
+    title.textContent='桃園全市';read.textContent='目前道路施工快照｜截至 2026.09.13';stateBox.innerHTML='<strong>這一張只回答「目前哪裡在施工」。</strong><br>目前已核對到的公開事件集中在桃園、中壢、平鎮、八德、龍潭、大溪、蘆竹等區；不同案件性質仍需逐筆拆分。';
+    mAll.textContent=all.length+' 筆已核對';mRoad.textContent=road+' 筆';mGen.textContent=gen+' 筆';mJudge.textContent='現況分布';
+    list.innerHTML=`<div class="current-event"><div class="current-event-top"><strong>怎麼讀這張圖？</strong></div><small>黃 → 橘 → 紅 → 紫代表目前已核對到的施工事件由少到多；目前沒有核對到施工中事件的行政區不上色。不上色不等於該區完全沒有任何工程，只代表目前這份公開事件快照沒有列到。</small></div>`;return;
+  }
+  const d=roadCurrentDataset.districts[roadHeatmapState.selected];const events=filteredEvents(d);const roads=d.events.filter(e=>e.type==='road').length;const gens=d.events.filter(e=>e.type==='general').length;
+  title.textContent=d.name;read.textContent=(roadHeatmapState.type==='all'?'全部施工':roadHeatmapState.type==='road'?'道路工程通報':'一般挖掘／管線')+'｜目前快照';stateBox.innerHTML=`<strong>${d.note}</strong>`;
+  mAll.textContent=d.events.length+' 筆已核對';mRoad.textContent=roads+' 筆';mGen.textContent=gens+' 筆';mJudge.textContent=events.length?'施工中':'尚未核對到';
+  list.innerHTML=events.length?events.map(e=>`<div class="current-event"><div class="current-event-top"><strong>${e.road}</strong><span class="etype">${e.type==='road'?'道路工程':'一般案件'}</span></div><small>${e.period}</small></div>`).join(''):`<div class="current-event"><strong>目前沒有列出施工中代表案</strong><small>這只代表目前已核對的公開事件樣本中沒有，不等於該區完全沒有施工。</small></div>`;
+}
+function initRoadHeatmap(){
+  const mount=document.getElementById('heat-spots');if(!mount)return;
+  document.querySelectorAll('[data-heat-type] .heat-chip').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('[data-heat-type] .heat-chip').forEach(x=>x.classList.toggle('is-active',x===btn));
+    roadHeatmapState.type=btn.dataset.heatTypeValue;
+    trackEvent('road_map_filter_change',{
+      investigation_id:INVESTIGATION_ID,
+      page_route:'road-paving',
+      filter_type:roadHeatmapState.type,
+      filter_label:btn.textContent.trim(),
+      selected_district:roadHeatmapState.selected
+    });
+    renderRoadHeatmap();
+    updateHeatSide();
+  }));
+  roadHeatmapState.selected='city';renderRoadHeatmap();updateHeatSide();
+}
+
+
+function teardownInvestigationMobileAccordions(){
+  document.querySelectorAll('body[data-route="road-paving"] .inv-section[data-inv-mobile-accordion]').forEach(section=>{
+    const head=section.querySelector(':scope > .inv-mobile-acc-head');
+    const body=section.querySelector(':scope > .inv-mobile-acc-body');
+    if(head) head.remove();
+    if(body){while(body.firstChild)section.appendChild(body.firstChild);body.remove();}
+    section.classList.remove('is-collapsed');
+  });
+}
+
+function setupInvestigationSummaryDetailToggles(route){
+  if(route!=='road-paving') return;
+  document.querySelectorAll('body[data-route="road-paving"] .summary-detail-card').forEach(card=>{
+    const btn=card.querySelector('.summary-detail-toggle');
+    if(!btn || btn.dataset.bound==='true') return;
+    btn.dataset.bound='true';
+    const setState=(open)=>{card.classList.toggle('is-open',open);btn.setAttribute('aria-expanded',open?'true':'false');btn.setAttribute('aria-label',open?'收起說明':'展開說明')};
+    setState(false);
+    btn.addEventListener('click',()=>{
+      const open=!card.classList.contains('is-open');
+      setState(open);
+      trackEvent('investigation_detail_toggle',{
+        investigation_id:INVESTIGATION_ID,
+        page_route:'road-paving',
+        detail_type:'summary_explanation',
+        detail_label:(card.querySelector('.mark')?.textContent||'').trim(),
+        action:open?'expand':'collapse'
+      });
+    });
+  });
+}
+
+function setupInvestigationMobileAccordions(route,anchor){
+  if(route!=='road-paving') return;
+  if(!mobileResearchMql.matches){teardownInvestigationMobileAccordions();return;}
+  document.querySelectorAll('body[data-route="road-paving"] .inv-section[data-inv-mobile-accordion]').forEach((section,index)=>{
+    if(section.querySelector(':scope > .inv-mobile-acc-head')) return;
+    const body=document.createElement('div');
+    body.className='inv-mobile-acc-body';
+    body.id=`road-investigation-mobile-${index+1}`;
+    Array.from(section.childNodes).forEach(n=>body.appendChild(n));
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.className='inv-mobile-acc-head';
+    btn.setAttribute('aria-expanded','false');
+    btn.setAttribute('aria-controls',body.id);
+    btn.setAttribute('aria-label','展開或收合本區資料');
+    const kicker=document.createElement('span');
+    kicker.className='inv-mobile-acc-kicker';
+    kicker.textContent=section.dataset.mobileKicker||'延伸調查';
+    const title=document.createElement('span');
+    title.className='inv-mobile-acc-title';
+    title.textContent=section.dataset.mobileTitle||'查看內容';
+    const chevron=document.createElement('span');
+    chevron.className='mobile-chevron';
+    chevron.setAttribute('aria-hidden','true');
+    btn.append(kicker,title,chevron);
+    const setState=(open)=>{section.classList.toggle('is-collapsed',!open);btn.setAttribute('aria-expanded',open?'true':'false')};
+    btn.addEventListener('click',()=>{
+      const open=section.classList.contains('is-collapsed');
+      setState(open);
+      trackEvent('investigation_detail_toggle',{
+        investigation_id:INVESTIGATION_ID,
+        page_route:'road-paving',
+        detail_type:'section_accordion',
+        section_id:section.id||body.id,
+        section_label:section.dataset.mobileTitle||'',
+        action:open?'expand':'collapse'
+      });
+    });
+    section.appendChild(btn);section.appendChild(body);setState(false);
+    if(anchor && section.id===anchor)setState(true);
+  });
+}
+
+
+function expandInvestigationTargetIfNeeded(target){
+  if(!target || !mobileResearchMql.matches) return;
+  const head=target.querySelector(':scope > .inv-mobile-acc-head');
+  if(head && target.classList.contains('is-collapsed')) head.click();
+}
+
+function investigationStickyOffset(){
+  const header=document.querySelector('.site-header');
+  const subnav=document.querySelector('.inv-investigation-subnav');
+  return {
+    headerH:header?header.getBoundingClientRect().height:0,
+    navH:subnav?subnav.getBoundingClientRect().height:0,
+    subnav
+  };
+}
+
+function scrollToInvestigationAnchor(id,behavior='smooth'){
+  const target=document.getElementById(id);
+  if(!target) return;
+  expandInvestigationTargetIfNeeded(target);
+
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    const {headerH,navH,subnav}=investigationStickyOffset();
+    const gap=10;
+    const targetTop=target.getBoundingClientRect().top+window.scrollY;
+    const subnavTop=subnav?subnav.getBoundingClientRect().top+window.scrollY:0;
+    // 目標一定在段落導覽下方。最終位置至少要讓 subnav 真正進入 sticky 狀態；
+    // 否則第一個 section（快速結論）會停在 sticky 臨界點之前，看起來像跳錯位置。
+    const stickyStart=Math.max(0,subnavTop-headerH);
+    const targetAligned=Math.max(0,targetTop-headerH-navH-gap);
+    const top=Math.max(stickyStart,targetAligned);
+    window.scrollTo({top,behavior});
+  }));
+}
+
+function setupInvestigationSubnav(route,anchor){
+  if(route!=='road-paving') return;
+  const nav=[...document.querySelectorAll('[data-inv-nav]')];
+  if(!nav.length) return;
+  const ids=nav.map(a=>a.dataset.invNav);
+  const navInner=document.querySelector('.inv-investigation-subnav .inner');
+
+  const centerTab=(active,behavior='smooth')=>{
+    if(!active||!navInner) return;
+    const left=active.offsetLeft-(navInner.clientWidth-active.offsetWidth)/2;
+    navInner.scrollTo({left:Math.max(0,left),behavior});
+  };
+  const activate=(id,center=false)=>{
+    nav.forEach(a=>a.classList.toggle('is-active',a.dataset.invNav===id));
+    if(center){
+      const active=nav.find(a=>a.dataset.invNav===id);
+      centerTab(active);
+    }
+  };
+
+  nav.forEach(a=>{
+    a.addEventListener('click',e=>{
+      e.preventDefault();
+      const id=a.dataset.invNav;
+      const target=document.getElementById(id);
+      if(!target) return;
+      trackEvent('investigation_tab_click',{
+        investigation_id:INVESTIGATION_ID,
+        page_route:'road-paving',
+        tab_id:id,
+        tab_label:a.textContent.trim()
+      });
+      activate(id,true);
+      expandInvestigationTargetIfNeeded(target);
+      // 只更新網址，不觸發 hashchange → 避免整頁重 render 後高度再次改變。
+      history.replaceState(null,'',`#road-paving/${id}`);
+      scrollToInvestigationAnchor(id,'smooth');
+    });
+  });
+
+  activate(ids.includes(anchor)?anchor:'inv-summary',true);
+  if(!('IntersectionObserver' in window)) return;
+  const sections=ids.map(id=>document.getElementById(id)).filter(Boolean);
+  const observer=new IntersectionObserver(entries=>{
+    const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+    if(visible.length) activate(visible[0].target.id,true);
+  },{rootMargin:'-24% 0px -66% 0px',threshold:[0,.01]});
+  sections.forEach(s=>observer.observe(s));
+}
+
+
+function setupInvestigationSectionTracking(route){
+  if(investigationSectionObserver){investigationSectionObserver.disconnect();investigationSectionObserver=null;}
+  if(route!=='road-paving'){investigationSectionSeen=new Set();return;}
+  investigationSectionSeen=new Set();
+  const nav=[...document.querySelectorAll('[data-inv-nav]')];
+  if(!nav.length)return;
+  const labelById=new Map(nav.map(a=>[a.dataset.invNav,a.textContent.trim()]));
+  const sections=nav.map(a=>document.getElementById(a.dataset.invNav)).filter(Boolean);
+  const markSeen=(section)=>{
+    const id=section.id;
+    if(!id||investigationSectionSeen.has(id))return;
+    investigationSectionSeen.add(id);
+    trackEvent('investigation_section_view',{
+      investigation_id:INVESTIGATION_ID,
+      page_route:'road-paving',
+      section_id:id,
+      section_label:labelById.get(id)||''
+    });
+  };
+  if(!('IntersectionObserver' in window)){
+    if(sections[0])markSeen(sections[0]);
+    return;
+  }
+  investigationSectionObserver=new IntersectionObserver(entries=>{
+    entries.filter(e=>e.isIntersecting).forEach(e=>markSeen(e.target));
+  },{rootMargin:'-12% 0px -58% 0px',threshold:[0,.01,.2]});
+  sections.forEach(section=>investigationSectionObserver.observe(section));
+}
+
 function render(){
 const raw=(location.hash||'#home').slice(1);
 const parts=raw.split('/');
@@ -7206,20 +8044,28 @@ document.body.dataset.route=r;
 if(r==='quiz'&&!state.started){state.started=true;trackQuizEvent('quiz_start');}
 trackVirtualPage(r);
 let v;
-if(r==='home')v=home();else if(r==='quiz')v=quiz();else if(r==='result')v=result();else if(r==='issues')v=issueGrid();else if(r==='dashboard')v=dashboard();else if(r==='method')v=method();else if(r==='transport')v=transport();else if(r==='housing')v=housing();else if(r==='health')v=health();else if(r==='care')v=care();else if(r==='safety')v=safety();else if(r==='education')v=education();else if(r==='environment')v=environment();else if(r==='finance')v=finance();else if(r==='labor')v=labor();else if(r==='economy')v=economy();else if(r==='urban')v=urban();else if(r==='culture')v=culture();else if(r==='government')v=government();else v=home();
+if(r==='home')v=home();else if(r==='quiz')v=quiz();else if(r==='result')v=result();else if(r==='issues')v=issueGrid();else if(r==='dashboard')v=dashboard();else if(r==='investigations')v=investigations();else if(r==='road-paving')v=roadPavingInvestigation();else if(r==='method')v=method();else if(r==='transport')v=transport();else if(r==='housing')v=housing();else if(r==='health')v=health();else if(r==='care')v=care();else if(r==='safety')v=safety();else if(r==='education')v=education();else if(r==='environment')v=environment();else if(r==='finance')v=finance();else if(r==='labor')v=labor();else if(r==='economy')v=economy();else if(r==='urban')v=urban();else if(r==='culture')v=culture();else if(r==='government')v=government();else v=home();
 const trail=priorityTrail(r);
 document.body.dataset.quizContext=trail?'true':'false';
 document.getElementById('app').innerHTML=trail+v;
 if(window.lucide) lucide.createIcons({attrs:{'aria-hidden':'true'}});
 bind();
+initRoadHeatmap();
+setupInvestigationSubnav(r,anchor);
+setupInvestigationMobileAccordions(r,anchor);
+setupInvestigationSummaryDetailToggles(r);
+setupInvestigationSectionTracking(r);
 setupMobileResearchAccordions(r,anchor);
 setupDashboardMobileAccordions(r);
 setupResearchSectionTracking(r);
 if(anchor){
-  requestAnimationFrame(()=>{
-    const target=document.getElementById(anchor);
-    if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
-  });
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if(r==='road-paving') scrollToInvestigationAnchor(anchor,'smooth');
+    else{
+      const target=document.getElementById(anchor);
+      if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+  }));
 }else{
   window.scrollTo(0,0);
 }
@@ -7294,7 +8140,7 @@ document.querySelectorAll('.result-pick a[href^="#"]').forEach(a=>a.addEventList
 document.querySelectorAll('.quiz-priority-chip').forEach(a=>a.addEventListener('click',()=>trackQuizEvent('quiz_priority_nav_click',{route:a.getAttribute('href').slice(1)})));
 document.querySelectorAll('.issue-explore-card').forEach(a=>a.addEventListener('click',()=>trackEvent('issue_page_click',{route:a.getAttribute('href').slice(1)})));
 document.querySelectorAll('details[class$="source-more"],details[class*="source-more "],details.site-source-more').forEach(d=>d.addEventListener('toggle',()=>{if(!d.open)return;const meta=currentRouteMeta();trackEvent('source_expand',{page_route:currentRoute(),page_group:meta.group,...(meta.issue_id?{issue_id:meta.issue_id}:{})});}));
-document.querySelectorAll('.site-source-list a,.j-source-list a,.d-source-list a,.f-source-list a,.h-source-list a,.env-source-list a,.fin-source-list a,.lab-source-list a,.eco-source-list a,.urb-source-list a,.pub-source-list a,.gov-source-list a').forEach((a,index)=>a.addEventListener('click',()=>{const meta=currentRouteMeta();let domain='';try{domain=new URL(a.href,location.href).hostname;}catch(e){}trackEvent('source_click',{page_route:currentRoute(),page_group:meta.group,...(meta.issue_id?{issue_id:meta.issue_id}:{}),source_domain:domain,source_url:a.href.slice(0,100),source_index:index+1,source_label:(a.childNodes[0]?.textContent||a.textContent||'').replace(/\s+/g,' ').trim().slice(0,90)});}));
+document.querySelectorAll('.site-source-list a,.j-source-list a,.d-source-list a,.f-source-list a,.h-source-list a,.env-source-list a,.fin-source-list a,.lab-source-list a,.eco-source-list a,.urb-source-list a,.pub-source-list a,.gov-source-list a,.inv-source-list a').forEach((a,index)=>a.addEventListener('click',()=>{const meta=currentRouteMeta();let domain='';try{domain=new URL(a.href,location.href).hostname;}catch(e){}const sourceSection=a.closest('.inv-section');trackEvent('source_click',{page_route:currentRoute(),page_group:meta.group,...(meta.issue_id?{issue_id:meta.issue_id}:{}),...(currentRoute()==='road-paving'?{investigation_id:INVESTIGATION_ID,section_id:sourceSection?.id||'sources'}:{}),source_domain:domain,source_url:a.href.slice(0,100),source_index:index+1,source_label:(a.childNodes[0]?.textContent||a.textContent||'').replace(/\s+/g,' ').trim().slice(0,90)});}));
 document.querySelectorAll('[data-jump-issue]').forEach(b=>b.onclick=()=>{const target=document.getElementById('issue-card-'+b.dataset.jumpIssue);if(!target)return;target.scrollIntoView({behavior:'smooth',block:'center'});target.classList.add('issue-flash');window.setTimeout(()=>target.classList.remove('issue-flash'),1400);});
 }
 window.addEventListener('hashchange',render);render();
