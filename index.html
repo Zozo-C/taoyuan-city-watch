@@ -2944,13 +2944,15 @@ body[data-route="investigations"],body[data-route="road-paving"]{background:#F7F
   body[data-route="road-paving"] .inv-section[data-inv-mobile-accordion]{padding:0;border-top:1px solid #DCE5EB}
   body[data-route="road-paving"] .inv-mobile-acc-head{
     display:block;width:100%;position:relative;border:0;background:transparent;color:inherit;
-    padding:22px 52px 22px 18px;margin:0;text-align:left;font:inherit;cursor:pointer;
+    padding:22px 0;margin:0;text-align:left;font:inherit;cursor:pointer;
     -webkit-tap-highlight-color:transparent;
   }
+  body[data-route="road-paving"] .inv-mobile-acc-kicker,
+  body[data-route="road-paving"] .inv-mobile-acc-title{max-width:calc(100% - 34px)}
   body[data-route="road-paving"] .inv-mobile-acc-head:focus-visible{outline:2px solid #2B6E96;outline-offset:4px;border-radius:8px}
   body[data-route="road-paving"] .inv-mobile-acc-kicker{display:block;font-size:12px;line-height:1.4;font-weight:850;color:#C65E83;margin-bottom:5px;letter-spacing:.02em}
   body[data-route="road-paving"] .inv-mobile-acc-title{display:block;font-size:17px;line-height:1.5;font-weight:760;letter-spacing:-.01em;color:#203646}
-  body[data-route="road-paving"] .inv-mobile-acc-body{padding:0 18px 28px}
+  body[data-route="road-paving"] .inv-mobile-acc-body{padding:0 0 28px}
   body[data-route="road-paving"] .inv-section.is-collapsed > .inv-mobile-acc-body{display:none}
   body[data-route="road-paving"] .inv-mobile-acc-body > .inv-kicker:first-child,
   body[data-route="road-paving"] .inv-mobile-acc-body > h2:first-of-type{display:none}
@@ -2962,7 +2964,7 @@ body[data-route="investigations"],body[data-route="road-paving"]{background:#F7F
   body[data-route="road-paving"] .inv-section.is-collapsed{padding-top:0;padding-bottom:0}
   body[data-route="road-paving"] .inv-section:not(.is-collapsed){padding-top:0;padding-bottom:0}
   body[data-route="road-paving"] .inv-section:not(.is-collapsed) .inv-mobile-acc-body{border-top:1px solid #E4EBF0;padding-top:18px}
-  body[data-route="road-paving"] .inv-mobile-acc-head .mobile-chevron{right:18px}
+  body[data-route="road-paving"] .inv-mobile-acc-head .mobile-chevron{right:2px}
   body[data-route="road-paving"] .heat-shell{margin-bottom:0}
 }
 </style>
@@ -3175,7 +3177,7 @@ body[data-route="road-paving"] .road-preview-only-note{
 .inv-deep-content{padding:0 18px 18px;color:#526879;line-height:1.75}
 .inv-deep-content>p{margin:10px 0}
 .inv-reading-guide .inv-verdict strong{display:block;margin-top:4px}
-@media(max-width:640px){.inv-deep-dive>summary{padding:14px 15px}.inv-deep-content{padding:0 15px 15px}.inv-reading-guide .inv-verdict-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.inv-deep-dive>summary{padding:14px 15px}.inv-deep-content{padding:0 15px 15px}.inv-reading-guide .inv-verdict-grid{grid-template-columns:1fr}.inv-reading-guide{margin-top:28px}.inv-reading-guide>.inv-kicker{margin-bottom:12px}}
 </style>
 <style id="road-paving-clarity-v6">
 body[data-route="road-paving"] .paving-data-card span b{color:#496377;font-weight:850}
