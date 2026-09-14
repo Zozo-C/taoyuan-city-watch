@@ -2801,20 +2801,34 @@ body[data-route="investigations"],body[data-route="road-paving"]{background:#F7F
 
 
 <style id="road-heatmap-preview-v171">
-/* 延伸調查 01｜道路施工熱度圖互動版型預覽。
-   IMPORTANT: demo intensity is for UI review only; formal six-month counts are not inserted yet. */
+/* 延伸調查 01｜道路施工熱度圖。
+   色階與完整清單由 roadworks.json 自動計算；index 不再保存案件資料。 */
 .heat-shell{margin:0 0 42px;padding:24px;background:#FFFFFF;border:1px solid #D8E2EA;border-radius:24px;box-shadow:0 12px 30px rgba(31,61,85,.045)}
 .heat-head{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;margin-bottom:20px}
 .heat-head h2{margin:0;color:#203646;font-size:28px;line-height:1.35}
 .heat-head p{margin:8px 0 0;max-width:720px;color:#607487;font-size:14px;line-height:1.75}
 .heat-preview-badge{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border-radius:999px;background:#FFF4D9;border:1px solid #EAD8A5;color:#755C1C;font-size:11.5px;font-weight:900;white-space:nowrap}
-.heat-controls{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 20px}
+.heat-type-guide{margin:18px 0 14px;padding:18px 19px;background:#F5F8FA;border:1px solid #D8E2EA;border-radius:16px}
+.heat-type-guide>strong{display:block;color:#274257;font-size:15px;margin-bottom:6px}
+.heat-type-guide>p{margin:0;color:#647786;font-size:13px;line-height:1.7}
+.heat-type-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}
+.heat-type-item{background:#FFF;border:1px solid #E0E8EE;border-radius:12px;padding:13px 14px}
+.heat-type-item b{display:block;color:#2D4658;font-size:13px;margin-bottom:5px}
+.heat-type-item span{display:block;color:#6A7E8D;font-size:12.5px;line-height:1.65}
+.heat-type-guide small{display:block;margin-top:11px;color:#5A7182;font-size:12px;line-height:1.65;font-weight:750}
+.heat-controls{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 20px}
 .heat-control-group{display:flex;gap:7px;flex-wrap:wrap;padding-right:10px;border-right:1px solid #E2E9EE}.heat-control-group:last-child{border-right:0}
 .heat-chip{appearance:none;border:1px solid #D5E0E8;background:#F7FAFC;color:#496273;border-radius:999px;padding:8px 12px;font:inherit;font-size:12.5px;font-weight:850;cursor:pointer;transition:.15s ease}
 .heat-chip:hover{border-color:#99B0C0;background:#FFF}.heat-chip.is-active{background:#214C66;border-color:#214C66;color:#FFF}
+.heat-filter-note{display:flex;align-items:center;color:#718391;font-size:11.5px;line-height:1.55;font-weight:750;padding:4px 2px}
+.heat-label b{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:5px;padding:0 5px;border-radius:999px;background:#EAF1F6;color:#294B63;font-size:10px;line-height:1;font-weight:950}
+.current-event .etype.exclude{background:#F1F3F5;color:#687986;border:1px solid #DCE3E8}
+
 .heat-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,.6fr);gap:20px;align-items:stretch}
 .heat-map-card{position:relative;min-height:600px;overflow:hidden;border-radius:20px;background:#F2F6F9;border:1px solid #D8E2EA}
-.heat-map-base{position:absolute;inset:22px 10% 22px 6%;width:84%;height:calc(100% - 44px);object-fit:contain;opacity:.35;filter:grayscale(1) contrast(.9)}
+.heat-map-stage{position:absolute;inset:22px 10% 22px 6%}
+.heat-map-base{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.35;filter:grayscale(1) contrast(.9)}
+#heat-spots{position:absolute;inset:0;z-index:3}
 .heat-map-note{position:absolute;left:16px;bottom:14px;z-index:5;padding:7px 9px;border-radius:10px;background:rgba(255,255,255,.9);border:1px solid #D8E2EA;color:#6A7D8B;font-size:10.5px;line-height:1.45;max-width:250px}
 .heat-spot{--level:.3;--heat-core:rgba(255,209,59,.78);--heat-mid:rgba(255,151,41,.52);--heat-ring:rgba(255,151,41,0);position:absolute;z-index:3;transform:translate(-50%,-50%);width:clamp(62px,10vw,116px);aspect-ratio:1;border:0;background:radial-gradient(circle,var(--heat-core) 0%,var(--heat-mid) 42%,var(--heat-ring) 76%);border-radius:50%;cursor:pointer;display:grid;place-items:center;padding:0;transition:transform .16s ease,filter .16s ease,box-shadow .16s ease;-webkit-tap-highlight-color:transparent;box-shadow:0 0 0 1px rgba(255,255,255,.14) inset}
 .heat-spot:hover,.heat-spot.is-selected{transform:translate(-50%,-50%) scale(1.1);filter:saturate(1.18) contrast(1.04)}
@@ -2837,7 +2851,7 @@ body[data-route="investigations"],body[data-route="road-paving"]{background:#F7F
 .heat-warning{margin-top:18px;padding:14px 16px;background:#F1F6F9;border-left:4px solid #66869E;border-radius:0 14px 14px 0;color:#526B7D;font-size:12.5px;line-height:1.7}
 .heat-warning strong{color:#2F4C60}
 @media(max-width:900px){.heat-grid{grid-template-columns:1fr}.heat-map-card{min-height:560px}}
-@media(max-width:640px){.heat-shell{padding:15px;border-radius:18px;margin-bottom:30px}.heat-head{display:block}.heat-head h2{font-size:22px}.heat-head p{font-size:13px}.heat-preview-badge{margin-top:12px}.heat-controls{margin:14px 0}.heat-control-group{border-right:0;padding-right:0}.heat-chip{font-size:11.5px;padding:7px 10px}.heat-map-card{min-height:490px}.heat-map-base{inset:12px 2% 12px 0;width:100%;height:calc(100% - 24px)}.heat-spot{width:78px}.heat-label{font-size:10px;min-width:40px;padding:4px 6px}.heat-side{padding:16px}.heat-side h3{font-size:21px}.heat-map-note{max-width:210px;font-size:9.5px}}
+@media(max-width:640px){.heat-shell{padding:15px;border-radius:18px;margin-bottom:30px}.heat-head{display:block}.heat-head h2{font-size:22px}.heat-head p{font-size:13px}.heat-preview-badge{margin-top:12px}.heat-controls{margin:14px 0}.heat-control-group{border-right:0;padding-right:0}.heat-chip{font-size:11.5px;padding:7px 10px}.heat-map-card{min-height:490px}.heat-map-stage{inset:12px 2% 12px 0}.heat-spot{width:78px}.heat-label{font-size:10px;min-width:40px;padding:4px 6px}.heat-side{padding:16px}.heat-side h3{font-size:21px}.heat-map-note{max-width:210px;font-size:9.5px}}
 </style>
 
 
@@ -2926,16 +2940,17 @@ body[data-route="investigations"],body[data-route="road-paving"]{background:#F7F
 /* V7 — 延伸調查手機收合，比照 13 類研究頁：標題常駐、內容點擊展開，桌機不變。 */
 .inv-mobile-acc-head{display:none}
 @media(max-width:640px){
+  body[data-route="road-paving"] .inv-wrap{width:calc(100% - 40px)}
   body[data-route="road-paving"] .inv-section[data-inv-mobile-accordion]{padding:0;border-top:1px solid #DCE5EB}
   body[data-route="road-paving"] .inv-mobile-acc-head{
     display:block;width:100%;position:relative;border:0;background:transparent;color:inherit;
-    padding:20px 38px 20px 0;margin:0;text-align:left;font:inherit;cursor:pointer;
+    padding:22px 52px 22px 18px;margin:0;text-align:left;font:inherit;cursor:pointer;
     -webkit-tap-highlight-color:transparent;
   }
   body[data-route="road-paving"] .inv-mobile-acc-head:focus-visible{outline:2px solid #2B6E96;outline-offset:4px;border-radius:8px}
   body[data-route="road-paving"] .inv-mobile-acc-kicker{display:block;font-size:12px;line-height:1.4;font-weight:850;color:#C65E83;margin-bottom:5px;letter-spacing:.02em}
   body[data-route="road-paving"] .inv-mobile-acc-title{display:block;font-size:17px;line-height:1.5;font-weight:760;letter-spacing:-.01em;color:#203646}
-  body[data-route="road-paving"] .inv-mobile-acc-body{padding:0 0 28px}
+  body[data-route="road-paving"] .inv-mobile-acc-body{padding:0 18px 28px}
   body[data-route="road-paving"] .inv-section.is-collapsed > .inv-mobile-acc-body{display:none}
   body[data-route="road-paving"] .inv-mobile-acc-body > .inv-kicker:first-child,
   body[data-route="road-paving"] .inv-mobile-acc-body > h2:first-of-type{display:none}
@@ -2947,6 +2962,7 @@ body[data-route="investigations"],body[data-route="road-paving"]{background:#F7F
   body[data-route="road-paving"] .inv-section.is-collapsed{padding-top:0;padding-bottom:0}
   body[data-route="road-paving"] .inv-section:not(.is-collapsed){padding-top:0;padding-bottom:0}
   body[data-route="road-paving"] .inv-section:not(.is-collapsed) .inv-mobile-acc-body{border-top:1px solid #E4EBF0;padding-top:18px}
+  body[data-route="road-paving"] .inv-mobile-acc-head .mobile-chevron{right:18px}
   body[data-route="road-paving"] .heat-shell{margin-bottom:0}
 }
 </style>
@@ -3020,6 +3036,150 @@ body[data-route="road-paving"] .inv-section[id]{scroll-margin-top:154px}
   }
 }
 </style>
+
+<style id="roadworks-json-full-list-v1">
+/* 道路施工資料外部化：完整清單由 roadworks.json 載入。 */
+#heat-case-list{max-height:720px;overflow:auto;padding-right:3px;scrollbar-width:thin}
+.current-event .etype.road{background:#E8F1F7;color:#315B76;border:1px solid #C9DAE6}
+.current-event .etype.general{background:#F2F4F6;color:#60717E;border:1px solid #DCE3E8}
+.current-event .etype.emergency{background:#FCE8E6;color:#97463F;border:1px solid #EBC9C4}
+.current-event .analysis-tag{display:inline-flex;margin-top:7px;padding:4px 7px;border-radius:999px;background:#FFF4D9;color:#755C1C;font-size:10.5px;font-weight:850}
+.current-event .analysis-tag.exclude{background:#EEF1F3;color:#687986}
+.current-event .heat-source-link{display:inline-flex;margin-top:7px;color:#416C88;font-size:11px;font-weight:850;text-decoration:underline;text-underline-offset:2px}
+.road-list-accordion{margin-top:16px;border:1px solid #D8E2EA;border-radius:16px;background:#FFFFFF;overflow:hidden}
+.road-list-accordion>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:14px;color:#29475C;font-size:13px;font-weight:900}
+.road-list-accordion>summary::-webkit-details-marker{display:none}
+.road-list-accordion>summary::after{content:'▾';font-size:13px;color:#6A7E8D}
+.road-list-accordion[open]>summary::after{content:'▴'}
+.road-list-accordion-body{border-top:1px solid #E7EDF2;padding:12px;display:grid;gap:9px}
+.road-list-accordion .current-event{margin:0}
+.road-route-value{color:#29475C;font-size:13px;line-height:1.65;font-weight:900;overflow-wrap:anywhere}
+.heat-empty-state{padding:14px 15px;border:1px dashed #CBD6DE;border-radius:13px;background:#FFFFFF;color:#6D7F8C;font-size:12px;line-height:1.7}
+.heat-loading{padding:16px;border:1px dashed #CAD7E0;border-radius:13px;color:#6D7F8C;font-size:12px;line-height:1.65;background:#FFF}
+@media(max-width:640px){
+  #heat-case-list{max-height:none;overflow:visible}
+}
+</style>
+
+
+<style id="roadworks-local-preview-note">
+body[data-route="road-paving"] .road-preview-only-note{
+  margin-top:10px;font-size:11px;color:#8293A0
+}
+</style>
+
+
+<style id="road-paving-mobile-rhythm-v2">
+/* 道路施工調查：手機閱讀節奏修正。只改呈現，不改資料。 */
+@media(max-width:640px){
+  body[data-route="road-paving"] .heat-side{
+    padding:16px;
+  }
+  body[data-route="road-paving"] .heat-data-state{
+    margin-top:14px;
+    padding:13px 14px;
+  }
+  body[data-route="road-paving"] .heat-mini-grid{
+    grid-template-columns:1fr;
+    gap:10px;
+    margin-top:14px;
+  }
+  body[data-route="road-paving"] .heat-mini{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    padding:13px 14px;
+    min-height:0;
+  }
+  body[data-route="road-paving"] .heat-mini span,
+  body[data-route="road-paving"] .heat-mini strong{
+    display:inline;
+    margin:0;
+    width:auto;
+  }
+  body[data-route="road-paving"] .heat-mini span{
+    font-size:12px;
+    line-height:1.45;
+  }
+  body[data-route="road-paving"] .heat-mini strong{
+    flex:0 0 auto;
+    font-size:15px;
+    line-height:1.35;
+    white-space:nowrap;
+  }
+  body[data-route="road-paving"] .current-event-list{
+    margin-top:14px;
+  }
+  body[data-route="road-paving"] .road-list-accordion{
+    margin-top:0;
+  }
+  body[data-route="road-paving"] .heat-side-foot{
+    margin-top:14px;
+    padding-top:14px;
+    border-top:1px solid #E5ECF1;
+  }
+
+  /* 最後結論：問題在上、答案在下。 */
+  body[data-route="road-paving"] .inv-check-table,
+  body[data-route="road-paving"] .inv-check-table tbody{
+    display:block;
+    width:100%;
+  }
+  body[data-route="road-paving"] .inv-check-table{
+    border-spacing:0;
+  }
+  body[data-route="road-paving"] .inv-check-table tr{
+    display:block;
+    margin:0 0 12px;
+    padding:16px 18px;
+    background:#FFFFFF;
+    border:1px solid #D8E2EA;
+    border-radius:16px;
+  }
+  body[data-route="road-paving"] .inv-check-table tr:last-child{
+    margin-bottom:0;
+  }
+  body[data-route="road-paving"] .inv-check-table td,
+  body[data-route="road-paving"] .inv-check-table td:first-child,
+  body[data-route="road-paving"] .inv-check-table td:last-child{
+    display:block;
+    width:100%;
+    padding:0;
+    border:0;
+    border-radius:0;
+    background:transparent;
+  }
+  body[data-route="road-paving"] .inv-check-table td:first-child{
+    font-size:15px;
+    line-height:1.6;
+    font-weight:900;
+    color:#2D4658;
+  }
+  body[data-route="road-paving"] .inv-check-table td:last-child{
+    margin-top:9px;
+    font-size:14px;
+    line-height:1.72;
+    color:#5E7282;
+  }
+}
+</style>
+
+<style>
+/* Road investigation voter-reading flow v2 */
+.inv-deep-dive{margin-top:18px;border:1px solid #D8E2EA;border-radius:16px;background:#F8FAFC;overflow:hidden}
+.inv-deep-dive>summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:900;color:#344B5E;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.inv-deep-dive>summary::-webkit-details-marker{display:none}
+.inv-deep-dive>summary:after{content:'＋';font-size:20px;line-height:1;color:#6A8294}
+.inv-deep-dive[open]>summary:after{content:'－'}
+.inv-deep-content{padding:0 18px 18px;color:#526879;line-height:1.75}
+.inv-deep-content>p{margin:10px 0}
+.inv-reading-guide .inv-verdict strong{display:block;margin-top:4px}
+@media(max-width:640px){.inv-deep-dive>summary{padding:14px 15px}.inv-deep-content{padding:0 15px 15px}.inv-reading-guide .inv-verdict-grid{grid-template-columns:1fr}}
+</style>
+<style id="road-paving-clarity-v6">
+body[data-route="road-paving"] .paving-data-card span b{color:#496377;font-weight:850}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -3037,6 +3197,11 @@ body[data-route="road-paving"] .inv-section[id]{scroll-margin-top:154px}
 <footer class="footer"><div><strong>桃園城市觀察</strong><p>本網站研究與資料整理過程有使用人工智慧協助查找、整理與交叉檢查公開資料；人工智慧仍可能產生錯誤，正式內容會盡量附上原始來源、資料期間與查核日期。若發現資料、歸因或解讀有誤，歡迎來信告知，我會重新查核並修正。</p><p>本站使用 Google Analytics 蒐集網站使用情形與測驗的分類統計資料，以了解頁面瀏覽、功能使用與議題關注情形；不蒐集姓名、電話、Email 或精確地址等可直接識別個人的資料。</p><p>聯絡信箱：--</p></div><div>資料版本：2026 年 9 月｜各題最新資料依頁內標示</div></footer>
 
 <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+
+<script id="roadworks-preview-data">
+/* PREVIEW ONLY: production still reads roadworks.json. */
+window.__ROADWORKS_PREVIEW__ = {"meta":{"version":"snapshot-2026-09-13","snapshot_date":"2026-09-13","start_date_floor":"2026-03-13","total":227,"source_name":"TDX 桃園市道路事件公告（透過 opendata.vip 查閱）","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan","method":"施工期間涵蓋 2026-09-13，且開工日在 2026-03-13～2026-09-13。","district_counts":{"桃園區":35,"中壢區":54,"平鎮區":34,"八德區":9,"楊梅區":5,"蘆竹區":8,"大溪區":39,"龍潭區":13,"龜山區":16,"大園區":11,"觀音區":3,"新屋區":0,"復興區":0},"type_counts":{"搶修案件":1,"道路工程通報":38,"一般案件":188}},"records":[{"record_no":1,"district":"桃園區","official_type":"搶修案件","location":"桃鶯路198號前","start_date":"2026-09-12","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"排除","analysis_note":"搶修案件；不納入「選前鋪路」判讀。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":2,"district":"龍潭區","official_type":"道路工程通報","location":"高原路全路幅","start_date":"2026-09-12","end_date":"2026-10-19","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":3,"district":"桃園區","official_type":"道路工程通報","location":"天祥五街23號","start_date":"2026-09-12","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":4,"district":"桃園區","official_type":"道路工程通報","location":"龍鳳一街31巷口－燈桿0704909前","start_date":"2026-09-12","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":5,"district":"龍潭區","official_type":"道路工程通報","location":"桃68","start_date":"2026-09-11","end_date":"2026-10-18","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":6,"district":"大園區","official_type":"道路工程通報","location":"中正東路三段536巷－電桿1206787旁","start_date":"2026-09-12","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":7,"district":"楊梅區","official_type":"道路工程通報","location":"環南路338號（寬頻管道路基改善1處）","start_date":"2026-09-11","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":8,"district":"中壢區","official_type":"道路工程通報","location":"中原陸橋（橋梁修繕／全橋維修）","start_date":"2026-09-09","end_date":"2026-10-11","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":9,"district":"龍潭區","official_type":"道路工程通報","location":"福龍路三段（生生圓大飯店停車場旁）水溝蓋更新","start_date":"2026-09-09","end_date":"2026-10-18","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":10,"district":"蘆竹區","official_type":"道路工程通報","location":"山林路二段（山林路90巷－赤塗路）全路幅","start_date":"2026-09-09","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":11,"district":"中壢區","official_type":"道路工程通報","location":"中美路及中美路一段（新生路－元化路）","start_date":"2026-09-09","end_date":"2026-10-08","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":12,"district":"桃園區","official_type":"道路工程通報","location":"成功路二段（朝陽街口－三民路口）","start_date":"2026-06-30","end_date":"2027-01-25","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":13,"district":"平鎮區","official_type":"道路工程通報","location":"中豐路與環南路二段口（新設寬頻主管道1處）","start_date":"2026-09-11","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":14,"district":"中壢區","official_type":"一般案件","location":"五光一街、五光三街、五穀街、五常街、五族街等","start_date":"2026-09-09","end_date":"2026-10-08","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":15,"district":"平鎮區","official_type":"一般案件","location":"中豐路341巷","start_date":"2026-09-10","end_date":"2026-10-09","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":16,"district":"平鎮區","official_type":"一般案件","location":"金山街、金陵路1～81巷、環南路三段321巷","start_date":"2026-09-07","end_date":"2026-10-06","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":17,"district":"龍潭區","official_type":"道路工程通報","location":"113乙（中正路－大昌路）左側","start_date":"2026-09-01","end_date":"2026-10-04","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":18,"district":"龍潭區","official_type":"道路工程通報","location":"北龍路（中正路－大昌路）右側","start_date":"2026-09-01","end_date":"2026-10-04","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":19,"district":"龍潭區","official_type":"道路工程通報","location":"東龍路（大昌路口－東龍路303巷口）","start_date":"2026-09-01","end_date":"2026-10-04","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":20,"district":"龍潭區","official_type":"道路工程通報","location":"聖亭路","start_date":"2026-09-01","end_date":"2026-10-04","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":21,"district":"龍潭區","official_type":"道路工程通報","location":"竹龍路（聖亭路－龍新路）","start_date":"2026-09-01","end_date":"2026-10-04","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":22,"district":"八德區","official_type":"道路工程通報","location":"和強路463號～447號附近（人行道改善）","start_date":"2026-09-07","end_date":"2026-11-05","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":23,"district":"中壢區","official_type":"道路工程通報","location":"龍岡路三段－龍文三街","start_date":"2026-09-03","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":24,"district":"龍潭區","official_type":"道路工程通報","location":"新龍路（菱潭橋旁）","start_date":"2026-09-01","end_date":"2026-11-20","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":25,"district":"桃園區","official_type":"道路工程通報","location":"中平路（宏昌七街－宏昌十二街）","start_date":"2026-09-05","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":26,"district":"桃園區","official_type":"道路工程通報","location":"樹仁二街（建新街－樹仁二街152號）","start_date":"2026-09-05","end_date":"2026-10-04","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":27,"district":"龍潭區","official_type":"道路工程通報","location":"桃69中原路二、三段","start_date":"2026-09-01","end_date":"2026-10-04","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":28,"district":"龍潭區","official_type":"道路工程通報","location":"桃69中原路一段","start_date":"2026-09-01","end_date":"2026-10-04","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":29,"district":"桃園區","official_type":"一般案件","location":"成功路一、二段（成功路一段41巷－朝陽街一段）","start_date":"2026-09-02","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":30,"district":"中壢區","official_type":"道路工程通報","location":"新中北路／環中東路口（寬頻主管道）","start_date":"2026-09-11","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":31,"district":"八德區","official_type":"道路工程通報","location":"介壽路二段688號－桃園延平路福安街口","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":32,"district":"龜山區","official_type":"一般案件","location":"樹人路267-1號旁","start_date":"2026-09-13","end_date":"2026-09-17","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":33,"district":"桃園區","official_type":"一般案件","location":"龍安街152巷44號","start_date":"2026-09-11","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":34,"district":"龜山區","official_type":"一般案件","location":"兔坑路路口－幸美十一街口","start_date":"2026-09-12","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":35,"district":"中壢區","official_type":"道路工程通報","location":"延平路（元化路－環北路）","start_date":"2026-08-24","end_date":"2026-09-22","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":36,"district":"蘆竹區","official_type":"道路工程通報","location":"台4線示範道路工程（南崁路二段570號－南青路／菓林路－南青路）","start_date":"2026-08-18","end_date":"2026-09-22","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":37,"district":"平鎮區","official_type":"道路工程通報","location":"平東路25號前增設分隔島","start_date":"2026-08-19","end_date":"2026-09-26","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":38,"district":"桃園區","official_type":"一般案件","location":"成功路二段114號前","start_date":"2026-09-11","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":39,"district":"楊梅區","official_type":"一般案件","location":"校前路294巷口（新建管道工程）","start_date":"2026-09-11","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":40,"district":"大園區","official_type":"一般案件","location":"桃五線三塊石45-16號－大牛稠12號（新建管道工程）","start_date":"2026-09-12","end_date":"2026-09-15","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":41,"district":"龍潭區","official_type":"道路工程通報","location":"大順路（桃66，中正路－民生路）路平專案改善工程","start_date":"2026-08-17","end_date":"2026-09-24","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":42,"district":"桃園區","official_type":"一般案件","location":"同安街（經國路251巷口－同安街108號）","start_date":"2026-08-31","end_date":"2026-10-01","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":43,"district":"大園區","official_type":"一般案件","location":"中正東路與大竹南路口－中正東路418巷口","start_date":"2026-08-10","end_date":"2026-09-18","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":44,"district":"中壢區","official_type":"一般案件","location":"福吉路路燈旁消防栓","start_date":"2026-09-11","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":45,"district":"八德區","official_type":"道路工程通報","location":"興豐路（建德路－豐田路）","start_date":"2026-08-10","end_date":"2026-09-15","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":46,"district":"中壢區","official_type":"一般案件","location":"中園路及南園路1巷間無名巷","start_date":"2026-09-13","end_date":"2026-09-16","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":47,"district":"中壢區","official_type":"一般案件","location":"中園路（南園二路口）瓶頸段管線推進探挖","start_date":"2026-09-11","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":48,"district":"大園區","official_type":"一般案件","location":"坑果路（坑果路與拔仔林一路口三民路方向）","start_date":"2026-09-11","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":49,"district":"大溪區","official_type":"一般案件","location":"齋明街57號－齋明街46巷134號","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":50,"district":"中壢區","official_type":"一般案件","location":"東林街6號前、9號前","start_date":"2026-09-11","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":51,"district":"桃園區","official_type":"一般案件","location":"建國路51巷－建國路61巷","start_date":"2026-09-09","end_date":"2026-09-16","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":52,"district":"八德區","official_type":"一般案件","location":"長興一路、廣興三路、中正北路、廣興二路、長興二路","start_date":"2026-08-13","end_date":"2027-01-27","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":53,"district":"中壢區","official_type":"一般案件","location":"中正路四段816號－中正路1312號","start_date":"2026-08-20","end_date":"2026-09-18","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":54,"district":"平鎮區","official_type":"一般案件","location":"洪圳路229巷72號對面","start_date":"2026-09-12","end_date":"2026-09-15","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":55,"district":"桃園區","official_type":"一般案件","location":"中山路91號前－中正路口","start_date":"2026-09-13","end_date":"2026-09-17","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":56,"district":"平鎮區","official_type":"一般案件","location":"廣成街102號旁","start_date":"2026-09-12","end_date":"2026-09-15","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":57,"district":"平鎮區","official_type":"道路工程通報","location":"中豐路（南勢二段457巷－天津街巷口）","start_date":"2026-07-13","end_date":"2026-10-07","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":58,"district":"八德區","official_type":"一般案件","location":"仁德路、廣興二路、長興二路","start_date":"2026-08-29","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":59,"district":"龜山區","official_type":"一般案件","location":"文化一路與文桃路東側轉彎道（臨時用水）","start_date":"2026-09-11","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":60,"district":"平鎮區","official_type":"一般案件","location":"新富一街、新富三街、新富四街","start_date":"2026-09-02","end_date":"2026-10-02","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":61,"district":"龜山區","official_type":"一般案件","location":"民生北路一段52號前","start_date":"2026-09-13","end_date":"2026-09-17","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":62,"district":"龜山區","official_type":"一般案件","location":"民生北路一段52號前","start_date":"2026-09-11","end_date":"2026-09-15","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":63,"district":"平鎮區","official_type":"道路工程通報","location":"復旦路二段119～123號及復旦高中前人行道改善","start_date":"2026-07-02","end_date":"2026-10-05","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":64,"district":"龜山區","official_type":"一般案件","location":"光峯路52號－光明街201巷","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":65,"district":"蘆竹區","official_type":"一般案件","location":"五福一路210號－五福一路／五福路口","start_date":"2026-09-11","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":66,"district":"中壢區","official_type":"一般案件","location":"榮民路與榮安一街口－榮安一街1號","start_date":"2026-09-07","end_date":"2026-11-07","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":67,"district":"桃園區","official_type":"一般案件","location":"文中路688號－655號","start_date":"2026-08-20","end_date":"2026-11-26","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":68,"district":"桃園區","official_type":"一般案件","location":"龍安街174-1號－171號","start_date":"2026-09-07","end_date":"2026-09-23","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":69,"district":"中壢區","official_type":"一般案件","location":"中山路386巷42弄36號","start_date":"2026-09-12","end_date":"2026-09-15","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":70,"district":"桃園區","official_type":"一般案件","location":"國強十一街－國豐三街","start_date":"2026-09-07","end_date":"2027-02-07","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":71,"district":"桃園區","official_type":"一般案件","location":"國強十三街（國豐三街－國豐十街）","start_date":"2026-08-11","end_date":"2027-02-02","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":72,"district":"桃園區","official_type":"一般案件","location":"國豐六街（文中路口－國強八街口）","start_date":"2026-08-11","end_date":"2027-04-05","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":73,"district":"中壢區","official_type":"一般案件","location":"新生路二段421號旁","start_date":"2026-09-11","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":74,"district":"桃園區","official_type":"一般案件","location":"大連二街260號旁","start_date":"2026-09-11","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":75,"district":"中壢區","official_type":"一般案件","location":"文昌路219巷3號對面","start_date":"2026-09-11","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":76,"district":"桃園區","official_type":"一般案件","location":"金門二街（延平路口－樹林九街口）","start_date":"2026-09-10","end_date":"2026-09-25","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":77,"district":"桃園區","official_type":"一般案件","location":"樹林九街（昆明路口－大豐路口）","start_date":"2026-09-08","end_date":"2026-09-23","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":78,"district":"桃園區","official_type":"一般案件","location":"延平路與樹仁二街交口","start_date":"2026-09-01","end_date":"2026-10-08","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":79,"district":"中壢區","official_type":"一般案件","location":"後寮路與環中東路二段－後寮路與中運路","start_date":"2026-09-02","end_date":"2026-10-01","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":80,"district":"平鎮區","official_type":"一般案件","location":"建安路239巷171號","start_date":"2026-09-12","end_date":"2026-09-15","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":81,"district":"平鎮區","official_type":"一般案件","location":"龍安路61巷16號","start_date":"2026-09-12","end_date":"2026-09-15","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":82,"district":"中壢區","official_type":"一般案件","location":"永園路358號旁","start_date":"2026-09-11","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":83,"district":"平鎮區","official_type":"一般案件","location":"平等路62巷6弄7號","start_date":"2026-09-12","end_date":"2026-09-15","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":84,"district":"大溪區","official_type":"一般案件","location":"仁一街、仁二街、仁三街、員林路一段309巷／325巷","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":85,"district":"中壢區","official_type":"一般案件","location":"榮安一街506號－167號","start_date":"2026-08-24","end_date":"2026-10-24","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":86,"district":"中壢區","official_type":"一般案件","location":"和豐街與興東路口","start_date":"2026-09-11","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":87,"district":"中壢區","official_type":"一般案件","location":"龍岡路一段／新興路－中北路二段","start_date":"2026-09-04","end_date":"2026-11-02","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":88,"district":"桃園區","official_type":"道路工程通報","location":"中正路（同德六街－同德五街；同德十一街－中寧街）","start_date":"2026-06-01","end_date":"2026-11-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":89,"district":"中壢區","official_type":"一般案件","location":"啟文路二段112號","start_date":"2026-09-11","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":90,"district":"平鎮區","official_type":"一般案件","location":"平東路239巷96號","start_date":"2026-09-12","end_date":"2026-09-15","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":91,"district":"中壢區","official_type":"一般案件","location":"西園路31巷20號旁","start_date":"2026-09-12","end_date":"2026-09-15","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":92,"district":"中壢區","official_type":"一般案件","location":"青園路與青境路口","start_date":"2026-09-11","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":93,"district":"龜山區","official_type":"一般案件","location":"中和南路17號－萬壽路789巷4號","start_date":"2026-07-22","end_date":"2027-01-23","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":94,"district":"龜山區","official_type":"一般案件","location":"文化五路多點","start_date":"2026-07-20","end_date":"2026-09-17","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":95,"district":"中壢區","official_type":"一般案件","location":"三民路一段215-1號對面","start_date":"2026-09-11","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":96,"district":"蘆竹區","official_type":"一般案件","location":"富國路三段850號－南崁路二段口","start_date":"2026-08-22","end_date":"2026-09-22","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":97,"district":"龜山區","official_type":"一般案件","location":"復興三路／文化七路182巷－華亞一路管線埋設","start_date":"2026-08-19","end_date":"2026-11-06","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":98,"district":"蘆竹區","official_type":"一般案件","location":"內溪路40巷40-18～40-45號","start_date":"2026-09-11","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":99,"district":"桃園區","official_type":"一般案件","location":"國際路一段與宏昌十三街口","start_date":"2026-09-11","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":100,"district":"觀音區","official_type":"一般案件","location":"成功路二段與大觀路四段口","start_date":"2026-09-11","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":101,"district":"大園區","official_type":"一般案件","location":"航科路與科一街口","start_date":"2026-09-11","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":102,"district":"觀音區","official_type":"一般案件","location":"工業八路與成功路二段口","start_date":"2026-09-11","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":103,"district":"大園區","official_type":"一般案件","location":"竹圍街與國際路三段口","start_date":"2026-09-11","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":104,"district":"桃園區","official_type":"道路工程通報","location":"中山路（中正路－東園街）","start_date":"2026-05-11","end_date":"2026-11-08","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":105,"district":"中壢區","official_type":"一般案件","location":"新中北路1151號（榮南路上）","start_date":"2026-09-12","end_date":"2026-09-15","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":106,"district":"八德區","official_type":"道路工程通報","location":"建德路360號北青前（新設避車彎工程）","start_date":"2026-09-01","end_date":"2026-09-15","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":107,"district":"平鎮區","official_type":"一般案件","location":"中豐路269巷、327巷、德育路二段、振中街、振平街等","start_date":"2026-09-04","end_date":"2026-10-03","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":108,"district":"楊梅區","official_type":"一般案件","location":"新農街393巷口－378巷口","start_date":"2026-09-12","end_date":"2026-09-15","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":109,"district":"大溪區","official_type":"一般案件","location":"埔頂街188號－公園五街口","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":110,"district":"大溪區","official_type":"一般案件","location":"員林路二段230巷18-2號－336巷8號","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":111,"district":"桃園區","official_type":"一般案件","location":"建國路61巷（1號－昆明路44巷口）","start_date":"2026-09-04","end_date":"2026-10-01","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":112,"district":"楊梅區","official_type":"一般案件","location":"中山北路二段87巷、87巷2弄、23巷","start_date":"2026-09-11","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":113,"district":"楊梅區","official_type":"一般案件","location":"新農街378巷、中山北路一段390巷、金山街","start_date":"2026-09-12","end_date":"2026-09-15","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":114,"district":"龜山區","official_type":"一般案件","location":"楓樹一～七街、楓樹路、豐榮街","start_date":"2026-08-06","end_date":"2026-10-05","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":115,"district":"中壢區","official_type":"一般案件","location":"永福路與環中東路口－永福路662號","start_date":"2026-08-10","end_date":"2026-10-08","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":116,"district":"大溪區","official_type":"一般案件","location":"仁和三街22巷3號－仁和東街130號","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":117,"district":"大溪區","official_type":"一般案件","location":"三元一街2巷口－5-1號","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":118,"district":"大溪區","official_type":"一般案件","location":"員林路二段336巷口－336巷1號","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":119,"district":"桃園區","official_type":"一般案件","location":"大林路（桃鶯路口－介壽路口）","start_date":"2026-09-07","end_date":"2026-10-04","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":120,"district":"中壢區","official_type":"一般案件","location":"中央西路一段／義民路口－中央西路二段／明德路口","start_date":"2026-09-07","end_date":"2026-11-05","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":121,"district":"中壢區","official_type":"一般案件","location":"中美路一段61號－中美路二段／中豐路口","start_date":"2026-09-07","end_date":"2026-11-05","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":122,"district":"八德區","official_type":"道路工程通報","location":"大智路99號－介壽路口水溝蓋改善","start_date":"2026-07-15","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":123,"district":"中壢區","official_type":"一般案件","location":"中山東路一段276巷等","start_date":"2026-09-12","end_date":"2026-09-15","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":124,"district":"中壢區","official_type":"一般案件","location":"中山路／中正路／延平路多點","start_date":"2026-09-07","end_date":"2026-11-05","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":125,"district":"平鎮區","official_type":"一般案件","location":"中豐路／延平路一段等","start_date":"2026-09-01","end_date":"2026-10-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":126,"district":"桃園區","official_type":"一般案件","location":"昆明路44巷－延平路口","start_date":"2026-09-11","end_date":"2026-10-08","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":127,"district":"中壢區","official_type":"一般案件","location":"三樂二街46號－三樂三街13號","start_date":"2026-09-01","end_date":"2026-10-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":128,"district":"桃園區","official_type":"一般案件","location":"保羅街70號－建新街口","start_date":"2026-09-03","end_date":"2026-09-20","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":129,"district":"中壢區","official_type":"一般案件","location":"中央西路二段284號－266號","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":130,"district":"平鎮區","official_type":"一般案件","location":"新富五街8號－87號","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":131,"district":"八德區","official_type":"一般案件","location":"重慶街56號－172號","start_date":"2026-04-20","end_date":"2026-09-29","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":132,"district":"平鎮區","official_type":"一般案件","location":"新富二街10號－新富四街9號","start_date":"2026-08-20","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":133,"district":"平鎮區","official_type":"一般案件","location":"振中街84號－北興街二段／環南路三段口","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":134,"district":"平鎮區","official_type":"一般案件","location":"振中街25號－振昌街4號","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":135,"district":"平鎮區","official_type":"一般案件","location":"金陵路284號－金陵路二段59號對面","start_date":"2026-09-01","end_date":"2026-10-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":136,"district":"平鎮區","official_type":"一般案件","location":"環南路二段262號－環南路三段88號旁","start_date":"2026-09-01","end_date":"2026-10-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":137,"district":"平鎮區","official_type":"一般案件","location":"延平路二段107巷9號－85巷40號","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":138,"district":"平鎮區","official_type":"一般案件","location":"延平路二段96號－193號","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":139,"district":"大園區","official_type":"一般案件","location":"三民路二段／坑菓路口－三民路二段859號對面","start_date":"2026-03-30","end_date":"2026-11-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":140,"district":"蘆竹區","official_type":"道路工程通報","location":"中山路－仁愛路二段－五福一路－福祿五街人行安全計畫","start_date":"2026-05-21","end_date":"2027-01-15","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為道路工程通報；仍需確認是否屬道路鋪面、路平或歲修。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":141,"district":"蘆竹區","official_type":"一般案件","location":"南山路一段418號前－349巷口","start_date":"2026-09-10","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":142,"district":"大園區","official_type":"一般案件","location":"南港里環區南路79號旁","start_date":"2026-09-11","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":143,"district":"中壢區","official_type":"一般案件","location":"山東一路","start_date":"2026-09-12","end_date":"2026-09-15","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":144,"district":"桃園區","official_type":"一般案件","location":"金門四街（樹林四街138巷口－昆明路口）","start_date":"2026-08-30","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":145,"district":"桃園區","official_type":"一般案件","location":"建新街8-5號－建華二街口","start_date":"2026-09-09","end_date":"2026-09-24","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":146,"district":"平鎮區","official_type":"一般案件","location":"民族路105號－123號","start_date":"2026-09-01","end_date":"2026-09-26","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":147,"district":"桃園區","official_type":"一般案件","location":"昆明路（建國路口－金門四街口）","start_date":"2026-09-10","end_date":"2026-10-07","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":148,"district":"平鎮區","official_type":"一般案件","location":"振平街6號－振中街24號","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":149,"district":"中壢區","official_type":"一般案件","location":"福嶺路一段550巷口","start_date":"2026-09-11","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":150,"district":"平鎮區","official_type":"一般案件","location":"義民路163號－延平路二段91號","start_date":"2026-08-03","end_date":"2026-10-01","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":151,"district":"觀音區","official_type":"一般案件","location":"中山路一段320號","start_date":"2026-09-12","end_date":"2026-09-15","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":152,"district":"龜山區","official_type":"一般案件","location":"文化一路320號對面","start_date":"2026-09-13","end_date":"2026-09-17","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":153,"district":"中壢區","official_type":"一般案件","location":"育英路／培育路範圍","start_date":"2026-07-20","end_date":"2026-10-29","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":154,"district":"中壢區","official_type":"一般案件","location":"過嶺松義路／民族路六段口","start_date":"2026-09-11","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":155,"district":"中壢區","official_type":"一般案件","location":"114線民族路六段／松義路口","start_date":"2026-09-11","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":156,"district":"中壢區","official_type":"一般案件","location":"延平路580～608號、中正路131～187號","start_date":"2026-09-02","end_date":"2026-10-01","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":157,"district":"平鎮區","official_type":"一般案件","location":"德育路／振興路口－棒球場旁人行道","start_date":"2026-08-18","end_date":"2026-09-17","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":158,"district":"平鎮區","official_type":"一般案件","location":"延平路一段／康樂路口－中豐路口","start_date":"2026-09-07","end_date":"2026-09-20","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":159,"district":"桃園區","official_type":"一般案件","location":"龍壽街一段336號－龍壽街140巷","start_date":"2026-07-01","end_date":"2026-09-27","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":160,"district":"蘆竹區","official_type":"一般案件","location":"文中路一段107號－龍壽街一段2號","start_date":"2026-07-31","end_date":"2026-09-20","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":161,"district":"龜山區","official_type":"一般案件","location":"壽福街、壽德街、壽山路、壽祿街等","start_date":"2026-05-20","end_date":"2026-12-19","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":162,"district":"中壢區","official_type":"一般案件","location":"五族二街168號－正光街139號","start_date":"2026-09-01","end_date":"2026-10-31","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":163,"district":"中壢區","official_type":"一般案件","location":"志廣路3-1號－7號","start_date":"2026-08-30","end_date":"2026-10-28","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":164,"district":"平鎮區","official_type":"一般案件","location":"民族路二段89號－209號","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":165,"district":"桃園區","official_type":"一般案件","location":"龍祥街－龍泉六街","start_date":"2026-07-28","end_date":"2027-01-18","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":166,"district":"桃園區","official_type":"一般案件","location":"秀山路／55巷口－96巷（推進、立坑作業）","start_date":"2026-09-12","end_date":"2026-09-19","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":167,"district":"大園區","official_type":"一般案件","location":"領航北路四段（航青路二段－五權變電所）","start_date":"2026-09-06","end_date":"2026-09-20","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":168,"district":"大溪區","official_type":"一般案件","location":"仁和二街175號－仁和路一段25號","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":169,"district":"中壢區","official_type":"一般案件","location":"中正路487巷5號－中明路158號","start_date":"2026-08-28","end_date":"2026-10-26","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":170,"district":"大園區","official_type":"一般案件","location":"西濱路一段1365巷","start_date":"2026-08-26","end_date":"2026-09-25","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":171,"district":"中壢區","official_type":"一般案件","location":"中正路463號－511號","start_date":"2026-08-01","end_date":"2026-09-29","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":172,"district":"中壢區","official_type":"一般案件","location":"中正路312號－民族路47號","start_date":"2026-09-03","end_date":"2026-11-01","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":173,"district":"龜山區","official_type":"一般案件","location":"萬壽路二段933巷口－789巷3弄","start_date":"2026-08-01","end_date":"2027-01-07","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":174,"district":"中壢區","official_type":"一般案件","location":"義民路一段／中央西路口－義民路177號","start_date":"2026-07-23","end_date":"2026-09-20","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":175,"district":"龜山區","official_type":"一般案件","location":"忠義路一段／長壽路口－159號","start_date":"2026-08-13","end_date":"2026-10-11","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":176,"district":"中壢區","official_type":"一般案件","location":"廈門街264號","start_date":"2026-09-11","end_date":"2026-09-15","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":177,"district":"大溪區","official_type":"一般案件","location":"仁善街259～271號後方－仁善三街115號旁","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":178,"district":"大溪區","official_type":"一般案件","location":"仁和三街112號－仁和八街50號","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":179,"district":"大溪區","official_type":"一般案件","location":"仁善街50號－長興東街15巷39號","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":180,"district":"大溪區","official_type":"一般案件","location":"仁德八街71號旁－仁德六街208號旁","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":181,"district":"平鎮區","official_type":"一般案件","location":"金城街2號－34號","start_date":"2026-08-17","end_date":"2026-09-16","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":182,"district":"龜山區","official_type":"一般案件","location":"文化七路181巷－興華五街","start_date":"2026-08-31","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":183,"district":"中壢區","official_type":"一般案件","location":"中正路／五光一街口－中明路口","start_date":"2026-08-01","end_date":"2026-09-29","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":184,"district":"平鎮區","official_type":"一般案件","location":"民族路二段／環西路口－文化街口","start_date":"2026-08-04","end_date":"2026-10-02","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":185,"district":"龍潭區","official_type":"一般案件","location":"光明路、中正路多點","start_date":"2026-09-06","end_date":"2026-10-03","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":186,"district":"大溪區","official_type":"一般案件","location":"埔頂街15巷－仁和路一段16巷","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":187,"district":"大溪區","official_type":"一般案件","location":"員林路二段382巷－員東路56巷","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":188,"district":"平鎮區","official_type":"一般案件","location":"中興路平鎮段／南豐路口－福羚路口","start_date":"2026-09-01","end_date":"2026-09-24","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":189,"district":"中壢區","official_type":"一般案件","location":"中華路二段／普義路口－中華路二段501號","start_date":"2026-07-26","end_date":"2026-09-23","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":190,"district":"平鎮區","official_type":"一般案件","location":"廣德街1號－213巷口","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":191,"district":"大溪區","official_type":"一般案件","location":"仁和七街208號－仁和六街70巷28號","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":192,"district":"大溪區","official_type":"一般案件","location":"隆德街118巷41號－仁和西街18號","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":193,"district":"大溪區","official_type":"一般案件","location":"仁和路一段239巷1號－仁和七街239號","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":194,"district":"大溪區","official_type":"一般案件","location":"慈光街111～205號、埔頂五街等","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":195,"district":"大溪區","official_type":"一般案件","location":"慈光街61巷－埔仁路192巷","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":196,"district":"中壢區","official_type":"一般案件","location":"三光路114號－中正路／三光路口","start_date":"2026-07-31","end_date":"2026-09-27","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":197,"district":"大溪區","official_type":"一般案件","location":"公園三街51巷33弄、38弄","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":198,"district":"中壢區","official_type":"一般案件","location":"元化路／中美路－中山路75巷","start_date":"2026-08-18","end_date":"2026-09-16","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":199,"district":"中壢區","official_type":"一般案件","location":"普義路240號－立和路86號","start_date":"2026-09-05","end_date":"2026-11-03","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":200,"district":"中壢區","official_type":"一般案件","location":"福州一街、福州二街、福安三街","start_date":"2026-09-02","end_date":"2026-10-31","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":201,"district":"大溪區","official_type":"一般案件","location":"公園三街51巷11～45號","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":202,"district":"大溪區","official_type":"一般案件","location":"公園三街、埔頂七街、長興街二段、慈光一街","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":203,"district":"龜山區","official_type":"一般案件","location":"光榮路、光明街周邊多巷弄","start_date":"2026-08-25","end_date":"2026-09-29","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":204,"district":"大溪區","official_type":"一般案件","location":"仁德南街、仁德六街、長興街三段","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":205,"district":"大溪區","official_type":"一般案件","location":"員林路二段230巷、12弄","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":206,"district":"大溪區","official_type":"一般案件","location":"員林路二段173巷","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":207,"district":"桃園區","official_type":"一般案件","location":"延平路103號－樹仁二街口","start_date":"2026-09-07","end_date":"2026-10-04","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":208,"district":"大溪區","official_type":"一般案件","location":"介壽路859號／889號、公園一街、仁善一街","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":209,"district":"大溪區","official_type":"一般案件","location":"福居街1巷－員林路一段3巷85弄","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":210,"district":"中壢區","official_type":"一般案件","location":"美樂路與康樂路口","start_date":"2026-08-20","end_date":"2026-10-19","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":211,"district":"大溪區","official_type":"一般案件","location":"公園三街177～326號、埔頂二街、仁和路一段16巷、埔仁路192巷","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":212,"district":"大溪區","official_type":"一般案件","location":"埔頂七街107號－公園三街250號、慈光街","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":213,"district":"大園區","official_type":"一般案件","location":"中山南路二段5K+700－8K+200","start_date":"2026-09-01","end_date":"2026-10-01","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":214,"district":"大溪區","official_type":"一般案件","location":"介壽路647巷2弄2號－仁德六街208號","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":215,"district":"大溪區","official_type":"一般案件","location":"石園路54巷","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":216,"district":"大溪區","official_type":"一般案件","location":"員林路一段15巷－福居街7巷","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":217,"district":"大溪區","official_type":"一般案件","location":"公園一街26號－公園三街100號","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":218,"district":"大溪區","official_type":"一般案件","location":"介壽路720巷－仁善街99號","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":219,"district":"大溪區","official_type":"一般案件","location":"仁善二街56號－仁善三街142號","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":220,"district":"大溪區","official_type":"一般案件","location":"石園路39巷","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":221,"district":"大溪區","official_type":"一般案件","location":"仁德八街21號－仁德二街160號","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":222,"district":"中壢區","official_type":"一般案件","location":"莒光路38號旁（民有街）","start_date":"2026-09-11","end_date":"2026-09-14","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":223,"district":"大溪區","official_type":"一般案件","location":"仁善街186號－仁善三街108號","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":224,"district":"八德區","official_type":"一般案件","location":"介壽路二段／豐德路口","start_date":"2026-08-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":225,"district":"平鎮區","official_type":"一般案件","location":"康樂路－中豐路（金陵路、和平路、振興路等）","start_date":"2026-08-26","end_date":"2026-10-10","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":226,"district":"大溪區","official_type":"一般案件","location":"員林路一段27號－29巷／福居街7巷口","start_date":"2026-09-01","end_date":"2026-09-30","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"},{"record_no":227,"district":"中壢區","official_type":"一般案件","location":"新生路三段795巷－普義路／溪洲街","start_date":"2026-07-01","end_date":"2026-12-31","snapshot_active":true,"analysis_status":"待確認","analysis_note":"官方列為一般案件；工程性質需另查，不能直接視為管線或道路鋪面工程。","source_url":"https://www.opendata.vip/tdx/roadNews/Taoyuan"}]};
+</script>
 <script>
 const issues=[
 {id:'urban',icon:'building-2',title:'都市更新與城市空間',status:'完整頁已建立',active:true,route:'urban'},
@@ -3172,114 +3337,128 @@ return `<div>
 <section class="inv-hero"><div class="inv-wrap">
   <div class="inv-breadcrumb"><a href="#investigations">延伸調查</a> ／ 道路施工與選前鋪路</div>
   <div class="inv-article-head">
-    <div><div class="inv-kicker">延伸調查 01｜交通 × 預算 × 政府效能</div><h1 class="inv-title">最近桃園真的特別常修路嗎？</h1><p class="inv-lead">從「最近怎麼到處都在施工」這個體感出發，再一路查到另一個常見都市傳說：選舉前，政府是不是特別愛鋪路？</p><span class="inv-status">● 持續查核中｜資料仍會更新</span></div>
+    <div><div class="inv-kicker">延伸調查 01｜交通 × 預算 × 政府效能</div><h1 class="inv-title">最近桃園真的特別常修路嗎？</h1><p class="inv-lead">從「最近怎麼到處都在施工」這個體感出發，再一路查到另一個常見都市傳說：選舉前，政府是不是特別愛鋪路？</p><span class="inv-status">● 第一輪驗證完成｜有新資料將持續更新</span></div>
     <aside class="inv-answer"><small>THIS INVESTIGATION｜這篇拆成兩題</small><strong>① 現在到底哪裡正在施工？<br>② 選前真的會異常增加鋪路嗎？</strong><p>第一題看現況；第二題才看歷史比較。兩者不能混在一起，也不能看到新柏油就直接推論是選舉操作。</p></aside>
   </div>
 </div></section>
 <div class="inv-investigation-subnav" aria-label="延伸調查段落導覽"><div class="inner">
   <a href="#road-paving/inv-summary" data-inv-nav="inv-summary">快速結論</a>
-  <a href="#road-paving/road-heatmap" data-inv-nav="road-heatmap">施工現況</a>
-  <a href="#road-paving/inv-read-map" data-inv-nav="inv-read-map">施工怎麼看</a>
-  <a href="#road-paving/election-cycle-test" data-inv-nav="election-cycle-test">判斷標準</a>
-  <a href="#road-paving/annual-paving-compare" data-inv-nav="annual-paving-compare">長期趨勢</a>
-  <a href="#road-paving/inv-2026-signals" data-inv-nav="inv-2026-signals">2026訊號</a>
-  <a href="#road-paving/same-month-paving-compare" data-inv-nav="same-month-paving-compare">選前集中</a>
+  <a href="#road-paving/road-heatmap" data-inv-nav="road-heatmap">現在施工</a>
+  <a href="#road-paving/inv-read-map" data-inv-nav="inv-read-map">先分清楚</a>
+  <a href="#road-paving/annual-paving-compare" data-inv-nav="annual-paving-compare">歷任比較</a>
+  <a href="#road-paving/inv-2026-signals" data-inv-nav="inv-2026-signals">張善政這任</a>
+  <a href="#road-paving/same-month-paving-compare" data-inv-nav="same-month-paving-compare">非選舉年秋季</a>
   <a href="#road-paving/inv-final" data-inv-nav="inv-final">最後判讀</a>
 </div></div>
 <article class="inv-article"><div class="inv-wrap">
 
 <section class="inv-section inv-summary-section" id="inv-summary" style="border-top:0;padding-top:0">
-  <div class="inv-kicker">先看結論｜目前查到哪裡</div>
-  <h2>目前比較像「有些年份、某些區域值得追」，還不能說「選舉到了才修路」。</h2>
+  <div class="inv-kicker">先看答案｜這一輪查核得到什麼</div>
+  <h2>最近施工真的多；但歷任資料不支持「只有選舉年才修」，張善政任內路平規模則確實逐步增加。</h2>
   <div class="inv-verdict-grid" style="margin-top:18px">
-    <div class="inv-verdict summary-detail-card"><div class="mark">現在的施工體感</div><div class="summary-title-row"><strong>有根據。</strong><button class="summary-detail-toggle" type="button" aria-expanded="false" aria-label="展開說明"><span class="mobile-chevron" aria-hidden="true"></span></button></div><p class="summary-detail">目前可以確認桃園多個行政區都有道路施工事件；但這些施工包含道路本體工程、管線挖掘、排水／捷運工程與復舊，不能全部算成「選前路平」。</p></div>
-    <div class="inv-verdict summary-detail-card"><div class="mark">吳志揚</div><div class="summary-title-row"><strong>目前不支持「到了2014選舉年才開始修」。</strong><button class="summary-detail-toggle" type="button" aria-expanded="false" aria-label="展開說明"><span class="mobile-chevron" aria-hidden="true"></span></button></div><p class="summary-detail">2012 已把路平列為專案；2013 非選舉年就有約105萬 m²、27條路段，而且9月後大規模進場。2014 選舉年約140萬 m²，確實更高，但還要看選前月份是否異常集中。</p></div>
-    <div class="inv-verdict summary-detail-card"><div class="mark">鄭文燦</div><div class="summary-title-row"><strong>年度資料目前最不符合「只在選舉年才修」。</strong><button class="summary-detail-toggle" type="button" aria-expanded="false" aria-label="展開說明"><span class="mobile-chevron" aria-hidden="true"></span></button></div><p class="summary-detail">2015–2017 的年度面積都高於2018選舉年；2022也不是第二任最高點。</p></div>
-    <div class="inv-verdict summary-detail-card"><div class="mark">張善政</div><div class="summary-title-row"><strong>2024→2026 有上升，屬值得追的弱訊號。</strong><button class="summary-detail-toggle" type="button" aria-expanded="false" aria-label="展開說明"><span class="mobile-chevron" aria-hidden="true"></span></button></div><p class="summary-detail">較能反映本任自身年度循環的規模約42.9→49.9→59.1萬 m²；但2026尚未結束，真正關鍵仍是9–11月實際刨鋪是否異常集中。</p></div>
+    <div class="inv-verdict summary-detail-card"><div class="mark">現在的施工體感</div><div class="summary-title-row"><strong>有根據。</strong><button class="summary-detail-toggle" type="button" aria-expanded="false" aria-label="展開說明"><span class="mobile-chevron" aria-hidden="true"></span></button></div><p class="summary-detail">以 2026/09/13 為快照，目前載入 <span data-road-total>—</span> 筆施工中道路事件，分布在 <span data-road-covered>—</span>／13 個行政區。這可以支持「最近施工很多」，但不能把全部事件都算成道路鋪面工程。</p></div>
+    <div class="inv-verdict summary-detail-card"><div class="mark">吳志揚</div><div class="summary-title-row"><strong>不支持「到了 2014 選舉年才開始修」。</strong><button class="summary-detail-toggle" type="button" aria-expanded="false" aria-label="展開說明"><span class="mobile-chevron" aria-hidden="true"></span></button></div><p class="summary-detail">2012 已把路平列為專案；2013 非選舉年就有約 105 萬 m²、27 條路段，而且 9 月後大規模進場。2014 選舉年約 140 萬 m²，確實更高，但不是到了選舉年才突然出現路平施工。</p></div>
+    <div class="inv-verdict summary-detail-card"><div class="mark">鄭文燦</div><div class="summary-title-row"><strong>最不符合「只有選舉年才修」。</strong><button class="summary-detail-toggle" type="button" aria-expanded="false" aria-label="展開說明"><span class="mobile-chevron" aria-hidden="true"></span></button></div><p class="summary-detail">2015–2017 的年度面積都高於 2018 選舉年；2022 也不是第二任最高點。</p></div>
+    <div class="inv-verdict summary-detail-card"><div class="mark">張善政</div><div class="summary-title-row"><strong>2024→2026 的確逐步增加。</strong><button class="summary-detail-toggle" type="button" aria-expanded="false" aria-label="展開說明"><span class="mobile-chevron" aria-hidden="true"></span></button></div><p class="summary-detail">較能反映本任自身年度循環的規模約 42.9→49.9→59.1 萬 m²。這是值得注意的訊號；但非選舉年的秋季同樣會集中施工，所以目前不能直接把增加解讀成選舉操作。</p></div>
   </div>
-  <div class="current-caveat" style="margin-top:18px"><strong>這篇真正要驗證的是兩件事：</strong>① 現在到底哪裡在施工？② 選舉年是不是不只全年做得多，還特別把道路刨鋪集中在投票前？</div>
+  <div class="current-caveat" style="margin-top:18px"><strong>整頁只回答一個問題：</strong>「最近真的很多施工」這個體感成立；但把它進一步解讀成「因為快選舉才開始修路」，目前證據還不夠。</div>
 </section>
 
-<section class="inv-section" style="border-top:0;padding-top:0" data-inv-mobile-accordion data-mobile-kicker="研究起點" data-mobile-title="為什麼會查這題？">
-  <h2>為什麼會查這題？</h2>
-  <p class="inv-section-intro">最近在社群上常看到「家附近又在修路」、「是不是快選舉了」這類討論。但這裡其實混著兩個不同問題：一個是<strong>現在施工到底多不多、集中在哪裡</strong>；另一個才是<strong>選舉年前的道路刨鋪，是否真的比平常年份異常增加</strong>。</p>
-  <div class="inv-method-note"><strong>所以這篇不先猜原因。</strong> 先把現在正在施工的地方找出來，再區分工程性質；最後才用選舉年與非選舉年同月份的實際刨鋪量驗證都市傳說。</div>
+<section class="inv-section inv-reading-guide">
+  <div class="inv-kicker">這頁怎麼讀｜不要把不同問題混在一起</div>
+  <h2>先確認「最近真的很多」，再問「是不是因為選舉」。</h2>
+  <div class="inv-verdict-grid" style="margin-top:18px">
+    <div class="inv-verdict"><div class="mark">STEP 1｜看現在</div><strong>9/13 哪些地方正在施工？</strong><p>用 227 筆施工快照與熱力圖確認「最近施工很多」是不是有資料基礎。</p></div>
+    <div class="inv-verdict"><div class="mark">STEP 2｜拉長時間</div><strong>選舉年真的特別高嗎？</strong><p>把吳志揚、鄭文燦、張善政任內的年度路平規模放在一起看，不只盯著 2026。</p></div>
+    <div class="inv-verdict"><div class="mark">STEP 3｜檢查替代解釋</div><strong>秋季本來也會集中施工嗎？</strong><p>再看非選舉年的秋季案例，避免把「秋天施工多」直接當成「選舉效應」。</p></div>
+  </div>
 </section>
 
-<section class="inv-section" id="road-heatmap" data-inv-mobile-accordion data-mobile-kicker="問題一｜先看現在" data-mobile-title="桃園目前哪裡正在施工？">
+<section class="inv-section" id="road-heatmap" data-inv-mobile-accordion data-mobile-kicker="問題一｜先看現在" data-mobile-title="2026/09/13 施工中快照">
 <div class="heat-shell">
   <div class="heat-head">
-    <div><div class="inv-kicker">問題一｜先看現在</div><h2>桃園目前哪裡正在施工？</h2><p>先回答最直白的問題：現在到底哪些區、哪些路段真的還在施工。這張圖看的是目前仍在有效施工期間的道路事件，不拿「規劃中」或「已錄案但尚未進場」來灌熱度。</p></div>
-    <span class="heat-preview-badge">● 現況快照｜查核日 2026.09.13</span>
+    <div>
+      <div class="inv-kicker">問題一｜先看現在</div>
+      <h2>2026/09/13 施工中快照</h2>
+      <p>這裡不是把「近 6 個月所有做過的工程」加總，而是抓一個明確時間點：<strong>2026/09/13 當天仍在施工，而且開工日在 2026/03/13～09/13 之間</strong>的公開道路事件。依目前資料，共有 <strong><span data-road-total>—</span> 筆</strong>。</p>
+    </div>
+    <span class="heat-preview-badge">● 9/13 施工中｜<span data-road-total>—</span> 筆</span>
   </div>
-  <div class="current-meta"><span>資料來源：TDX 道路事件之桃園市公開整合頁</span><span>範圍：施工中事件</span><span>色階：依目前已核對事件密度分級</span></div>
-  <div class="heat-controls" aria-label="目前道路施工篩選">
+
+  <div class="heat-type-guide">
+    <strong>先看懂這兩個「官方分類」</strong>
+    <p>「道路工程通報」和「一般案件」是官方道路事件系統的登錄分類，<strong>不是實際工程性質</strong>。</p>
+    <div class="heat-type-grid">
+      <div class="heat-type-item"><b>道路工程通報</b><span>以道路工程類別登錄，可能是路平／刨鋪，也可能是人行道、橋梁、道路設施等工程。</span></div>
+      <div class="heat-type-item"><b>一般案件</b><span>其他以一般案件登錄的道路施工，可能包含管線、排水或其他工程；只看分類名稱，還不知道實際在做什麼。</span></div>
+    </div>
+    <small>要判斷「實際在做什麼」，仍要看工程名稱與施工內容。兩種分類都不能直接當成「選前鋪路」或可疑訊號。</small>
+  </div>
+
+  <div class="heat-controls" aria-label="依官方分類篩選施工案件">
     <div class="heat-control-group" data-heat-type>
-      <button class="heat-chip is-active" data-heat-type-value="all">全部施工</button>
+      <button class="heat-chip is-active" data-heat-type-value="all">全部</button>
       <button class="heat-chip" data-heat-type-value="road">道路工程通報</button>
-      <button class="heat-chip" data-heat-type-value="general">一般挖掘／管線</button>
+      <button class="heat-chip" data-heat-type-value="general">一般案件</button>
+      <button class="heat-chip" data-heat-type-value="emergency">搶修案件</button>
     </div>
+    <span class="heat-filter-note">篩選只改變右側完整清單；地圖數字永遠顯示該行政區的全部案件。</span>
   </div>
+
   <div class="heat-grid">
-    <div class="heat-map-card" aria-label="桃園市目前道路施工分布">
-      <img class="heat-map-base" alt="桃園市行政區空白地圖" src="https://upload.wikimedia.org/wikipedia/commons/1/14/Map_of_TaoyuanCity_blank.svg">
-      <div id="heat-spots"></div>
-      <div class="heat-map-note">底圖：Wikimedia Commons「Map of TaoyuanCity blank.svg」（CC BY-SA 4.0）。有核對到施工事件的行政區才上色；未核對到施工中的區域維持無色。顏色只代表事件密度，不代表選舉關聯。</div>
+    <div class="heat-map-card" aria-label="桃園市 2026 年 9 月 13 日施工中道路事件分布">
+      <div class="heat-map-stage">
+        <img class="heat-map-base" alt="桃園市行政區空白地圖" src="https://upload.wikimedia.org/wikipedia/commons/1/14/Map_of_TaoyuanCity_blank.svg">
+        <div id="heat-spots"></div>
+      </div>
+      <div class="heat-map-note">底圖：Wikimedia Commons「Map of TaoyuanCity blank.svg」（CC BY-SA 4.0）。數字是依這次篩選條件，在 9/13 當天仍施工中的公開道路事件；不是全年施工量，也不能只靠顏色推論與選舉有關。</div>
     </div>
+
     <aside class="heat-side" id="heat-side">
-      <div class="heat-side-kicker">點一個行政區</div>
+      <div class="heat-side-kicker">點一個行政區看完整清單</div>
       <h3 id="heat-side-title">桃園全市</h3>
-      <span class="heat-read" id="heat-side-read">看現在在哪裡施工，不先推論原因</span>
-      <div class="heat-data-state" id="heat-data-state"><strong>這一張只回答「目前哪裡在施工」。</strong><br>是否屬於路平、管線、捷運復舊或排水工程，要點進行政區看個案；更不能直接由深色推論「選前鋪路」。</div>
+      <span class="heat-read" id="heat-side-read">正在載入道路施工資料…</span>
+      <div class="heat-data-state" id="heat-data-state"><strong>資料讀取中。</strong><br>行政區總數與案件清單會由同一份道路施工資料自動計算。</div>
       <div class="heat-mini-grid">
-        <div class="heat-mini"><span>已核對施工中事件</span><strong id="heat-metric-all">—</strong></div>
-        <div class="heat-mini"><span>道路工程通報</span><strong id="heat-metric-paving">—</strong></div>
-        <div class="heat-mini"><span>一般挖掘／管線</span><strong id="heat-metric-utility">—</strong></div>
-        <div class="heat-mini"><span>目前判讀</span><strong id="heat-metric-restoration">現況觀察</strong></div>
+        <div class="heat-mini"><span id="heat-label-all">總筆數</span><strong id="heat-metric-all">—</strong></div>
+        <div class="heat-mini"><span id="heat-label-paving">有紀錄行政區</span><strong id="heat-metric-paving">—</strong></div>
+        <div class="heat-mini"><span id="heat-label-utility">資料快照</span><strong id="heat-metric-utility">—</strong></div>
+        <div class="heat-mini"><span id="heat-label-restoration">目前顯示</span><strong id="heat-metric-restoration">—</strong></div>
       </div>
       <div class="current-event-list" id="heat-case-list"></div>
-      <div class="heat-side-foot">注意：這裡是「目前已核對到的公開事件快照」，不是完整歷史統計。若某區顏色較淺，不等於該區完全沒有任何工程。</div>
+      <div class="heat-side-foot">「一般案件」與「道路工程通報」只是官方公告的案件分類，不等於實際工程內容。被列為「道路工程通報」，不代表就是道路刨鋪，也不代表與選舉有關；仍要看工程內容才能判斷。</div>
     </aside>
   </div>
-  <div class="heat-legend"><span>目前施工密度</span><span>低</span><span class="heat-legend-scale" aria-hidden="true"></span><span>高</span><span>｜未核對到施工＝不上色</span></div>
-  <div class="heat-warning"><strong>第一題的結論只到這裡：</strong>目前可以確認桃園多個行政區都有道路施工事件；但「現在有施工」和「因為選舉才施工」是兩個不同問題。</div>
+
+  <div class="heat-legend" id="heat-legend">
+    <span>各區在本次快照中的相對多寡</span><span>較少</span><span class="heat-legend-scale" aria-hidden="true"></span><span>較多</span>
+  </div>
+
+  <div class="heat-warning"><strong>這張圖先回答「9/13 當天哪裡正在施工」。</strong>目前共載入 <span data-road-total>—</span> 筆。地圖中的「道路工程通報」只是官方案件分類：它可能是路平，也可能是人行道、橋梁、道路設施等工程，不能直接當成「選前鋪路」或可疑案件。</div>
 </div>
 </section>
 
-<section class="inv-section" id="inv-read-map" data-inv-mobile-accordion data-mobile-kicker="地圖怎麼讀" data-mobile-title="為什麼道路工程、管線挖掘要分開？">
-  <div class="inv-kicker">地圖怎麼讀｜這個分類會影響「選前修路」的判斷</div>
-  <h2>你看到的都是「路在修」，但對兩個研究問題的意義不一樣。</h2>
-  <div class="inv-verdict-grid" style="margin-top:18px">
-    <div class="inv-verdict"><div class="mark">問題一｜最近是不是很多地方在施工？</div><strong>道路工程、管線挖掘都要算。</strong><p>因為對市民來說，封路、挖路、刨掉柏油都會形成「最近一直在修路」的體感。所以現況地圖把它們都畫出來。</p></div>
-    <div class="inv-verdict"><div class="mark">問題二｜是不是快選舉才大量鋪路？</div><strong>不能把管線／復舊一起算進來。</strong><p>自來水、台電、捷運、排水工程本來就可能需要挖路，做完也必須把柏油鋪回去。這些會讓你「看到新柏油」，但不能直接證明市府臨近選舉才新增道路歲修。</p></div>
-  </div>
-  <div class="inv-method-note" style="margin-top:16px"><strong>最簡單的讀法：</strong>第一張地圖回答「現在哪裡在修」＝全部施工都看；後面的選舉檢驗回答「是不是選前鋪路」＝只留下道路歲修、路平、路面改善與實際刨鋪。甚至「道路工程通報」也不會自動算進去，仍要確認它是不是道路本體的鋪面改善。</div>
+<section class="inv-section" id="inv-read-map" data-inv-mobile-accordion data-mobile-kicker="先分清楚" data-mobile-title="施工很多，不等於都在鋪路"><div class="inv-kicker">先分清楚｜這是整題最容易誤會的地方</div><h2>施工很多，不等於全部都是「選前鋪路」。</h2>
+<p class="inv-section-intro">9/13 的 227 筆資料是在回答「哪裡有施工」。但道路事件裡可能包含管線、排水、人行道、橋梁、道路設施，也可能是路平或刨鋪。因此要談「選前鋪路」，必須再把真正的道路鋪面工程分出來。</p>
+<div class="inv-verdict-grid" style="margin-top:18px">
+  <div class="inv-verdict"><div class="mark">可以直接回答</div><strong>最近施工多不多、集中在哪裡？</strong><p>可以。熱力圖就是拿來回答這件事。</p></div>
+  <div class="inv-verdict"><div class="mark">不能直接回答</div><strong>這 227 筆是不是都算政府在鋪路？</strong><p>不行。「一般案件／道路工程通報」只是官方登記分類；「道路工程通報」不等於道路刨鋪，也不代表與選舉有關。</p></div>
+  <div class="inv-verdict"><div class="mark">要判斷選舉效應</div><strong>還要看真正路平工程的歷年規模。</strong><p>所以接下來才把時間拉長，比較吳、鄭、張任內的年度資料。</p></div>
+</div>
+<details class="inv-deep-dive"><summary>想看更深｜研究上怎麼區分「施工」與「選前鋪路」？</summary><div class="inv-deep-content">
+  <p><strong>政府案件類型不是工程性質。</strong>「一般案件」可能是管線或排水；「道路工程通報」可能是路平、人行道、橋梁或其他道路工程。它只是分類，不是「選舉前可疑施工」的標記。</p>
+  <p><strong>市民真正有體感的是進場施工。</strong>規劃、提報、招標時通常看不到工程；派工、開挖、刨除舊柏油、重鋪時才會形成「最近一直在修路」的感覺。</p>
+  <p><strong>因此本研究只把道路歲修、路平、路面改善與實際刨鋪視為核心。</strong>捷運、排水、地下管線後的道路復舊則另外看，不因為最後鋪了新柏油就全部算成選前路平。</p>
+</div></details>
 </section>
 
-<section class="inv-section" data-inv-mobile-accordion data-mobile-kicker="先釐清" data-mobile-title="看到施工，不等於選前鋪路">
-  <div class="inv-kicker">先釐清｜看到施工，不等於選前鋪路</div>
-  <h2>市民看到的是「路被挖、柏油被刨掉」；研究上卻必須再問：這到底是哪一種工程？</h2>
-  <p class="inv-section-intro">政府說「規劃、錄案」時，市民通常沒有感覺。真正形成「最近怎麼一直在修路」體感的，是派工後的開挖、刨除與重鋪；但同樣一段新柏油，背後可能是年度路平，也可能只是捷運、排水或地下管線施工後的道路復舊。</p>
-  <div class="inv-flow"><div class="inv-flow-step"><strong>01 規劃／提報</strong><span>盤點需要改善的道路。通常還看不到施工。</span></div><div class="inv-flow-step"><strong>02 錄案／招標</strong><span>正式列入年度工程並找承包商。</span></div><div class="inv-flow-step hot"><strong>03 派工／開挖／刨鋪</strong><span>封路、挖路、刨除舊柏油、重新鋪面。這裡最有市民體感。</span></div><div class="inv-flow-step"><strong>04 完工／復舊</strong><span>工程結束，標線與路面恢復正常使用。</span></div></div>
-  <div class="inv-method-note" style="margin-top:16px"><strong>因此本調查的主指標不是「規劃幾條」，而是實際派工／施工日期。</strong> 若把不同年度的「規劃、錄案、完成」直接混在一起比，就會變成拿不同種類的數字硬比，結果容易誤導。</div>
-  <div class="inv-verdict-grid" style="margin-top:20px"><div class="inv-verdict"><div class="mark">案例｜藝文特區</div><strong>捷運綠線施工後的道路復舊。</strong><p>G10–G12 周邊已有捷運工程脈絡；道路重新鋪設是既有捷運工程生命週期的一部分，不能直接算成選前新增路平。</p></div><div class="inv-verdict"><div class="mark">案例｜蘆竹南工路</div><strong>2023 已開工的雨水下水道工程。</strong><p>即使現在正在開挖或最後鋪回新柏油，仍應歸在既有排水工程／復舊，而不是看到 2026 施工就算 2026 新啟動。</p></div></div>
-</section>
 
-<section class="inv-section" id="election-cycle-test" data-inv-mobile-accordion data-mobile-kicker="問題二｜再看選舉週期" data-mobile-title="什麼情況才算出現選前集中訊號？">
-  <div class="inv-kicker">問題二｜再看選舉週期</div>
-  <h2>什麼情況才真的值得懷疑「選前集中施工」？</h2>
-  <p class="inv-section-intro">這一題不看「所有施工」，只看道路歲修、路平、路面改善與實際刨鋪。捷運、排水、管線工程後的復舊要另外拆掉。</p>
-  <div class="election-test-grid">
-    <div class="election-test normal"><div class="level">正常年度施工</div><h3>年初就有契約，按原本年度節奏施工</h3><p>例如年初已決標的年度歲修，9 月只是照計畫做到這條路。單看「選前看到鋪路」不能證明選舉效應。</p></div>
-    <div class="election-test watch"><div class="level">值得追蹤的訊號</div><h3>選前幾個月突然新增、第二期或大額擴充</h3><p>若原年度工程之外，7–8 月又新增道路改善、第二期或擴充，接著 9–11 月密集派工，就值得進一步比較。</p></div>
-    <div class="election-test strong"><div class="level">較強的選前集中證據</div><h3>選舉年 9–11 月明顯高於非選舉年同期</h3><p>在排除捷運／排水復舊後，若選舉年的實際刨鋪件數、面積或金額都顯著高於非選舉年同月份，才有比較強的「選前集中」證據。</p></div>
-  </div>
-  <div class="current-caveat"><strong>即使最後看到「選前異常集中」，也只能證明時間上的關聯。</strong> 若沒有決策文件、指示或其他直接證據，不能再往前跳成「政府就是為了選票才鋪路」。</div>
-</section>
+
+
 
 <section class="inv-section" id="annual-paving-compare" data-inv-mobile-accordion data-mobile-kicker="先看長期" data-mobile-title="2012–2026：每年到底鋪了多少？"><div class="inv-kicker">先看長期｜面積是主指標，條數只是輔助</div><h2>2012–2026：歷任市長每年的路平規模，選舉年真的比較高嗎？</h2><p class="inv-section-intro">吳志揚的資料再往前挖後，可以至少從2012確認路平專案已被正式列管；2013則已找到年度規模。先不猜動機，把能確認的年度資料攤開，再問：<strong>選舉年全年真的比較常鋪路嗎？</strong> 主指標仍以面積為主，因為「1條短路」和「1條長路」都算1條，用件數很容易失真。</p>
 <div class="compare-shell">
-  <div class="compare-head"><div><h3>年度尺度：先看面積，再看資料狀態</h3><p>地方選舉年為 2014、2018、2022、2026。各年度官方文件有「完成／預計／錄案」等不同狀態，因此數字可以看趨勢，但不能把所有年份都當成「同一種算法算出的已完工面積」。</p></div><span class="compare-status">2012–2026｜面積優先</span></div>
+  <div class="compare-head"><div><h3>先看整年：每年到底鋪了多少？</h3><p>地方選舉年為 2014、2018、2022、2026。各年度官方文件有「完成／預計／錄案」等不同狀態，因此這張表主要用來看長期變化；不能把每一年的數字都當成同一種算法算出的「已完工面積」。</p></div><span class="compare-status">2012–2026｜以面積為主</span></div>
   <div class="paving-data-wrap"><table class="paving-data-table"><thead><tr><th>年份</th><th>市長</th><th>性質</th><th>面積｜主指標</th><th>條數／長度｜輔助</th><th>資料狀態／怎麼解讀</th></tr></thead><tbody>
     <tr><td><strong>2012</strong></td><td>吳志揚</td><td>非地方選舉年</td><td class="pending">尚未找到可直接和其他年份比較的年度面積</td><td>—</td><td>桃園縣政府已正式召開「道路路平專案報告」，並設定1年內讓路平抱怨量減半的目標。可確認政策已在運作，但目前不硬補年度面積。</td></tr>
     <tr><td><strong>2013</strong></td><td>吳志揚</td><td>非地方選舉年</td><td>約 1,050,000 m²</td><td>27 條｜65 km</td><td><strong>重要反例：</strong>公開資料寫明9月起全面啟動，除1條跨到2014年1月外，其餘預計年底前完成。表示「9月後密集施工」在非選舉年就已發生。</td></tr>
@@ -3298,47 +3477,104 @@ return `<div>
     <tr><td><strong>2026</strong></td><td>張善政</td><td>地方選舉年</td><td>約 591,409 m²</td><td>35 條</td><td class="pending">目前仍在進行中；為最新錄案規模，尚不是年底完成量。就目前數字看，確實高於 2024、2025，但低於 2023 年初年度規模。</td></tr>
   </tbody></table></div>
   <div class="inv-method-note" style="margin-top:16px"><strong>跨任期為什麼要標？</strong> 桃園養工處說明，路平路段原則上會在<strong>前一年度先提報、評估</strong>，當年度才陸續派工。因此 2015 與 2023 不能簡化成「新市長一上任就自己決定了這些路」。這不影響「哪一年真的施工」，但會影響「誰決定要修」的歸因。</div>
-  <div class="compare-note"><strong>目前從年度面積看到的三個訊號：</strong><br><strong>吳志揚：</strong>2012已確認路平專案正式運作；2013非選舉年約105萬 m²，而且公開資料直接寫9月全面啟動、年底前大致完成。2014選舉年約140萬 m²確實更高，但<strong>現有證據不支持「到了2014才開始修路」</strong>。真正還沒回答的是：2014選前3個月是否比2013或其他年份更集中。<br><strong>鄭文燦：</strong>2015–2017都在121–135萬 m²左右，2018選舉年反而降到約83.5萬；第二任的2022也不是任內高點。<strong>年度面積目前不支持「鄭只有選舉年才修路」。</strong><br><strong>張善政：</strong>2023是跨任期承接年；若只看較能反映本任自己年度循環的2024→2025→2026，年度規模約42.9→49.9→59.1萬 m²，確實呈上升。<strong>這可以形成值得追的弱訊號，但還不能證明是為了選舉。</strong></div>
+  <div class="compare-note"><strong>把歷任資料放在一起，會看到三種不同型態：</strong><br><strong>吳志揚：</strong>2012 已確認路平專案正式運作；2013 非選舉年約 105 萬 m²，9 月後就有大規模施工。2014 選舉年約 140 萬 m²確實更高，但<strong>不能說是到了選舉年才開始修路</strong>。<br><strong>鄭文燦：</strong>2015–2017 都在 121–135 萬 m²左右，2018 選舉年反而降到約 83.5 萬；第二任的 2022 也不是任內高點。<strong>這是最明顯不符合「只有選舉年才修」的資料。</strong><br><strong>張善政：</strong>2023 是跨任期承接年；若看較能反映本任自身年度循環的 2024→2025→2026，年度規模約 42.9→49.9→59.1 萬 m²，確實呈上升。<strong>所以張這任值得多看一眼，但「增加」本身仍不是選舉動機的證明。</strong></div>
 </div></section>
 
-<section class="inv-section" id="inv-2026-signals" data-inv-mobile-accordion data-mobile-kicker="再看 2026" data-mobile-title="2026 現在有哪些值得追的訊號？"><h2>2026 現在有哪些值得追的訊號？</h2><p class="inv-section-intro">看完長期年度規模，再把鏡頭拉回今年。這裡不是看哪裡柏油最新，而是看：<strong>今年是否在原本年度工程之外，年中又新增／擴充量能，並可能在選前進場。</strong></p>
+<section class="inv-section" id="inv-2026-signals" data-inv-mobile-accordion data-mobile-kicker="再看張善政這任" data-mobile-title="2024→2026 的上升，該怎麼解讀？">
+<div class="inv-kicker">再看張善政這任｜這是目前最值得注意的地方</div>
+<h2>2024→2026 的路平規模確實逐步增加。</h2>
+<p class="inv-section-intro">如果只看較能反映張善政本任自身年度循環的 2024、2025、2026，路平規模約為 <strong>42.9 → 49.9 → 59.1 萬 m²</strong>。所以「越接近 2026，年度規模變大」這件事是真的；問題只是，這能不能直接解讀成選舉效應？</p>
+<div class="paving-data-summary">
+  <div class="paving-data-card"><small>2024｜非選舉年</small><strong>約 42.9 萬 m²</strong><span>較能視為張任自身年度循環的起點。</span></div>
+  <div class="paving-data-card"><small>2025｜非選舉年</small><strong>約 49.9 萬 m²</strong><span>年度路平規模增加。</span></div>
+  <div class="paving-data-card"><small>2026｜地方選舉年</small><strong>約 59.1 萬 m²</strong><span>目前錄案規模再增加，但年度尚未結束，也不是年底完成量。</span></div>
+</div>
+<div class="compare-note"><strong>這裡可以下的結論只有一層：</strong>張善政任內的年度路平規模確實逐步增加，值得注意；但要把它進一步解讀成「為了選舉」，還必須排除另一種可能——<strong>秋季本來就常有工程集中進場或完工。</strong>所以下一段直接看非選舉年的秋季。</div>
+<details class="inv-deep-dive"><summary>想看更深｜2026 路平規模變大，實際施工看得到嗎？</summary><div class="inv-deep-content">
+<div class="inv-method-note" style="margin-top:18px"><strong>這一段是在接著驗證上面的 42.9 → 49.9 → 59.1 萬 m²。</strong><br>年度錄案規模變大，只能證明「今年規劃／可執行的路平量變多」，不代表這些工程都集中在選舉前施工。所以這裡再看兩件事：<strong>契約是不是早就形成</strong>，以及 <strong>9/13 當天實際有哪些道路施工</strong>。這是在確認年度數字增加，有沒有真的反映到今年秋季的施工現況。</div>
+<div class="inv-kicker" style="margin-top:26px">A｜先看契約：這些工程是早就準備，還是選前才新增？</div>
 <div class="inv-case-grid">
-  <div class="inv-case"><div class="place">蘆竹區</div><span class="case-signal-badge watch">值得追蹤的訊號</span><h3>年度歲修之外，年中又出現第二期</h3><div class="big">約 7,209 萬</div><p>目前查到的 2026 年道路歲修／坑洞養護可執行規模約為年初契約 4,505 萬，再加上年中第二期約 2,704 萬。</p><div class="watch">目前判讀｜高優先：要追第二期實際派工路段與日期</div></div>
-  <div class="inv-case"><div class="place">楊梅區</div><span class="case-signal-badge watch">值得追蹤的訊號</span><h3>年度契約多次擴充，再加一筆專案改善</h3><div class="big">約 8,976 萬</div><p>原年度坑洞／路面改善契約實際擴充至約 4,736 萬；另 6 月新增約 4,240 萬專案道路改善。金額是契約量能，不等於已全部施工。</p><div class="watch">目前判讀｜高優先：要追 9–11 月是否集中刨鋪</div></div>
-  <div class="inv-case"><div class="place">中壢區</div><h3>目前較像年度常態｜施工很多，但契約形成得早</h3><div class="big">約 6,424 萬</div><p>2026 年度道路鋪面養護契約很早就進入採購，不是 9 月才突然形成；是否異常仍要和歷年中後段追加／派工比較。</p><div class="watch" style="color:#526B7D">目前判讀｜中：需要歷年同期比較</div></div>
-</div></section>
-
-<section class="inv-section" id="same-month-paving-compare" data-inv-mobile-accordion data-mobile-kicker="最後看選前集中" data-mobile-title="選舉年前 3 個月，真的特別集中嗎？"><div class="inv-kicker">最後看選前集中｜這才是「快選舉才修」的核心</div><h2>2014、2018、2022、2026：選前 9–11 月的實際刨鋪量，有沒有異常高？</h2><p class="inv-section-intro">整年度資料只能回答「那一年做得多不多」，不能回答「是不是快選舉才做」。因此最後要固定比較同一個時間窗：<strong>每年 9–11 月的實際刨鋪／完工面積，占全年多少？</strong> 再拿非選舉年同期當基準。</p>
-<div class="compare-shell">
-  <div class="compare-head"><div><h3>目前已有一個很重要的「非選舉年秋季施工」反例</h3><p>2013｜吳志揚不是地方選舉年，但公開資料明確寫「9月全面啟動路平專案」，年度27條／約105萬 m²，除1條外多數預計年底前完成。這還不能當成精確的9–11月實際完工面積，但已足以證明：<strong>秋季大規模施工並非選舉年才會出現。</strong> 2020、2025則已有較完整的逐案日期可做量化基準。</p></div><span class="compare-status">選舉年逐案日期仍待補</span></div>
-  <div class="paving-data-summary">
-    <div class="paving-data-card"><small>2020｜非選舉年｜9–11 月</small><strong>13 件｜251,127 m²</strong><span>約占當年路平總面積 50 萬 m² 的一半。</span></div>
-    <div class="paving-data-card"><small>2025｜非選舉年｜9–11 月</small><strong>7 件｜130,447 m²</strong><span>7/13 路段集中在 9–11 月，但面積只占全年 499,153 m² 約 26%。</span></div>
+  <div class="inv-case">
+    <div class="place">蘆竹區</div>
+    <span class="case-signal-badge watch">契約面值得追</span>
+    <h3>年度歲修之外，年中又出現第二期</h3>
+    <div class="big">約 7,209 萬</div>
+    <p>2026 年道路歲修／坑洞養護可執行規模，約為年初契約 4,505 萬，再加上年中第二期約 2,704 萬。</p>
+    <div class="watch">怎麼讀｜契約量能增加，但不能直接當成已施工量</div>
   </div>
-  <div class="paving-data-wrap"><table class="paving-data-table"><thead><tr><th>年份</th><th>市長</th><th>性質</th><th>全年面積</th><th>9–11 月實際刨鋪／完工</th><th>目前資料狀態</th></tr></thead><tbody>
-    <tr><td><strong>2013</strong></td><td>吳志揚</td><td>非地方選舉年</td><td>約 1,050,000 m²</td><td class="pending">9月全面啟動；精確9–11月實際面積待補</td><td>重要質性基準：非選舉年也出現秋季集中施工。</td></tr>
-    <tr><td><strong>2014</strong></td><td>吳志揚</td><td>地方選舉年</td><td>約 1,400,000 m²</td><td>待補</td><td class="pending">要補逐案／月份資料，才能判斷2014是否比2013的秋季施工更集中。</td></tr>
-    <tr><td><strong>2018</strong></td><td>鄭文燦</td><td>地方選舉年</td><td>835,289 m²</td><td>待補</td><td class="pending">已知全年 51 條；尚未找到完整逐案完工日期表。</td></tr>
-    <tr><td><strong>2020</strong></td><td>鄭文燦</td><td>非地方選舉年</td><td>約 500,000 m²</td><td class="verified">13 件｜251,127 m²</td><td>逐案「刨鋪完成日」可核對。</td></tr>
-    <tr><td><strong>2022</strong></td><td>鄭文燦</td><td>地方選舉年</td><td>679,170 m²</td><td>待補</td><td class="pending">已知年度 24 條；目前仍缺完整逐案實際完工日期。</td></tr>
-    <tr><td><strong>2025</strong></td><td>張善政</td><td>非地方選舉年</td><td>499,153 m²</td><td class="verified">7 件｜130,447 m²</td><td>逐案完工日期與面積可核對。</td></tr>
-    <tr><td><strong>2026</strong></td><td>張善政</td><td>地方選舉年</td><td>約 591,409 m²（錄案）</td><td>進行中</td><td class="pending">9–11 月尚未結束，不能先和完整年份比較。</td></tr>
-  </tbody></table></div>
-  <div class="compare-note"><strong>所以現在能說到哪裡？</strong><br>年度面積已經讓我們看到：鄭文燦任內並不是只有選舉年才大量路平；張善政 2024→2026 的年度規模則有上升，值得追蹤。<br>但都市傳說真正說的是「<strong>快選舉了才開始鋪</strong>」，這仍要靠 2014、2018、2022、2026 的 9–11 月實際施工比例來判斷。非選舉年的 2020、2025 已證明：<strong>秋季本來就可能是道路工程集中期。</strong></div>
-  <div class="inv-method-note" style="margin-top:16px">比較只納入可確認的年度路平／道路鋪面改善；捷運、排水、地下管線等工程後的道路復舊另外拆開。這是為了避免把「工程做完依法鋪回去」誤當成「市府選前新增一批路平」。</div>
+  <div class="inv-case">
+    <div class="place">楊梅區</div>
+    <span class="case-signal-badge watch">契約面值得追</span>
+    <h3>年度契約擴充，再加一筆專案改善</h3>
+    <div class="big">約 8,976 萬</div>
+    <p>原年度坑洞／路面改善契約擴充至約 4,736 萬；另 6 月新增約 4,240 萬專案道路改善。這代表可執行量能增加，不代表已全部施工。</p>
+    <div class="watch">怎麼讀｜契約量能增加，仍要和實際施工分開看</div>
+  </div>
+  <div class="inv-case">
+    <div class="place">中壢區</div>
+    <h3>契約形成得早，目前較像年度常態</h3>
+    <div class="big">約 6,424 萬</div>
+    <p>2026 年度道路鋪面養護契約很早就進入採購，不是 9 月才突然形成；單看契約形成時間，比較不像選前才臨時新增。</p>
+    <div class="watch" style="color:#526B7D">怎麼讀｜形成時間較早，較不像選前才臨時新增</div>
+  </div>
+</div>
+
+<div class="inv-kicker" style="margin-top:34px">B｜再看實際施工：9/13 當天有哪些道路事件正在進行？</div>
+<p class="inv-section-intro" style="margin-top:8px">這一步是在確認：前面看到的年度規模與契約量能，有沒有真的反映在 9/13 的施工狀況。227 筆資料只看當天仍在施工的公開道路事件，因此能回答「當天哪些地方正在施工」，但不能直接把所有事件都算成路平。</p>
+<div class="inv-method-note" style="margin:0 0 16px"><strong>下面的數字怎麼讀？</strong> 先看該區 9/13 當天的施工中事件總數，再拆成官方的「道路工程通報」與「一般案件」。<strong>這兩種都只是官方登錄分類，不代表實際工程性質，也不能直接判斷是否與選舉有關。</strong></div>
+<div class="paving-data-summary">
+  <div class="paving-data-card">
+    <small>龍潭區｜施工快照較明顯的道路訊號</small>
+    <strong>施工中事件 13 筆</strong>
+    <span><b>官方分類：道路工程通報 12｜一般案件 1</b></span>
+    <span>其中「大順路（桃66，中正路－民生路）路平專案改善工程」名稱已明確寫出路平；另有高原路、桃69中原路等多筆道路工程在 9 月上旬進場。這是 9/13 快照中較明顯的道路施工訊號，但仍不能直接推論選舉動機。</span>
+  </div>
+  <div class="paving-data-card">
+    <small>蘆竹區｜契約與現場都有訊號</small>
+    <strong>施工中事件 8 筆</strong>
+    <span><b>官方分類：道路工程通報 3｜一般案件 5</b></span>
+    <span>包含山林路二段全路幅、台4線示範道路工程與人行安全計畫。契約與現場同時有訊號，但不能只因都發生在蘆竹，就直接認定彼此是同一批工程。</span>
+  </div>
+  <div class="paving-data-card">
+    <small>楊梅區｜契約量能大，但快照未見明顯鋪面集中</small>
+    <strong>施工中事件 5 筆</strong>
+    <span><b>官方分類：道路工程通報 1｜一般案件 4</b></span>
+    <span>唯一一筆道路工程通報是「寬頻管道路基改善」，其餘為一般案件。至少在 9/13 這個時間點，還看不到和 8,976 萬契約量能相對應的明確道路刨鋪集中。</span>
+  </div>
+  <div class="paving-data-card">
+    <small>中壢區｜施工紀錄最多，但不等於鋪路最多</small>
+    <strong>施工中事件 54 筆</strong>
+    <span><b>官方分類：道路工程通報 5｜一般案件 49</b></span>
+    <span>道路工程通報裡包含中原陸橋橋梁修繕、寬頻主管道等，不能把 54 筆全部當成路平。現況更支持「施工事件很多」，而不是「54 筆都在鋪柏油」。</span>
+  </div>
+</div>
+
+<div class="inv-method-note" style="margin-top:16px"><strong>所以這段和上面的關係是：</strong>42.9 → 49.9 → 59.1 萬 m²告訴我們「年度規模確實增加」；契約與 9/13 快照則是在確認「這些增加有沒有真的反映在今年秋季的施工現況」。目前可以看到部分地區有道路施工訊號，但還不足以把年度增加直接等同於選舉操作。</div>
+</div></details>
+</section>
+
+<section class="inv-section" id="same-month-paving-compare" data-inv-mobile-accordion data-mobile-kicker="再看季節" data-mobile-title="不是選舉年，秋季也會集中施工嗎？"><div class="inv-kicker">最後再驗證一件事｜秋季集中是不是只有選舉年才有？</div><h2>不是選舉年，秋季也會集中施工嗎？</h2><p class="inv-section-intro">會。這裡不是要證明「秋季一定是固定施工旺季」，而是排除一個太快的推論：<strong>只要 9 月施工很多，就一定是因為快選舉。</strong>目前在吳志揚、鄭文燦、張善政任內，都能找到非選舉年秋季大量施工或完工的例子。</p>
+<div class="compare-shell">
+  <div class="compare-head"><div><h3>三個非選舉年的秋季訊號</h3><p>這裡不追求把每一年都補到同一種逐案資料，而是確認一件比較單純的事：<strong>非選舉年，秋季是否也會出現大量道路施工／完工？答案是會。</strong></p></div><span class="compare-status">用來判斷季節性，不判斷動機</span></div>
+  <div class="paving-data-summary">
+    <div class="paving-data-card"><small>2013｜吳志揚｜非選舉年</small><strong>9 月全面啟動路平</strong><span>年度 27 條、約 105 萬 m²；公開資料指出多數路段預計年底前完成。非選舉年也能看到秋季大規模進場。</span></div>
+    <div class="paving-data-card"><small>2020｜鄭文燦｜非選舉年</small><strong>13 件｜251,127 m²</strong><span>9–11 月實際刨鋪／完工約占當年路平總面積的一半，秋季集中很明顯。</span></div>
+    <div class="paving-data-card"><small>2025｜張善政｜非選舉年</small><strong>7 件｜130,447 m²</strong><span>13 條年度路平中有 7 條在 9–11 月完工；秋季集中同樣不是 2026 選舉年才出現。</span></div>
+  </div>
+  <div class="compare-note"><strong>這段資料要回答的不是「誰比較會修路」。</strong><br>它只用來排除一個太快的推論：看到 2026 年 9 月施工很多，不能立刻判定是因為選舉。因為在吳志揚、鄭文燦、張善政任內的非選舉年，都已經能看到秋季集中施工的例子。</div>
+  <div class="inv-method-note" style="margin-top:16px"><strong>和 9/13 的 227 筆快照分開讀：</strong>熱力圖回答「現在施工在哪裡」；這裡回答「秋季施工多是不是選舉年才會發生」。兩種資料不直接相加，也不拿事件筆數和刨鋪面積互相比大小。</div>
 </div></section>
 
-<section class="inv-section" id="inv-final" data-inv-mobile-accordion data-mobile-kicker="目前結論" data-mobile-title="所以，選前大量鋪路這個都市傳說成立嗎？"><div class="inv-kicker">目前結論</div><h2>所以，「選前都會大量鋪路」這個都市傳說，目前成立嗎？</h2>
+<section class="inv-section" id="inv-final" data-inv-mobile-accordion data-mobile-kicker="目前結論" data-mobile-title="所以，選前真的比較常修路嗎？"><div class="inv-kicker">目前結論</div><h2>所以，選前真的比較常修路嗎？</h2>
 <table class="inv-check-table"><tbody>
-<tr><td>目前桃園多區真的有道路施工嗎？</td><td>🟢 支持。目前可確認多個行政區都有施工中事件。</td></tr>
-<tr><td>看到新柏油，就能算成「選前路平」嗎？</td><td>⚪ 不行。捷運、排水、地下管線工程後的復舊必須拆開。</td></tr>
-<tr><td>鄭文燦是不是只有選舉年才大量修路？</td><td>⚪ 目前年度面積不支持。2015–2017 都高於 2018 選舉年；2022 也不是第二任最高點。</td></tr>
-<tr><td>張善政是不是越接近 2026 選舉，年度路平規模越大？</td><td>🟡 有弱訊號。較能反映本任自身年度循環的 2024→2025→2026，面積約 42.9→49.9→59.1 萬 m²；但 2026 尚未完成，仍要看實際施工。</td></tr>
-<tr><td>吳志揚是不是到了2014選舉年才開始大量修路？</td><td>⚪ 目前不支持。2012已正式推路平專案；2013非選舉年約105萬 m²，且9月後就有大規模施工。2014約140萬 m²確實更高，但要再看選前3個月是否「異常集中」。</td></tr>
-<tr><td>「快選舉了才施工」目前能成立嗎？</td><td>🟡 還不能。真正關鍵是 2014、2018、2022、2026 的 9–11 月實際刨鋪占全年比例，並與非選舉年同期比較。</td></tr>
-<tr><td>工程增加是否「因為選舉」？</td><td>⚪ 即使最後證明選前異常集中，也只能先證明時間關聯；沒有直接決策證據，不能直接推論動機。</td></tr>
+<tr><td>2026 選前桃園現在真的很多施工嗎？</td><td>🟢 是。9/13 快照共有 227 筆施工中道路事件，11／13 個行政區有紀錄；這可以支持「最近施工很多」的體感。</td></tr>
+<tr><td>227 筆都可以算成「選前鋪路」嗎？</td><td>⚪ 不行。道路事件裡還包含管線、人行道、排水、橋梁、道路設施等工程；官方案件類型也不等於最終工程性質。</td></tr>
+<tr><td>吳志揚任內支持「到了選舉才修」嗎？</td><td>⚪ 目前不支持。2012 已正式推動路平專案；2013 非選舉年約 105 萬 m²，而且 9 月後就有大規模施工。2014 選舉年雖然更高，但不能說是到選舉才開始修。</td></tr>
+<tr><td>鄭文燦任內支持「只有選舉年才修」嗎？</td><td>⚪ 不支持。2015–2017 的年度鋪面面積都高於 2018 選舉年；2022 也不是第二任最高點。</td></tr>
+<tr><td>張善政任內有沒有越接近 2026 規模越大？</td><td>🟡 有。較能反映本任自身年度循環的 2024→2025→2026，路平規模約 42.9→49.9→59.1 萬 m²，呈逐步增加；這是值得注意的訊號，但不能單獨證明選舉動機。</td></tr>
+<tr><td>所以「快選舉了才施工」成立嗎？</td><td>🟡 目前證據不足。非選舉年的秋季也會出現大量施工／完工，因此「秋季施工旺季」至少是同樣需要考慮的解釋。</td></tr>
 </tbody></table>
-<div class="current-caveat" style="margin-top:18px"><strong>目前最穩妥的答案：</strong>「選舉年全年一定鋪更多」沒有形成一致規律；吳志揚2013非選舉年也有大規模、秋季集中的路平，鄭文燦任內更明顯不符合「只在選舉年才修」的模式。張善政任內2024–2026的年度規模確實逐年上升，值得追，但還不足以證明選舉效應。下一個真正能讓都市傳說升級或被削弱的關鍵，是把 <strong>2014、2018、2022 的9–11月逐案刨鋪／完工日期補齊</strong>，再和2013、2020、2025這類非選舉年同期比較。</div>
+<div class="current-caveat" style="margin-top:18px"><strong>看完整頁後，可以停在這個答案：</strong>市民感受到的「最近真的很多施工」有資料支持；但把它再往前推成「因為要選舉了，所以政府才突然開始修路」，目前證據還不夠。<strong>吳志揚、鄭文燦任內都沒有出現「只有選舉年才大量修路」的一致型態；張善政任內則確實可見 2024→2026 年度路平規模逐步增加。</strong>所以張這任可以標記為值得注意的訊號，但不能直接當成選舉因果。</div>
 </section>
 
 <section class="inv-section" data-inv-mobile-accordion data-mobile-kicker="資料來源" data-mobile-title="主要查核來源"><h2>主要查核來源</h2><div class="inv-source-list">
@@ -3986,7 +4222,7 @@ ${[
 <a href="https://www.tycg.gov.tw/NewsPage_Content.aspx?n=7&s=1345751" target="_blank" rel="noopener noreferrer">桃園市政府｜公共自行車2.0系統升級<small>確認既有公共自行車系統於張善政任內完成2.0全面升級；政策起點與後續升級分開計算各任貢獻。</small></a>
 <a href="https://dorts.tycg.gov.tw/cl.aspx?n=23699" target="_blank" rel="noopener noreferrer">桃園市政府捷運工程局｜捷運綠線每月工程進度<small>提供各工程標最新月進度，作為「仍在施工」而非「已提供完整運輸服務」的查核依據。</small></a>
 </div></details>
-<div class="k-footnote"><strong>資料口徑：</strong>道路死亡、工程進度、公共自行車供給與市民通勤體感是不同類型指標。本頁不以單一工程或單一服務量替代整體移動結果。</div>
+<div class="k-footnote"><strong>資料說明：</strong>道路死亡、工程進度、公共自行車供給與市民通勤體感是不同類型指標。本頁不以單一工程或單一服務量替代整體移動結果。</div>
 </div></section>
 
 </div>`}
@@ -4054,7 +4290,7 @@ return `<div class="k-page">
 </div>
 
 <div class="k-chart-card">
-<div class="k-chart-head"><div><div class="k-kicker">同口徑主序列｜2014｜吳志揚 第4季 → 2026｜張善政 第1季</div><strong>桃園房價所得比</strong></div><div><span class="k-big-num">8.43</span> 倍｜2026｜張善政 第1季</div></div>
+<div class="k-chart-head"><div><div class="k-kicker">可直接比較的主序列｜2014｜吳志揚 第4季 → 2026｜張善政 第1季</div><strong>桃園房價所得比</strong></div><div><span class="k-big-num">8.43</span> 倍｜2026｜張善政 第1季</div></div>
 <div class="k-periods"><div class="k-period">鄭文燦第一任<br><small>2014–2018｜鄭文燦</small></div><div class="k-period">鄭文燦第二任<br><small>2018–2022｜鄭文燦</small></div><div class="k-period">張善政第一任<br><small>2022–2026｜張善政＊</small></div></div>
 <svg class="k-svg" viewBox="0 0 820 320" role="img" aria-label="桃園房價所得比折線圖">
 <line x1="80" y1="250" x2="760" y2="250" stroke="#D6E0E7" stroke-width="1.5"/>
@@ -4068,7 +4304,7 @@ ${[['105','195','7.11','2014｜吳志揚 第4季'],['315','188','7.20','2018｜�
 </div>
 
 <div class="k-chart-card">
-<div class="k-chart-head"><div><div class="k-kicker">另一個同口徑指標</div><strong>桃園房貸負擔率</strong></div><div><span class="k-big-num">36.89%</span>　2026｜張善政 第1季</div></div>
+<div class="k-chart-head"><div><div class="k-kicker">另一個可直接比較的指標</div><strong>桃園房貸負擔率</strong></div><div><span class="k-big-num">36.89%</span>　2026｜張善政 第1季</div></div>
 <div class="k-periods"><div class="k-period">鄭文燦第一任<br><small>2014–2018｜鄭文燦</small></div><div class="k-period">鄭文燦第二任<br><small>2018–2022｜鄭文燦</small></div><div class="k-period">張善政第一任<br><small>2022–2026｜張善政＊</small></div></div>
 <svg class="k-svg" viewBox="0 0 820 320" role="img" aria-label="桃園房貸負擔率折線圖">
 <line x1="80" y1="250" x2="760" y2="250" stroke="#D6E0E7" stroke-width="1.5"/><line x1="80" y1="70" x2="80" y2="250" stroke="#D6E0E7" stroke-width="1.5"/>
@@ -4118,7 +4354,7 @@ ${[
 ].map(x=>`<div class="k-pipe-row"><div><div class="k-pipe-title">${x[0]}</div><div class="k-pipe-note">${x[1]}</div></div><div><div class="k-pipe-track"><div class="k-pipe-fill" style="width:${x[2]}%"></div></div><span class="badge" style="margin-top:8px">${x[2]===100?'已完工':'尚未完工'}</span></div><div class="k-pipe-count">${x[3]}<small> 戶</small></div></div>`).join('')}
 </div>
 <div class="k-footnote"><strong>2014｜吳志揚 前不是「零」。</strong>目前至少可確認：A20 393 戶的社宅政策脈絡可追溯到 2013｜吳志揚任桃園縣長期間；中運段 634 戶則可確認 2013｜吳志揚已有都市開發脈絡，但目前不足以證明當時就已明確指定為社宅。<br><br><strong>土地／開發源頭 ≠ 社宅政策源頭 ≠ 正式社宅專案源頭。</strong></div>
-<div class="k-highlight"><strong>跨任期案件追蹤量：2022｜鄭文燦交接後有可確認進度的案件共 7,793 戶。</strong>其中 967 戶已在張任內走到完工，6,826 戶仍未完工。<strong>因此 6,826 戶的口徑，是「7,793 戶跨任期追蹤集合中的未完工部分」，不是桃園全市所有未完工社宅的總量。</strong>這個數字描述的是「交接後又往下一個從提出到完成的過程推進的案件量」，不是張善政任內新建 7,793 戶，也不是政績占比。</div>
+<div class="k-highlight"><strong>跨任期案件追蹤量：2022｜鄭文燦交接後有可確認進度的案件共 7,793 戶。</strong>其中 967 戶已在張任內走到完工，6,826 戶仍未完工。<strong>因此 6,826 戶的統計方式，是「7,793 戶跨任期追蹤集合中的未完工部分」，不是桃園全市所有未完工社宅的總量。</strong>這個數字描述的是「交接後又往下一個從提出到完成的過程推進的案件量」，不是張善政任內新建 7,793 戶，也不是政績占比。</div>
 </div></section>
 
 <section class="k-section beige" id="k-period"><div class="k-wrap">
@@ -4164,7 +4400,7 @@ ${[
 <section class="k-section white" id="k-sources"><div class="k-wrap">
 <div class="k-section-head">
 <div><div class="k-side-no">資料來源</div><div class="k-side-title">房價與社宅數字<br>如何分開查核？</div></div>
-<div><h2 class="k-main-title">購屋負擔使用內政部同口徑住宅統計；社宅則以桃園市府、內政部與公開社宅資料交叉確認完工、興建與規劃階段。</h2></div>
+<div><h2 class="k-main-title">購屋負擔使用內政部可直接比較的住宅統計；社宅則以桃園市府、內政部與公開社宅資料交叉確認完工、興建與規劃階段。</h2></div>
 </div>
 <div class="site-source-list">
 <a href="https://pip.moi.gov.tw/V3/E/SCRE0105.aspx" target="_blank" rel="noopener noreferrer">內政部不動產資訊平台｜房價負擔能力統計<small>確認2024｜張善政各季房價所得比由第1季8.90、第2季9.13、第3季9.39至第4季9.22，以及2026｜張善政第1季8.43倍與六都同期比較。</small></a>
@@ -4175,7 +4411,7 @@ ${[
 <a href="https://www.moi.gov.tw/News_Content.aspx?n=4&s=327725" target="_blank" rel="noopener noreferrer">內政部｜2024年第4季房貸負擔率轉降說明<small>說明信用管制後交易降溫、房價漲幅收斂與家戶可支配所得增加，是當季負擔率轉降的重要背景；桃園當季亦較上季下降0.65個百分點。</small></a><a href="https://pip.moi.gov.tw/V3/B/SCRB0501.aspx?Mode=7" target="_blank" rel="noopener noreferrer">內政部不動產資訊平台｜全國社會住宅興辦進度<small>區分中央與地方興辦、已完工、興建中、已決標待開工與規劃中，避免把未完工戶數算成已入住。</small></a>
 <a href="https://www.moi.gov.tw/News_Content.aspx?n=4&s=335404&sms=9009" target="_blank" rel="noopener noreferrer">內政部｜桃園社會住宅中央地方合作進度<small>確認市府已完工4,374戶及後續興建計畫；中央與地方興辦量分開計算。</small></a>
 </div></details>
-<div class="k-footnote"><strong>資料口徑：</strong>房價所得比與房貸負擔率是市場結果；社宅已完工、興建中、決標待開工與規劃中是不同從提出到完成的過程。本頁不把未完工戶數提前計入住供給。</div>
+<div class="k-footnote"><strong>資料說明：</strong>房價所得比與房貸負擔率是市場結果；社宅已完工、興建中、決標待開工與規劃中是不同從提出到完成的過程。本頁不把未完工戶數提前計入住供給。</div>
 </div></section>
 
 </div>`}
@@ -4626,7 +4862,7 @@ const life = [
     rows:[
       ['2010–2014｜吳志揚','2014｜吳志揚龜山成立桃園第一家公設民營托嬰中心，公共托育開始出現實體據點。'],
       ['2014–2022｜鄭文燦','把少量公托擴張成全市型網絡，2022｜鄭文燦底達 40 處；但卸任時候補仍遠高於名額。'],
-      ['2022–2026｜張善政','公共托育增至 61 處，2022–2024 同口徑覆蓋率與家外送托率都有提高；但供需與區域落差仍在。']
+      ['2022–2026｜張善政','公共托育增至 61 處，2022–2024 可直接比較的覆蓋率與家外送托率都有提高；但供需與區域落差仍在。']
     ]
   },
   {
@@ -4720,7 +4956,7 @@ return `<div class="k-page">
 
 <div class="k-stat-grid">
 <div class="k-stat"><small>公共托育設施</small><strong>40 → 61處</strong><span class="k-side-note">2022｜鄭文燦 → 2026｜張善政</span></div>
-<div class="k-stat"><small>托育資源覆蓋率</small><strong>27.98 → 38.29%</strong><span class="k-side-note">2022｜鄭文燦 → 2024｜同口徑</span></div>
+<div class="k-stat"><small>托育資源覆蓋率</small><strong>27.98 → 38.29%</strong><span class="k-side-note">2022｜鄭文燦 → 2024｜可直接比較的</span></div>
 <div class="k-stat"><small>早療分流初步結果</small><strong>平均18天</strong><span class="k-side-note">至2026/2｜綠色通道個案</span></div>
 <div class="k-stat"><small>安全網最大限制</small><strong>執行品質</strong><span class="k-side-note">有制度，不等於每次都及時接住</span></div>
 </div>
@@ -4750,7 +4986,7 @@ ${life.map(x=>`<div class="d-life-card"><div class="k-kicker">${x.no}｜${x.titl
 </div>
 
 <div class="k-chart-card">
-<div class="k-chart-head"><div><div class="k-kicker">2022–2024｜同一審計口徑</div><strong>不只是據點增加，真正使用家外托育的比例也提高</strong></div><div><span class="k-big-num">19.00 → 27.08%</span><br><small class="muted">0–2歲家外送托率</small></div></div>
+<div class="k-chart-head"><div><div class="k-kicker">2022–2024｜同一套審計計算方式</div><strong>不只是據點增加，真正使用家外托育的比例也提高</strong></div><div><span class="k-big-num">19.00 → 27.08%</span><br><small class="muted">0–2歲家外送托率</small></div></div>
 <svg class="k-svg" viewBox="0 0 860 320" role="img" aria-label="桃園托育覆蓋率與家外送托率">
 <line x1="100" y1="245" x2="760" y2="245" stroke="#D6E0E7"/>
 <rect x="190" y="100" width="90" height="145" rx="12" fill="#E6B9C9"/>
@@ -4939,7 +5175,7 @@ ${[['190','190','20.25%','2017｜鄭文燦'],['430','140','32.26%','2018｜鄭�
 <div class="k-cell"><strong>3</strong><br><small>從低基底快速擴張，但仍處早期布建。</small></div>
 <div class="k-cell"><strong>3</strong><br><small>服務增加，但跨任期兒保失靈案例提醒保護品質仍有缺口。</small></div>
 <div class="k-cell"><strong>3</strong><br><small>建立後續規模化的重要基礎。</small></div>
-<div class="k-cell"><strong>—</strong><br><small>早期同口徑區域資料不足。</small></div>
+<div class="k-cell"><strong>—</strong><br><small>早期可直接比較的區域資料不足。</small></div>
 
 <div class="k-cell"><strong>鄭文燦第二任</strong><br><small>2018–2022｜鄭文燦</small></div>
 <div class="k-cell"><strong>4</strong><br><small>公共托育、長照與家庭支持都成為全市型網絡。</small></div>
@@ -4998,19 +5234,19 @@ ${[['190','190','20.25%','2017｜鄭文燦'],['430','140','32.26%','2018｜鄭�
 </div>
 </details>
 
-<div class="k-footnote"><strong>資料口徑提醒：</strong>托育供給、兒少保護、早療與長照是不同類型的結果，不能拿「據點變多」替代安全與品質。個案只用來驗證制度如何運作；若沒有代表性資料，不從少數案件推論整體兒虐率或社工失職率。</div>
+<div class="k-footnote"><strong>資料怎麼看：</strong>托育供給、兒少保護、早療與長照是不同類型的結果，不能拿「據點變多」替代安全與品質。個案只用來驗證制度如何運作；若沒有代表性資料，不從少數案件推論整體兒虐率或社工失職率。</div>
 </div></section>
 </div>`}
 function safety(){
 const qs=[
 {no:'6-01',t:'日常治安',q:'走在路上、住在社區裡，傳統治安真的變差了嗎？',
 a:'長期看，不支持「一路變差」。竊盜從 2010｜吳志揚 11,211 件降到 2014｜吳志揚 7,121 件、2018｜鄭文燦 4,989 件、2023｜張善政 2,831 件；暴力犯罪也從 2014｜吳志揚 118 件降到 2018｜鄭文燦 58 件、2023｜張善政 29 件。',
-facts:['竊盜：11,211（2010｜吳志揚）→2,831（2023｜張善政）','暴力犯罪：118（2014｜吳志揚）→29（2023｜張善政）','2024｜張善政 起部分統計口徑改變，不能直接接線'],
+facts:['竊盜：11,211（2010｜吳志揚）→2,831（2023｜張善政）','暴力犯罪：118（2014｜吳志揚）→29（2023｜張善政）','2024｜張善政 起部分統計方式改變，不能直接接線'],
 rows:[['2010–2014｜吳志揚','傳統財產犯罪已在下降，不能把後續改善全部從 2014｜吳志揚 開始算。'],['2014–2022｜鄭文燦','竊盜與暴力犯罪多數年份維持下降或低檔，這是八年較清楚的桃園實際發生的變化。'],['2022–2026｜張善政','2023｜張善政 暴力犯罪仍低；2024｜張善政 後因統計方式改變，不用總刑案件數硬判本任期治安好壞。']]},
 {no:'6-02',t:'詐騙',q:'桃園人現在真的更容易被騙嗎？',
-a:'詐騙確實已成為新的主要安全問題。舊口徑下，詐欺被害人從 2014｜吳志揚 1,535 人增加到 2022｜鄭文燦 3,480 人；但 2024｜張善政 起統計制度大幅調整，不能把新舊數字直接串成長期暴增線。',
-facts:['2014｜吳志揚：1,535 名詐欺被害人','2022｜鄭文燦：3,480 人｜舊序列高點','2024｜張善政 後改看「165 打詐儀錶板」同口徑趨勢'],
-rows:[['2014–2022｜鄭文燦','詐騙在第二任後期明顯升溫，因此不能只用傳統竊盜下降就說整體安全問題已解決。'],['2022–2026｜張善政','本任期面對的是更成熟、更高財損的數位詐騙型態；2025｜張善政 下半年同口徑數據有下降，但屬中央、金融、平台與地方共同治理成果。']]},
+a:'詐騙確實已成為新的主要安全問題。舊統計方式下，詐欺被害人從 2014｜吳志揚 1,535 人增加到 2022｜鄭文燦 3,480 人；但 2024｜張善政 起統計制度大幅調整，不能把新舊數字直接串成長期暴增線。',
+facts:['2014｜吳志揚：1,535 名詐欺被害人','2022｜鄭文燦：3,480 人｜舊序列高點','2024｜張善政 後改看「165 打詐儀錶板」可直接比較的趨勢'],
+rows:[['2014–2022｜鄭文燦','詐騙在第二任後期明顯升溫，因此不能只用傳統竊盜下降就說整體安全問題已解決。'],['2022–2026｜張善政','本任期面對的是更成熟、更高財損的數位詐騙型態；2025｜張善政 下半年可直接比較的數據有下降，但屬中央、金融、平台與地方共同治理成果。']]},
 {no:'6-03',t:'打詐成果',q:'抓到很多人、攔到很多錢，代表詐騙已經改善嗎？',
 a:'只能證明執法與攔阻有做出成果，不能單獨證明被害已下降。2025｜張善政 1–11 月桃園查獲詐欺集團 319 件、犯嫌 2,689 人，警銀攔阻約 10.25 億元；同年 7→11 月受理件數與財損也下降，兩種結果要一起看。',
 facts:['2025｜張善政 1–11月：319 件詐欺集團','犯嫌：2,689 人','警銀攔阻：約 10.25 億元'],
@@ -5038,7 +5274,7 @@ return `<div class="k-page">
 <div><div class="k-kicker">🛡️ 第 6 類｜治安與詐騙</div><h1 class="k-title">桃園這幾年，真的變得比較不安全嗎？</h1>
 <p class="k-subtitle">先把「巷口會不會被偷、街上有沒有暴力犯罪」和「手機裡會不會被騙走一生積蓄」拆開。因為今天的治安問題，已經跟十年前長得很不一樣。</p>
 <div class="f-range"><span>2010–2014｜吳志揚</span><span>2014–2022｜鄭文燦</span><span>2022–2026｜張善政</span></div></div>
-<div class="k-answer"><small>這一頁目前看到的核心答案</small><strong>傳統治安長期有改善：竊盜與暴力犯罪都比十多年前低很多；但詐騙已經成為新的主要財產安全風險。張善政任內打詐查緝、警銀攔阻與科技治理都有可辨識增量，2025｜張善政 下半年同口徑詐騙件數與財損也下降，但這不是地方政府單獨造成的結果。</strong><div class="k-answer-meta">最重要的資料限制｜2024｜張善政  9 月刑案統計制度改革，2024｜張善政 總刑案數不可直接與過去比較</div></div>
+<div class="k-answer"><small>這一頁目前看到的核心答案</small><strong>傳統治安長期有改善：竊盜與暴力犯罪都比十多年前低很多；但詐騙已經成為新的主要財產安全風險。張善政任內打詐查緝、警銀攔阻與科技治理都有可辨識增量，2025｜張善政 下半年可直接比較的詐騙件數與財損也下降，但這不是地方政府單獨造成的結果。</strong><div class="k-answer-meta">最重要的資料限制｜2024｜張善政  9 月刑案統計制度改革，2024｜張善政 總刑案數不可直接與過去比較</div></div>
 </div></div>
 
 <div class="k-stat-grid">
@@ -5078,14 +5314,14 @@ return `<div class="k-page">
 <div class="f-year"><small>2018｜鄭文燦</small><strong>1,765</strong><small>人</small></div>
 <div class="f-year"><small>2022｜鄭文燦</small><strong>3,480</strong><small>人</small></div>
 <div class="f-year"><small>2023｜張善政</small><strong>2,604</strong><small>人</small></div>
-</div><div class="k-highlight">2024｜張善政 之後不把新制數字硬接進這條線。改看 2024｜張善政  8 月上線的「165 打詐儀錶板」同口徑月資料。</div></div>
+</div><div class="k-highlight">2024｜張善政 之後不把新制數字硬接進這條線。改看 2024｜張善政  8 月上線的「165 打詐儀錶板」可直接比較的月資料。</div></div>
 
 <div class="f-scam-grid">
 <div class="f-scam"><small>2025｜張善政  7 月</small><strong>1,887 件</strong><p>財損約 12.16 億元</p></div>
 <div class="f-scam"><small>2025｜張善政  9 月</small><strong>1,644 件</strong><p>財損約 7.70 億元</p></div>
 <div class="f-scam"><small>2025｜張善政  11 月</small><strong>1,406 件</strong><p>財損約 5.90 億元</p></div>
 </div>
-<div class="k-highlight">同一新口徑下，2025｜張善政 7→11 月受理件數約下降 25%，財損約下降 52%。這可以算「桃園的實際變化有改善」，但必須拆開看各方貢獻：中央打詐法制、警政署、金融機構、數位平台與桃園警方都在其中。</div>
+<div class="k-highlight">用同一套新統計方式來看，2025｜張善政 7→11 月受理件數約下降 25%，財損約下降 52%。這可以算「桃園的實際變化有改善」，但必須拆開看各方貢獻：中央打詐法制、警政署、金融機構、數位平台與桃園警方都在其中。</div>
 </div></section>
 
 <section class="k-section beige f-section" id="f-control"><div class="k-wrap">
@@ -5136,19 +5372,19 @@ return `<div class="k-page">
 <div class="num">08｜最後判讀</div><h2>所以，桃園治安到底是變好還是變差？</h2>
 <p><strong>如果你問的是傳統街頭與財產犯罪，長期答案偏向變好。</strong>竊盜大幅下降，暴力犯罪也比十年前低。</p>
 <p>但如果你問的是「我的財產現在安全嗎」，答案就不能這麼樂觀：<strong>詐騙已經取代很多傳統犯罪，成為今天更主要的安全焦慮。</strong></p>
-<p><strong>鄭文燦第一任</strong>最清楚的是傳統治安改善；第二任開始建立人工智慧巡防等科技警政，但也遇到詐騙升溫。<strong>張善政任內</strong>則把治理更集中到數位戰情、打詐與科技偵查，2025｜張善政 下半年同口徑詐騙件數與財損有下降，但這項成果屬中央、地方與民間共同作用。</p>
+<p><strong>鄭文燦第一任</strong>最清楚的是傳統治安改善；第二任開始建立人工智慧巡防等科技警政，但也遇到詐騙升溫。<strong>張善政任內</strong>則把治理更集中到數位戰情、打詐與科技偵查，2025｜張善政 下半年可直接比較的詐騙件數與財損有下降，但這項成果屬中央、地方與民間共同作用。</p>
 <p>因此最精確的結論不是「治安變差」或「治安很好」，而是：<strong>桃園的傳統治安改善了，但城市安全問題已經換了一種形式。</strong></p>
 </div></section>
 
 <section class="k-section white f-section" id="f-sources"><div class="k-wrap">
-<div class="k-section-head"><div><div class="k-side-no">資料來源</div><div class="k-side-title">這一頁主要依據哪些資料？</div></div><div><h2 class="k-main-title">長期治安用警政統計年報；詐騙新制後只用同口徑儀錶板與桃園警方資料比較。</h2></div></div>
+<div class="k-section-head"><div><div class="k-side-no">資料來源</div><div class="k-side-title">這一頁主要依據哪些資料？</div></div><div><h2 class="k-main-title">長期治安用警政統計年報；詐騙新制後只用可直接比較的儀錶板與桃園警方資料比較。</h2></div></div>
 <div class="f-source-list">
 <a href="https://www.typd.gov.tw/upload/cht/article/file_extract/C0062.pdf" target="_blank" rel="noopener noreferrer">桃園縣警政要覽｜2010–2011<small>2010｜吳志揚 全般刑案 27,234 件、竊盜 11,211 件等歷史基準。</small></a>
 <a href="https://www.typd.gov.tw/uploads/files/tyhp100/%E6%A1%83%E5%9C%92%E5%B8%82%E6%B2%BB%E5%AE%89%E7%B5%B1%E8%A8%88%E6%A6%82%E6%B3%81%E5%88%86%E6%9E%902018.pdf" target="_blank" rel="noopener noreferrer">桃園市警察局｜2018｜鄭文燦 治安統計分析<small>2014–2018｜鄭文燦 竊盜、暴力犯罪與治安直接關係案類。</small></a>
-<a href="https://www.typd.gov.tw/uploads/files/tyhp100/113%E5%B9%B4%E5%A0%B1v1.pdf" target="_blank" rel="noopener noreferrer">桃園市警察局｜2024｜張善政 警政統計年報<small>2015–2024 長期刑案序列，以及 2024/9｜張善政 統計口徑改革說明。</small></a>
+<a href="https://www.typd.gov.tw/uploads/files/tyhp100/113%E5%B9%B4%E5%A0%B1v1.pdf" target="_blank" rel="noopener noreferrer">桃園市警察局｜2024｜張善政 警政統計年報<small>2015–2024 長期刑案序列，以及 2024/9｜張善政 統計方式改革說明。</small></a>
 </div>
 <details class="f-source-more"><summary>查看更多資料來源</summary><div class="f-source-list">
-<a href="https://statbas.tycg.gov.tw/TCSTATRWD/Page/DownloadHandler.aspx?FN=%E6%A1%83%E5%9C%92%E5%B8%82%E8%A9%90%E6%AC%BA%E6%A1%88%E4%BB%B6%E8%A2%AB%E5%AE%B3%E4%BA%BA%E7%89%B9%E5%BE%B5.pdf&LN=SDB_StatProjReport&Uid=463" target="_blank" rel="noopener noreferrer">桃園市政府統計分析｜詐欺案件被害人特徵<small>2014–2023 舊口徑詐欺被害人數與人口率。</small></a>
+<a href="https://statbas.tycg.gov.tw/TCSTATRWD/Page/DownloadHandler.aspx?FN=%E6%A1%83%E5%9C%92%E5%B8%82%E8%A9%90%E6%AC%BA%E6%A1%88%E4%BB%B6%E8%A2%AB%E5%AE%B3%E4%BA%BA%E7%89%B9%E5%BE%B5.pdf&LN=SDB_StatProjReport&Uid=463" target="_blank" rel="noopener noreferrer">桃園市政府統計分析｜詐欺案件被害人特徵<small>2014–2023 舊統計方式詐欺被害人數與人口率。</small></a>
 <a href="https://www.typd.gov.tw/index.php?action=view&catid=551&cid=10&id=822&pg=0" target="_blank" rel="noopener noreferrer">桃園市警察局｜2025｜張善政 打詐成果<small>7、9、11 月受理與財損；1–11 月查緝及攔阻數據。</small></a>
 <a href="https://www.typd.gov.tw/index.php?action=view&catid=551&cid=10&id=666&pg=0" target="_blank" rel="noopener noreferrer">桃園市警察局｜2025｜張善政 上半年打詐成果<small>1–6 月查緝、車手與金融攔阻。</small></a>
 <a href="https://www.tycg.gov.tw/News_Content.aspx?n=10&s=314918" target="_blank" rel="noopener noreferrer">桃園市政府｜2021｜鄭文燦 人工智慧巡防系統啟用<small>確認人工智慧巡防並非張善政任內從零開始。</small></a>
@@ -5156,7 +5392,7 @@ return `<div class="k-page">
 <a href="https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=1560937" target="_blank" rel="noopener noreferrer">桃園市政府｜智慧警政深化<small>戰情中心、人力、預算與既有巡防系統擴充。</small></a>
 <a href="https://www.cib.npa.gov.tw/ch/app/news/view?id=1887&module=news&serno=ec05985f-e77c-4906-835a-50416dd85dae" target="_blank" rel="noopener noreferrer">內政部警政署刑事警察局｜國家打詐制度<small>2024｜張善政 打詐新法、打詐儀錶板與中央跨部會制度，供成果怎麼算。</small></a>
 </div></details>
-<div class="k-footnote"><strong>資料口徑提醒：</strong>2024｜張善政  9 月起部分刑案由「1 案 1 發生數」改為「1 被害人 1 發生數」；因此網站不把 2024｜張善政 全般刑案件數與過去年份直接算增減率。詐騙則把 2014–2023 舊序列與 2024｜張善政  8 月後打詐儀錶板新序列分開呈現。</div>
+<div class="k-footnote"><strong>資料怎麼看：</strong>2024｜張善政  9 月起部分刑案由「1 案 1 發生數」改為「1 被害人 1 發生數」；因此網站不把 2024｜張善政 全般刑案件數與過去年份直接算增減率。詐騙則把 2014–2023 舊序列與 2024｜張善政  8 月後打詐儀錶板新序列分開呈現。</div>
 </div></section>
 </div>`}
 function education(){
@@ -5716,7 +5952,7 @@ ${[['130','75','24.0','2014｜吳志揚'],['290','130','17.5','2018｜鄭文燦'
 <div><h2 class="k-main-title">第9類最需要避免「最後完工的人拿走全部功勞」，也不能把全國空污改善整包算給地方。</h2></div>
 </div>
 <div class="k-period-card-grid">
-<div class="k-period-card"><h3>吳志揚</h3><div class="muted">2010–2014｜吳志揚觀察區間</div><div class="role">長期空品改善的前期基準</div><ul><li>2014｜吳志揚 PM2.5年平均約24.0</li><li>環境治理已有既有稽查與防污染制度</li><li>2010–2014｜吳志揚部分環境指標口徑不完整，不硬評整體成果</li></ul></div>
+<div class="k-period-card"><h3>吳志揚</h3><div class="muted">2010–2014｜吳志揚觀察區間</div><div class="role">長期空品改善的前期基準</div><ul><li>2014｜吳志揚 PM2.5年平均約24.0</li><li>環境治理已有既有稽查與防污染制度</li><li>2010–2014｜吳志揚部分環境指標統計方式不完整，不硬評整體成果</li></ul></div>
 <div class="k-period-card"><h3>鄭文燦第一任</h3><div class="muted">2014–2018｜鄭文燦</div><div class="role">地方空污治理＋海岸治理制度化</div><ul><li><strong>任內實際變化：</strong>PM2.5持續下降，但屬中央／地方／氣象等受到多方共同影響</li><li><strong>這一任可明確算入的制度：</strong>2018｜鄭文燦成立海岸管理處，整合海岸保育與管理</li><li>藻礁、濕地、沙丘等保育制度逐步整合</li></ul></div>
 <div class="k-period-card"><h3>鄭文燦第二任</h3><div class="muted">2018–2022｜鄭文燦</div><div class="role">地方空污治理深化＋大型垃圾方案施工</div><ul><li><strong>任內實際變化：</strong>PM2.5至2022｜鄭文燦約10.8，仍受到多方共同影響</li><li><strong>這一任可明確算入的工作：</strong>2018｜鄭文燦生質能中心民間參與公共建設簽約、2019｜鄭文燦起施工</li><li>工程延宕，任內垃圾暫置壓力仍未完全解除</li></ul></div>
 <div class="k-period-card"><h3>張善政第一任</h3><div class="muted">2022–2026｜張善政＊</div><div class="role">跨任期設施完成並開始使用＋淨零正式訂成制度＋污染／防災治理</div><ul><li><strong>跨任期完成：</strong>2024｜張善政欣榮焚化廠整改、2025｜張善政生質能中心正式營運；大湳／大樹林滯洪池也在張任內完成啟用</li><li><strong>任內實際變化：</strong>2024–2025｜張善政PM2.5再下降，但仍受到多方共同影響</li><li><strong>本任完成的制度工作：</strong>2025｜張善政淨零城市自治條例制定並開始發布配套</li><li>工業污染與局部積淹水仍持續需要治理</li></ul></div>
@@ -5754,7 +5990,7 @@ ${[['130','75','24.0','2014｜吳志揚'],['290','130','17.5','2018｜鄭文燦'
 <div class="k-cell head">任期</div><div class="k-cell head">執行</div><div class="k-cell head">觸及</div><div class="k-cell head">成果</div><div class="k-cell head">影響</div><div class="k-cell head">公平</div>
 <div class="k-cell"><strong>鄭文燦第一任</strong></div><div class="k-cell"><strong>4</strong><br><small>空污與海岸治理都有制度性推進。</small></div><div class="k-cell"><strong>4</strong><br><small>空品與環境治理屬全市型。</small></div><div class="k-cell"><strong>4</strong><br><small>任內PM2.5下降非常明確，但受到多方共同影響；本分數同時考量地方空污治理等可直接執行部分。</small></div><div class="k-cell"><strong>4</strong><br><small>海岸管理制度與環境治理基礎具長期性。</small></div><div class="k-cell"><strong>3</strong><br><small>已知工業與沿海有較高環境風險，但缺完整行政區暴露與改善幅度比較，不能證明環境成果已均衡擴散。</small></div>
 <div class="k-cell"><strong>鄭文燦第二任</strong></div><div class="k-cell"><strong>4</strong><br><small>空污深化、生質能中心等大型方案推進。</small></div><div class="k-cell"><strong>4</strong><br><small>空品、垃圾與海岸治理觸及廣。</small></div><div class="k-cell"><strong>4</strong><br><small>任內PM2.5進一步下降但受到多方共同影響；生質能中心仍未在鄭任內正式營運，因此垃圾實際處理成果不能提前領取。</small></div><div class="k-cell"><strong>4</strong><br><small>留下生質能中心等大型後續基礎。</small></div><div class="k-cell"><strong>3</strong><br><small>缺完整區域環境暴露與改善比較；任內垃圾暫置與工業污染問題仍顯示部分地區承受較高風險。</small></div>
-<div class="k-cell"><strong>張善政第一任</strong></div><div class="k-cell"><strong>4</strong><br><small>垃圾設施完成並開始使用、污染稽查、防汛與淨零法制都有進度。</small></div><div class="k-cell"><strong>4</strong><br><small>空氣、垃圾與防汛直接影響全市。</small></div><div class="k-cell"><strong>4</strong><br><small>生質能中心正式營運與垃圾去化是較能直接算在本任的成果；PM2.5改善則受到多方共同影響，局部淹水與工業污染仍反覆。</small></div><div class="k-cell"><strong>3</strong><br><small>淨零自治條例很新，長期減碳效果尚未驗證。</small></div><div class="k-cell"><strong>3</strong><br><small>2025｜張善政積淹水仍集中部分沿海地區，工業污染熱點也持續存在；但缺全市同口徑區域改善資料，因此公平性保守評估。</small></div>
+<div class="k-cell"><strong>張善政第一任</strong></div><div class="k-cell"><strong>4</strong><br><small>垃圾設施完成並開始使用、污染稽查、防汛與淨零法制都有進度。</small></div><div class="k-cell"><strong>4</strong><br><small>空氣、垃圾與防汛直接影響全市。</small></div><div class="k-cell"><strong>4</strong><br><small>生質能中心正式營運與垃圾去化是較能直接算在本任的成果；PM2.5改善則受到多方共同影響，局部淹水與工業污染仍反覆。</small></div><div class="k-cell"><strong>3</strong><br><small>淨零自治條例很新，長期減碳效果尚未驗證。</small></div><div class="k-cell"><strong>3</strong><br><small>2025｜張善政積淹水仍集中部分沿海地區，工業污染熱點也持續存在；但缺全市可直接比較的區域改善資料，因此公平性保守評估。</small></div>
 </div>
 </div></section>
 
@@ -5923,7 +6159,7 @@ ${[['120','185','262','2014｜吳志揚'],['280','155','325.7','2018｜鄭文燦
 <div class="k-highlight">2025｜張善政底人均公共債務約1.47萬元、仍為六都最低。這可以支持「桃園普通公共債務相對可控」，但不能因此忽略自償性債務、基金調度與未來重大建設財源。</div>
 </div>
 
-<div class="fin-warning"><small>另一種常被漏掉的財務承擔</small><strong>普通公共債務低，不代表自償性債務也低；但兩種口徑不能直接相加製造「總負債」恐慌。</strong><p>2022｜鄭文燦的審計資料曾顯示更廣義舉借債務接近998億元；最新2026/8｜張善政財政局快照則列出普通公共債務320億元，另列自償性公共債務未償餘額（含非營業特種基金）1,042億元。兩者還款來源與法定口徑不同，本頁分開呈現，不直接相加。</p></div>
+<div class="fin-warning"><small>另一種常被漏掉的財務承擔</small><strong>普通公共債務低，不代表自償性債務也低；但兩種統計方式不能直接相加製造「總負債」恐慌。</strong><p>2022｜鄭文燦的審計資料曾顯示更廣義舉借債務接近998億元；最新2026/8｜張善政財政局快照則列出普通公共債務320億元，另列自償性公共債務未償餘額（含非營業特種基金）1,042億元。兩者還款來源與法定計算方式不同，本頁分開呈現，不直接相加。</p></div>
 </div></section>
 
 <section class="k-section white fin-section" id="fin-revenue"><div class="k-wrap">
@@ -6010,7 +6246,7 @@ ${[['120','185','262','2014｜吳志揚'],['280','155','325.7','2018｜鄭文燦
 <section class="k-section beige fin-section" id="fin-reading"><div class="k-wrap">
 <div class="k-section-head">
 <div><div class="k-side-no">08｜怎麼讀財政數字</div><div class="k-side-title">財政最容易被一句話帶走，<br>哪些不能直接畫等號？</div></div>
-<div><h2 class="k-main-title">同一組數字，少一個口徑就可能變成完全不同的政治故事。</h2></div>
+<div><h2 class="k-main-title">同一組數字，少一個統計方式就可能變成完全不同的政治故事。</h2></div>
 </div>
 <div class="fin-reading">
 <div class="fin-read"><div class="k-kicker">01</div><h3>預算變大</h3><div class="neq">≠</div><h3>財政變好</h3><p class="muted">人口、中央補助與支出都可能一起變大。</p></div>
@@ -6083,15 +6319,15 @@ ${[['120','185','262','2014｜吳志揚'],['280','155','325.7','2018｜鄭文燦
 <details class="fin-source-more"><summary>查看更多資料來源</summary><div class="fin-source-list">
 <a href="https://www.tycg.gov.tw/NewsPage_Content.aspx?n=11&s=300912" target="_blank" rel="noopener noreferrer">桃園市政府｜2014｜吳志揚與2018｜鄭文燦長短期債務比較<small>2014｜吳志揚底約262億元、2018｜鄭文燦底約326億元；用於升格前後基準交叉驗證。</small></a>
 <a href="https://auditreport.audit.gov.tw/ServerFile/Download/638252952070338074be53a7bed1bd4bb8b863af2f0c1b2261?isPaging=False" target="_blank" rel="noopener noreferrer">審計部｜2022｜鄭文燦桃園市總決算審核報告<small>2022｜鄭文燦首次歲計賸餘、普通債務327.6億元、基金調度與重大建設未來財源需求。</small></a>
-<a href="https://ws.tycg.gov.tw/001/Upload/152/relfile/15006/1239571/2.pdf" target="_blank" rel="noopener noreferrer">審計資料｜2022｜鄭文燦廣義債務分析<small>說明普通公共債務與非營業特種基金／自償性債務不同口徑。</small></a>
+<a href="https://ws.tycg.gov.tw/001/Upload/152/relfile/15006/1239571/2.pdf" target="_blank" rel="noopener noreferrer">審計資料｜2022｜鄭文燦廣義債務分析<small>說明普通公共債務與非營業特種基金／自償性債務不可直接比較的。</small></a>
 <a href="https://auditreport.audit.gov.tw/ServerFile/Get/638887779344793205013853f8ceb14637a2a406fe6b48105a" target="_blank" rel="noopener noreferrer">審計部｜非法定社會福利支出<small>2022–2024約59.8→87.8→94.0億元，以及未來五年財政需求。</small></a>
 <a href="https://auditreport.audit.gov.tw/Book/ChapterOpinion/637927035329285425d395160964e9478e81f19c130938b090" target="_blank" rel="noopener noreferrer">審計部｜2016｜鄭文燦桃園市總決算審核意見<small>早期即指出保留金額仍高與以前年度轉入執行欠佳，顯示預算執行問題跨任期存在。</small></a>
 <a href="https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=1598084" target="_blank" rel="noopener noreferrer">桃園市政府｜2026｜張善政法定總預算<small>歲入1,660.4億元、歲出1,777.4億元及航空城、社宅、交通、下水道等重大建設配置。</small></a>
 <a href="https://fb.tycg.gov.tw/cp.aspx?n=7980" target="_blank" rel="noopener noreferrer">桃園市財政局｜2026/8｜張善政最新債務資訊<small>普通公共債務：長債270億元＋短債50億元，人均約1.4萬元；另列自償性公共債務1,042億元，且公庫當期無向非營業特種基金或專戶調度。月快照不與年底值直接算增減。</small></a>
-<a href="https://www.mof.gov.tw/" target="_blank" rel="noopener noreferrer">財政部／國庫署｜各級政府公共債務統計<small>用於六都公共債務比較與官方債務口徑交叉確認。</small></a>
+<a href="https://www.mof.gov.tw/" target="_blank" rel="noopener noreferrer">財政部／國庫署｜各級政府公共債務統計<small>用於六都公共債務比較與官方債務統計方式交叉確認。</small></a>
 </div></details>
 
-<div class="k-footnote"><strong>資料口徑提醒：</strong>2014｜吳志揚尚未完整適用升格後相同預算範圍，因此只作債務基準；普通公共債務與自償性公共債務的還款來源、法定口徑不同，分開呈現而不直接相加；自籌財源比率會受中央移轉收入與基金繳庫影響；福利未來五年數字屬市府估算而非已發生支出；預算案不當作決算結果；2026｜張善政只使用最新月債務作快照，不拿未完整年度和歷年年底直接算增減。</div>
+<div class="k-footnote"><strong>資料怎麼看：</strong>2014｜吳志揚尚未完整適用升格後相同預算範圍，因此只作債務基準；普通公共債務與自償性公共債務的還款來源、法定計算方式不同，分開呈現而不直接相加；自籌財源比率會受中央移轉收入與基金繳庫影響；福利未來五年數字屬市府估算而非已發生支出；預算案不當作決算結果；2026｜張善政只使用最新月債務作快照，不拿未完整年度和歷年年底直接算增減。</div>
 </div></section>
 </div>`}
 function labor(){
@@ -6101,8 +6337,8 @@ a:'有。桃園就業人口從2014｜吳志揚約97.6萬人增加到2025｜張�
 facts:['2014｜吳志揚：約97.6萬就業人口','2018｜鄭文燦：約102.2萬','2025｜張善政：約120萬'],
 rows:[['2010–2014｜吳志揚','2014｜吳志揚就業人口約97.6萬、失業率4.0%，已是大型工業就業城市。'],['2014–2022｜鄭文燦','就業人口與勞動市場規模持續擴張，失業率降至2022｜鄭文燦的3.7%。'],['2022–2026｜張善政','2025｜張善政就業人口約120萬，失業率3.3%；但景氣與全國就業環境影響很大。']]},
 {no:'12-02',t:'薪資',q:'工作變多，但薪水真的比較好嗎？',
-a:'目前可以確認桃園薪資水準在六都中不算低。2024｜張善政桃園本國籍全時受僱員工全年總薪資中位數約61.6萬元，六都僅次於台北；但這是「工作地」薪資，而且缺乏乾淨的2010–2026縣市同口徑長期序列，所以本頁不假裝能精確比較三任市長誰讓薪資漲最多。',
-facts:['2024｜張善政：全年總薪資中位數約61.6萬元','工作地統計≠桃園居民個人薪資','長期縣市同口徑不足，不硬畫跨任期薪資線'],
+a:'目前可以確認桃園薪資水準在六都中不算低。2024｜張善政桃園本國籍全時受僱員工全年總薪資中位數約61.6萬元，六都僅次於台北；但這是「工作地」薪資，而且缺乏乾淨的2010–2026縣市可直接比較的長期序列，所以本頁不假裝能精確比較三任市長誰讓薪資漲最多。',
+facts:['2024｜張善政：全年總薪資中位數約61.6萬元','工作地統計≠桃園居民個人薪資','長期縣市可直接比較的不足，不硬畫跨任期薪資線'],
 rows:[['判讀','薪資受最低工資、產業景氣、企業獲利與勞動市場共同影響，地方市長控制力有限。']]},
 {no:'12-03',t:'失業與就業穩定',q:'桃園人現在更容易找到工作嗎？',
 a:'失業率長期下降。2014｜吳志揚為4.0%、2018｜鄭文燦為3.8%、2022｜鄭文燦為3.7%、2023｜張善政為3.5%、2024｜張善政為3.4%、2025｜張善政為3.3%。這支持桃園勞動市場結果整體偏穩，但失業率是抽樣調查且高度受全國景氣影響，不能用0.1、0.2個百分點的小差距直接排市長高下。',
@@ -6131,7 +6367,7 @@ return `<div class="k-page">
 <div><div class="k-kicker">💼 第 12 類｜勞動與就業</div><h1 class="k-title">桃園工作很多，但桃園人真的得到更好的工作嗎？</h1>
 <p class="k-subtitle">這一頁把「產業有沒有投資」和「市民工作有沒有變好」分開。真正要看的是就業、失業、薪資、工作品質、弱勢就業與職場安全。</p>
 <div class="lab-range"><span>2010–2014｜吳志揚</span><span>2014–2022｜鄭文燦</span><span>2022–2026｜張善政</span></div></div>
-<div class="k-answer"><small>這一頁目前看到的核心答案</small><strong>桃園勞動市場的長期變化偏穩：就業人口增加、失業率下降，2025｜張善政任內失業率為3.3%。但失業率與就業人口高度受全國景氣、人口移入與產業循環影響，不能整包當成市長創造的成果；而且「工作多」也不能直接等於「工作品質高」。青年失業仍明顯高於整體，營建、運輸等產業職災風險偏高，薪資長期比較也缺少乾淨的縣市同口徑資料。</strong><div class="k-answer-meta">失業率用主計總處長期序列｜薪資不硬做跨口徑長期線｜職災與勞檢分開看執法產出與真正結果</div></div>
+<div class="k-answer"><small>這一頁目前看到的核心答案</small><strong>桃園勞動市場的長期變化偏穩：就業人口增加、失業率下降，2025｜張善政任內失業率為3.3%。但失業率與就業人口高度受全國景氣、人口移入與產業循環影響，不能整包當成市長創造的成果；而且「工作多」也不能直接等於「工作品質高」。青年失業仍明顯高於整體，營建、運輸等產業職災風險偏高，薪資長期比較也缺少乾淨的縣市可直接比較的資料。</strong><div class="k-answer-meta">失業率用主計總處長期序列｜薪資不硬做跨不同統計方式長期線｜職災與勞檢分開看執法產出與真正結果</div></div>
 </div></div>
 
 <div class="k-stat-grid">
@@ -6168,7 +6404,7 @@ return `<div class="k-page">
 <div class="lab-case"><div class="k-kicker">2024｜張善政</div><div class="big">61.6萬元</div><p>桃園本國籍全時受僱員工全年總薪資中位數。</p><p class="muted">這是工作地統計，而且包含年終、獎金、加班等，不等於固定月薪。</p></div>
 <div class="lab-case"><div class="k-kicker">2025｜張善政</div><div class="big">7.8%</div><p>青年（15–29歲）失業率，仍顯著高於全市3.3%。</p><p class="muted">表示整體低失業不代表年輕人同樣容易進入穩定工作。</p></div>
 </div>
-<div class="lab-warning"><small>為什麼不畫十年薪資線？</small><strong>因為縣市薪資長期資料的口徑、樣本與統計對象並不完全一致。</strong><p>如果硬把不同資料源的「平均月薪、投保薪資、總薪資中位數」接在一起，會得到很漂亮但錯的趨勢。這一頁寧可少畫一張圖，也不做假精準。</p></div>
+<div class="lab-warning"><small>為什麼不畫十年薪資線？</small><strong>因為縣市薪資長期資料的統計方式、樣本與統計對象並不完全一致。</strong><p>如果硬把不同資料源的「平均月薪、投保薪資、總薪資中位數」接在一起，會得到很漂亮但錯的趨勢。這一頁寧可少畫一張圖，也不做假精準。</p></div>
 </div></section>
 
 <section class="k-section beige lab-section" id="lab-inclusion"><div class="k-wrap">
@@ -6251,10 +6487,10 @@ return `<div class="k-page">
 <div class="k-cell"><strong>4</strong><br><small>就業與勞動服務涵蓋全市，也觸及身障、中高齡與移工等族群。</small></div>
 <div class="k-cell"><strong>3</strong><br><small>低失業與就業人口增加是正向桃園實際發生的變化但受到外部與多方影響很大；身障職重服務另有可直接觀察的改善，青年失業仍高。</small></div>
 <div class="k-cell"><strong>3</strong><br><small>目前尚不足以證明整體工作品質、薪資與職災結構已出現長期轉折。</small></div>
-<div class="k-cell"><strong>3</strong><br><small>身障職重服務有改善、青年失業仍高；移工與中高齡等族群缺同口徑結果比較，因此不能證明各群體同樣受益。</small></div>
+<div class="k-cell"><strong>3</strong><br><small>身障職重服務有改善、青年失業仍高；移工與中高齡等族群缺可直接比較的結果比較，因此不能證明各群體同樣受益。</small></div>
 </div>
 
-<div class="k-footnote"><strong>吳志揚任期：</strong>目前可確認2014｜吳志揚失業率4.0%、就業人口約97.6萬等基準，但缺少足夠完整的2010–2014｜吳志揚同口徑地方執行與結果資料，因此不硬打五項分數。</div>
+<div class="k-footnote"><strong>吳志揚任期：</strong>目前可確認2014｜吳志揚失業率4.0%、就業人口約97.6萬等基準，但缺少足夠完整的2010–2014｜吳志揚可直接比較的地方執行與結果資料，因此不硬打五項分數。</div>
 </div></section>
 
 <section class="k-section dark lab-section" id="lab-final"><div class="k-final">
@@ -6266,7 +6502,7 @@ return `<div class="k-page">
 </div></section>
 
 <section class="k-section white lab-section" id="lab-sources"><div class="k-wrap">
-<div class="k-section-head"><div><div class="k-side-no">資料來源</div><div class="k-side-title">這一頁主要依據哪些資料？</div></div><div><h2 class="k-main-title">失業與就業以主計總處為主；職安、移工與弱勢就業用桃園勞動業務統計年報；薪資只使用可確認的最新同口徑資料。</h2></div></div>
+<div class="k-section-head"><div><div class="k-side-no">資料來源</div><div class="k-side-title">這一頁主要依據哪些資料？</div></div><div><h2 class="k-main-title">失業與就業以主計總處為主；職安、移工與弱勢就業用桃園勞動業務統計年報；薪資只使用可確認的最新可直接比較的資料。</h2></div></div>
 <div class="lab-source-list">
 <a href="https://www.stat.gov.tw/News_Content.aspx?n=4003&s=235759" target="_blank" rel="noopener noreferrer">行政院主計總處｜2025｜張善政人力資源調查<small>桃園歷年就業、失業與勞動參與率官方序列。</small></a>
 <a href="https://statbas.tycg.gov.tw/TCSTATRWD/Page/DownloadHandler.aspx?FN=%E5%BE%9E%E6%95%B8%E5%AD%97%E7%9C%8B%E6%A1%83%E5%9C%92-%E7%AC%AC028%E8%99%9F.pdf" target="_blank" rel="noopener noreferrer">桃園市主計處｜2014｜吳志揚人力資源概況<small>2014｜吳志揚：就業97.6萬、失業4.1萬、失業率4.0%。</small></a>
@@ -6280,7 +6516,7 @@ return `<div class="k-page">
 <a href="https://oli.tycg.gov.tw/cp.aspx?n=8497" target="_blank" rel="noopener noreferrer">桃園市勞動檢查處｜施政目標與成果<small>勞動條件檢查、職安輔導與職災個案管理的地方責任。</small></a>
 <a href="https://announcement.mol.gov.tw/" target="_blank" rel="noopener noreferrer">勞動部｜違反勞動法令事業單位查詢<small>用於確認地方裁罰與職安違規資料；裁罰不直接當工作品質實際成果。</small></a>
 </div></details>
-<div class="k-footnote"><strong>資料限制：</strong>失業率是抽樣調查結果，適合看長期方向，但不宜拿0.1、0.2個百分點的小差距直接排市長高下；就業人口會受人口移入與勞參率影響；薪資縣市長期序列口徑不一致，因此不做跨任期假比較；定額進用是中央法制，地方主要負責執行與輔導；職災給付千人率與勞檢件數用途不同，不能混成單一「職場安全分數」。</div>
+<div class="k-footnote"><strong>資料限制：</strong>失業率是抽樣調查結果，適合看長期方向，但不宜拿0.1、0.2個百分點的小差距直接排市長高下；就業人口會受人口移入與勞參率影響；薪資縣市長期序列統計方式不一致，因此不做跨任期假比較；定額進用是中央法制，地方主要負責執行與輔導；職災給付千人率與勞檢件數用途不同，不能混成單一「職場安全分數」。</div>
 </div></section>
 </div>`}
 function economy(){
@@ -6364,7 +6600,7 @@ return `<div class="k-page">
 <div class="k-answer">
 <small>這一頁目前看到的核心答案</small>
 <strong>資料不支持「桃園產業活動停滯」。工廠名目營收、研發投入、營利事業家數與名目銷售額長期都比十年前大，近年投資服務案件也維持高量。但這些營收與銷售額不是扣除物價後的實質成長率；桃園本來就有很強的工業基底，中央政策、全球製造景氣與企業決策影響也很大，所以不能把任內城市數字整包算成任何一任市長的個人政績。</strong>
-<div class="k-answer-meta">工廠長期資料使用經濟部同口徑調查｜投資協處不等於全市投資｜重大招商一定追到真正設廠／營運｜所有年度直接標示當時市長</div>
+<div class="k-answer-meta">工廠長期資料使用經濟部可直接比較的調查｜投資協處不等於全市投資｜重大招商一定追到真正設廠／營運｜所有年度直接標示當時市長</div>
 </div>
 </div></div>
 
@@ -6551,7 +6787,7 @@ ${[['150','160','3.11兆','2014｜吳志揚'],['340','178','2.93兆','2018｜鄭
 <div class="eco-reading">
 <div class="eco-read"><div class="k-kicker">01</div><h3>名目營收增加</h3><div class="neq">≠</div><h3>實質經濟同幅成長</h3><p class="muted">沒有扣除物價、產品價格與產業結構變化。</p></div>
 <div class="eco-read"><div class="k-kicker">02</div><h3>企業營收增加</h3><div class="neq">≠</div><h3>都是市長創造</h3><p class="muted">景氣、價格、出口與企業本身才是主要力量。</p></div>
-<div class="eco-read"><div class="k-kicker">03</div><h3>投資協處金額高</h3><div class="neq">≠</div><h3>等於全市新增投資</h3><p class="muted">官方協處統計有自己的案件口徑。</p></div>
+<div class="eco-read"><div class="k-kicker">03</div><h3>投資協處金額高</h3><div class="neq">≠</div><h3>等於全市新增投資</h3><p class="muted">官方協處統計有自己的案件計算方式。</p></div>
 <div class="eco-read"><div class="k-kicker">04</div><h3>企業宣布設廠</h3><div class="neq">≠</div><h3>工廠已經營運</h3><p class="muted">台積電龍科三期就是最清楚的例子。</p></div>
 <div class="eco-read"><div class="k-kicker">05</div><h3>研發經費增加</h3><div class="neq">≠</div><h3>都是政府補助成果</h3><p class="muted">大部分研發支出仍由企業自行決定。</p></div>
 </div>
@@ -6627,7 +6863,7 @@ ${[['150','160','3.11兆','2014｜吳志揚'],['340','178','2.93兆','2018｜鄭
 <a href="https://www.moea.gov.tw/MNS/DOS/content/wHandMenuFile.ashx?file_id=38976" target="_blank" rel="noopener noreferrer">經濟部｜2024｜張善政桃園工廠最終統計表<small>2024｜張善政工廠全年營業收入約4.48兆元、研發經費約1,755.7億元等最終調查數字。</small></a>
 </div></details>
 
-<div class="k-footnote"><strong>資料口徑提醒：</strong>工廠全年營業收入與營利事業銷售額都是名目金額，未扣除物價或產品價格變動，也不是地區生產毛額的實質成長率；兩者又屬不同統計系統，本頁不混接。投資服務中心協處金額不等於全市全部民間投資；研發經費增加則只能直接證明投入金額增加，不能單獨證明生產力或獲利提升。</div>
+<div class="k-footnote"><strong>資料怎麼看：</strong>工廠全年營業收入與營利事業銷售額都是名目金額，未扣除物價或產品價格變動，也不是地區生產毛額的實質成長率；兩者又屬不同統計系統，本頁不混接。投資服務中心協處金額不等於全市全部民間投資；研發經費增加則只能直接證明投入金額增加，不能單獨證明生產力或獲利提升。</div>
 </div></section>
 </div>`}
 function urban(){
@@ -6637,7 +6873,7 @@ no:'1-01',t:'老屋更新規模',q:'桃園老房子很多，真的有被更新�
 a:'有在更新，但目前不能用「4萬戶老屋」和「244件危老核准案」直接換算更新比例。2024｜張善政任內官方估計全市住宅約87.4萬戶，其中50年以上約4萬戶；截至2026/5/31｜張善政，危老重建計畫累計核准244案。前者是住宅戶數、後者是案件數，統計單位不同，而且核准也不等於完工。',
 facts:['2024｜張善政：約4萬戶屋齡50年以上','2026｜張善政：危老計畫累計核准244案','核准計畫 ≠ 完工入住'],
 rows:[
-['桃園實際發生的變化','老屋更新管道比十年前完整，但目前缺少同口徑的完工戶數／戶別資料，無法精確計算全市老屋已有多少比例完成更新。'],
+['桃園實際發生的變化','老屋更新管道比十年前完整，但目前缺少可直接比較的的完工戶數／戶別資料，無法精確計算全市老屋已有多少比例完成更新。'],
 ['資料限制','目前官方最新危老成果表列的是核准案件，不提供同一份表中的完工戶數；而「50年以上住宅戶數」與「危老核准案件數」也不是同一統計單位，因此不直接做比例比較。']
 ]},
 {
@@ -6889,7 +7125,7 @@ ${qs.map(x=>`<div class="urb-card"><div class="k-kicker">${x.no}｜${x.t}</div><
 <h2>所以，桃園老城這十多年真的有變嗎？</h2>
 <p><strong>有變，而且資料不支持「都市更新完全沒在動」。</strong>升格前已經有更新制度與車站周邊規劃；鄭文燦任內把多件公辦都更推入簽約、審議與施工；張善政任內除了承接完工，也新增防災都更與舊城街區的小尺度實體改善。</p>
 <p>但另一半也必須守住：<strong>2024｜張善政官方估計約4萬戶住宅屋齡已超過50年；截至2026/5/31｜張善政，危老重建計畫累計核准244案。</strong>前者是住宅戶數、後者是案件數，兩者不能直接相除，也不能把核准案直接當成完工戶數。</p>
-<p>因此這一類最準確的描述不是「桃園都更失敗」，也不是「舊城已經翻轉」，而是：<strong>都市更新的制度工具、跨任期工程與局部街區實體成果都在增加；但目前缺少足夠同口徑完工資料，還不能量化全市老屋究竟已有多少比例真正完成更新。</strong></p>
+<p>因此這一類最準確的描述不是「桃園都更失敗」，也不是「舊城已經翻轉」，而是：<strong>都市更新的制度工具、跨任期工程與局部街區實體成果都在增加；但目前缺少足夠可直接比較的完工資料，還不能量化全市老屋究竟已有多少比例真正完成更新。</strong></p>
 </div></section>
 
 <section class="k-section white urb-section" id="urb-sources"><div class="k-wrap">
@@ -6929,9 +7165,9 @@ a:'比較確定的是「品質與遊戲方式有升級」，不宜只拼公園�
 facts:['2020｜鄭文燦：746座公園','2021｜鄭文燦：6＋1處旗艦遊戲場已在推動名單','2025｜張善政：同批7座特色公園完成啟用'],
 rows:[['鄭文燦任內','2018｜鄭文燦起建立共融公園策略，2020｜鄭文燦已提出13區共融式遊戲場藍圖；2021｜鄭文燦時同一批6＋1處旗艦遊戲場已列入推動名單。'],['張善政任內','承接這批公園並完成啟用，之後再整合成7＋5特色公園政策，重點轉向全齡、特色與使用品質深化。'],['不能這樣寫','「張善政新建7座特色公園」會誤導；比較準確是完成跨任期7座重點公園整建／啟用，並另推後續5座。']]},
 {no:'2-02',t:'公園可及與公平',q:'好公園是不是只有特定區域才有？',
-a:'「區域公平」不能只看這7座公園跨了幾個行政區。2021｜鄭文燦時，同一批6＋1處旗艦遊戲場的名單本身就已分布於桃園、中壢、大園、八德、龍潭、楊梅、平鎮7個行政區；同一時期審計也發現，全市共融遊戲場仍存在行政區可及性差距。2025｜張善政承接前期計畫，完成這7座公園整建並啟用。因此「跨7區」不是張任內新增的擴散成果；張任內可以算的貢獻的是後續施工、整建、啟用與再推5座。至於全市區域差距是否因此改善，目前沒有新的同口徑可及性資料可以證明。',
+a:'「區域公平」不能只看這7座公園跨了幾個行政區。2021｜鄭文燦時，同一批6＋1處旗艦遊戲場的名單本身就已分布於桃園、中壢、大園、八德、龍潭、楊梅、平鎮7個行政區；同一時期審計也發現，全市共融遊戲場仍存在行政區可及性差距。2025｜張善政承接前期計畫，完成這7座公園整建並啟用。因此「跨7區」不是張任內新增的擴散成果；張任內可以算的貢獻的是後續施工、整建、啟用與再推5座。至於全市區域差距是否因此改善，目前沒有新的可直接比較的可及性資料可以證明。',
 facts:['2021｜鄭文燦：同批6＋1名單原本就跨7行政區','2021–2022｜鄭文燦：審計確認共融場域區域差距','2025｜張善政：承接前期計畫完成7座整建啟用'],
-rows:[['前期配置','2021｜鄭文燦時，同一批6＋1旗艦遊戲場名單就已跨桃園、中壢、大園、八德、龍潭、楊梅、平鎮7區；「跨7區」本身不能算張任內的新成果。'],['歷史問題','審計已明確指出部分行政區共融遊戲場服務量能不足，因此即使這7座跨區分布，也不代表當時全市區域公平已解決。'],['張任內可以算的貢獻','2025｜張善政承接前期計畫，完成7座公園整建與啟用，並再推後續5座；可以算在張任內的是工程完工、啟用與後續擴張。'],['仍不能確認','缺少與2021–2022｜鄭文燦相同口徑的新一輪全市可及性資料，因此不能宣稱區域差距已被解決。']]},
+rows:[['前期配置','2021｜鄭文燦時，同一批6＋1旗艦遊戲場名單就已跨桃園、中壢、大園、八德、龍潭、楊梅、平鎮7區；「跨7區」本身不能算張任內的新成果。'],['歷史問題','審計已明確指出部分行政區共融遊戲場服務量能不足，因此即使這7座跨區分布，也不代表當時全市區域公平已解決。'],['張任內可以算的貢獻','2025｜張善政承接前期計畫，完成7座公園整建與啟用，並再推後續5座；可以算在張任內的是工程完工、啟用與後續擴張。'],['仍不能確認','缺少與2021–2022｜鄭文燦相可直接比較的的新一輪全市可及性資料，因此不能宣稱區域差距已被解決。']]},
 {no:'2-03',t:'圖書館與閱讀',q:'圖書館只是蓋得漂亮，還是真的有人用？',
 a:'這一題有很強的實際使用證據。2015｜鄭文燦公共圖書館34所、館藏232.3萬冊；2019｜鄭文燦增至37所、325.4萬冊。新總館於2022｜鄭文燦開館後，2024｜張善政全市桃園市立圖書館系統全年借閱達1,610萬冊、借閱人次469萬；這不是新總館單館數據。',
 facts:['2015｜鄭文燦：34所／館藏232.3萬冊','2019｜鄭文燦：37所／館藏325.4萬冊','2024｜張善政：全市圖書館系統借閱1,610萬冊／469萬人次'],
@@ -6982,7 +7218,7 @@ return `<div class="k-page">
 <section class="k-section beige pub-section" id="pub-control"><div class="k-wrap"><div class="k-section-head"><div><div class="k-side-no">06｜政府能控制多少</div><div class="k-side-title">公園和文化生活，<br>市長能負多少責任？</div></div><div><h2 class="k-main-title">地方控制力偏高：公園、圖書館、市立館舍、文化資產活化大多可由市府直接規劃與營運。</h2></div></div><div class="k-control"><div><small>地方政府影響程度</small><div class="level">高</div><p>空間品質與館舍營運多屬地方直接責任。</p></div><div><h3>地方政府可以直接影響</h3><ul><li>公園整建與維護</li><li>共融遊戲場設計</li><li>市立圖書館與文化館舍</li><li>藝文活動與場館營運</li><li>地方文化資產修復與活化</li></ul></div><div><h3>地方政府不能完全控制</h3><ul><li>中央補助額度</li><li>大型工程物價與工期</li><li>私人文化資產所有權</li><li>市民是否實際參與</li><li>疫情等突發事件</li></ul></div></div></div></section>
 
 <section class="k-section white pub-section" id="pub-period"><div class="k-wrap"><div class="k-section-head"><div><div class="k-side-no">07｜四個時期角色</div><div class="k-side-title">桃園的文化生活，<br>到底是哪一段變最多？</div></div><div><h2 class="k-main-title">鄭任內較像補文化基礎設施；張任內則有跨任期完成、營運深化與特色公園升級。</h2></div></div>
-<div class="k-period-card-grid"><div class="k-period-card"><h3>吳志揚</h3><div class="muted">2010–2014｜吳志揚</div><div class="role">既有館舍與公共空間基底</div><ul><li>桃園展演中心、中壢藝術館等既有</li><li>公園與圖書館體系已存在</li><li>同口徑使用資料不足，不硬打完整分數</li></ul></div><div class="k-period-card"><h3>鄭文燦第一任</h3><div class="muted">2014–2018｜鄭文燦</div><div class="role">文化館舍擴張＋共融公園起步</div><ul><li>大溪木藝生態博物館</li><li>圖書館所數與館藏增加</li><li>共融遊戲場政策逐步形成</li></ul></div><div class="k-period-card"><h3>鄭文燦第二任</h3><div class="muted">2018–2022｜鄭文燦</div><div class="role">大型文化設施密集完工與施工</div><ul><li>書法館2021｜鄭文燦開館</li><li>新總館2022｜鄭文燦開館</li><li>市立美術館2020｜鄭文燦主體開工</li></ul></div><div class="k-period-card"><h3>張善政第一任</h3><div class="muted">2022–2026｜張善政＊</div><div class="role">跨任期完成＋營運深化＋後續擴張</div><ul>
+<div class="k-period-card-grid"><div class="k-period-card"><h3>吳志揚</h3><div class="muted">2010–2014｜吳志揚</div><div class="role">既有館舍與公共空間基底</div><ul><li>桃園展演中心、中壢藝術館等既有</li><li>公園與圖書館體系已存在</li><li>可直接比較的使用資料不足，不硬打完整分數</li></ul></div><div class="k-period-card"><h3>鄭文燦第一任</h3><div class="muted">2014–2018｜鄭文燦</div><div class="role">文化館舍擴張＋共融公園起步</div><ul><li>大溪木藝生態博物館</li><li>圖書館所數與館藏增加</li><li>共融遊戲場政策逐步形成</li></ul></div><div class="k-period-card"><h3>鄭文燦第二任</h3><div class="muted">2018–2022｜鄭文燦</div><div class="role">大型文化設施密集完工與施工</div><ul><li>書法館2021｜鄭文燦開館</li><li>新總館2022｜鄭文燦開館</li><li>市立美術館2020｜鄭文燦主體開工</li></ul></div><div class="k-period-card"><h3>張善政第一任</h3><div class="muted">2022–2026｜張善政＊</div><div class="role">跨任期完成＋營運深化＋後續擴張</div><ul>
 <li><strong>跨任期完成｜中原文創園區：</strong>前期取得、修復與活化跨越前任；2023｜張善政完成開放與營運這一階段的貢獻。</li>
 <li><strong>跨任期完成｜青埔兒童美術館：</strong>2018｜鄭文燦競圖 → 2020｜鄭文燦主體開工 → 2024｜張善政開館試營運。</li>
 <li><strong>跨任期完成｜7座特色公園：</strong>2021｜鄭文燦6＋1名單與跨7區配置已形成 → 2025｜張善政完成整建、啟用，並再推後續5座。</li>
@@ -6994,17 +7230,17 @@ return `<div class="k-page">
 <section class="k-section white pub-section" id="pub-score"><div class="k-wrap"><div class="k-section-head"><div><div class="k-side-no">09｜政府表現</div><div class="k-side-title">把跨任期工程拆開後，<br>各任地方政府做得怎麼樣？</div></div><div><h2 class="k-main-title">公共空間與文化是地方可直接控制的領域，所以真正完成並開放市民使用比政策宣布更重要。</h2></div></div>
 <div class="k-score-table">
 <div class="k-cell head">任期</div><div class="k-cell head">執行</div><div class="k-cell head">觸及</div><div class="k-cell head">成果</div><div class="k-cell head">影響</div><div class="k-cell head">公平</div>
-<div class="k-cell"><strong>鄭文燦第一任</strong><br><small>2014–2018｜鄭文燦</small></div><div class="k-cell"><strong>4</strong><br><small>木博館、土地公文化館實際開館，也把橫山、新總圖與桃美館推進正式執行；但大型代表館舍多數任內尚未完成。</small></div><div class="k-cell"><strong>3</strong><br><small>已有新館舍實際提供服務，但整體公共文化覆蓋仍未進入後來大型硬體大量投入使用的規模。</small></div><div class="k-cell"><strong>3</strong><br><small>文化館舍供給與機構多樣性確實增加，鐵玫瑰也走向專業策展；但主要大型成果仍待後續任期兌現。</small></div><div class="k-cell"><strong>2</strong><br><small>對後續文化結構影響很大，但任期內還不足以證明桃園日常文化生活已廣泛改變。</small></div><div class="k-cell"><strong>N/A</strong><br><small>有公共文化擴張方向，但缺完整同口徑的區域可近性、人口與不同族群使用資料，不硬評公平性。</small></div>
-<div class="k-cell"><strong>鄭文燦第二任</strong><br><small>2018–2022｜鄭文燦</small></div><div class="k-cell"><strong>4</strong><br><small>橫山、新總圖真正開放，桃美館主體大幅推進，特色／共融公園制度也逐步成形。</small></div><div class="k-cell"><strong>3</strong><br><small>館舍、文化品牌與公園體系的覆蓋增加；但新總圖接近任期末才開館，後續大量使用不能全部回算這一任。</small></div><div class="k-cell"><strong>4</strong><br><small>大型閱讀與書藝設施真正可用，特色公園也從零散案例走向制度化，直接改善相對明確。</small></div><div class="k-cell"><strong>3</strong><br><small>城市文化結構已有明顯變化，但更大規模的日常使用與體感是在下一任才繼續展開。</small></div><div class="k-cell"><strong>N/A</strong><br><small>有「一區一旗艦」等均衡布局意圖，但缺完整同口徑的每區人均文化資源、交通可近性與族群使用資料。</small></div>
+<div class="k-cell"><strong>鄭文燦第一任</strong><br><small>2014–2018｜鄭文燦</small></div><div class="k-cell"><strong>4</strong><br><small>木博館、土地公文化館實際開館，也把橫山、新總圖與桃美館推進正式執行；但大型代表館舍多數任內尚未完成。</small></div><div class="k-cell"><strong>3</strong><br><small>已有新館舍實際提供服務，但整體公共文化覆蓋仍未進入後來大型硬體大量投入使用的規模。</small></div><div class="k-cell"><strong>3</strong><br><small>文化館舍供給與機構多樣性確實增加，鐵玫瑰也走向專業策展；但主要大型成果仍待後續任期兌現。</small></div><div class="k-cell"><strong>2</strong><br><small>對後續文化結構影響很大，但任期內還不足以證明桃園日常文化生活已廣泛改變。</small></div><div class="k-cell"><strong>N/A</strong><br><small>有公共文化擴張方向，但缺完整可直接比較的的區域可近性、人口與不同族群使用資料，不硬評公平性。</small></div>
+<div class="k-cell"><strong>鄭文燦第二任</strong><br><small>2018–2022｜鄭文燦</small></div><div class="k-cell"><strong>4</strong><br><small>橫山、新總圖真正開放，桃美館主體大幅推進，特色／共融公園制度也逐步成形。</small></div><div class="k-cell"><strong>3</strong><br><small>館舍、文化品牌與公園體系的覆蓋增加；但新總圖接近任期末才開館，後續大量使用不能全部回算這一任。</small></div><div class="k-cell"><strong>4</strong><br><small>大型閱讀與書藝設施真正可用，特色公園也從零散案例走向制度化，直接改善相對明確。</small></div><div class="k-cell"><strong>3</strong><br><small>城市文化結構已有明顯變化，但更大規模的日常使用與體感是在下一任才繼續展開。</small></div><div class="k-cell"><strong>N/A</strong><br><small>有「一區一旗艦」等均衡布局意圖，但缺完整可直接比較的的每區人均文化資源、交通可近性與族群使用資料。</small></div>
 <div class="k-cell"><strong>張善政第一任</strong><br><small>2022–2026｜張善政＊</small></div><div class="k-cell"><strong>4</strong><br><small>七座旗艦公園完成、兒美館開館、中原開放、淘動漫活化，活動與場館營運持續深化；但公園維護問題使執行尚不到滿分。</small></div><div class="k-cell"><strong>3</strong><br><small>營運、活化與品牌深化確實觸及大量人群，但不少熱門場域屬跨任期資產，不能把全部人流歸給本任。</small></div><div class="k-cell"><strong>3</strong><br><small>成熟與跨任期資產真正投入使用，策展與品牌深化有進步；但公園可靠度、回訪率、滿意度與成本效率證據仍不足。</small></div><div class="k-cell"><strong>3</strong><br><small>公園、兒美館、中原與文化活動已形成可感知變化，但屬跨任期共享成果，尚不足證明全市已形成高密度日常文化生活。</small></div><div class="k-cell"><strong>N/A</strong><br><small>有一區一旗艦、藝術巡演與全齡設計等公平性意圖，但缺每區人均資源、交通可近性與不同所得／年齡使用率資料。</small></div>
-</div><div class="k-footnote"><strong>吳志揚任期：</strong>既有文化與公園基礎存在，但缺少足夠完整、可與升格後同口徑比較的2010–2014｜吳志揚使用與品質資料，因此不硬打完整五項分數。<br><strong>公平性：</strong>三任皆暫列 N/A；不是代表沒有均衡布局，而是目前缺足夠完整、同口徑的區域可近性與不同族群使用資料，不能硬給分。</div></div></section>
+</div><div class="k-footnote"><strong>吳志揚任期：</strong>既有文化與公園基礎存在，但缺少足夠完整、可與升格後可直接比較的比較的2010–2014｜吳志揚使用與品質資料，因此不硬打完整五項分數。<br><strong>公平性：</strong>三任皆暫列 N/A；不是代表沒有均衡布局，而是目前缺足夠完整、可直接比較的的區域可近性與不同族群使用資料，不能硬給分。</div></div></section>
 
 <section class="k-section dark pub-section" id="pub-final"><div class="k-final"><div class="num">10｜最後判讀</div><h2>所以，桃園這些年的公共空間和文化生活，有真的進步嗎？</h2><p><strong>有，而且這一類是比較容易直接看得到的進步。</strong>公園從傳統遊具轉向共融與特色化，圖書館館舍、館藏與借閱都成長，桃園也逐步長出木博館、書法館、兒童美術館與文創園區。</p><p><strong>鄭文燦八年</strong>最大的特色是補文化設施與公共空間基礎量能；<strong>張善政任內</strong>則延續跨任期館舍，並把既有公園與文化場館往品質與營運推進。這裡所稱的「張任內成果」，主要指後續施工、開放、營運與使用結果，不把鄭任內已完成的競圖、規劃或主體施工重新歸給張。</p><p>但桃園市立美術館母館至2026｜張善政仍未正式開館，而且還不能證明每個行政區居民都同樣容易享受到高品質公共空間。</p><p>所以目前最準確的結論是：<strong>公共空間與文化生活確實變豐富了；下一階段要驗證的是既有空間能不能長期好用、好營運，而且不要只集中在少數城市節點。</strong></p></div></section>
 
 <section class="k-section white pub-section" id="pub-sources"><div class="k-wrap"><div class="k-section-head"><div><div class="k-side-no">資料來源</div><div class="k-side-title">這一頁如何避免<br>把館舍與活動堆成政績表？</div></div><div><h2 class="k-main-title">公園用工務與審計資料；閱讀用公共圖書館統計；文化館舍逐案追正式開工、開館與最新營運狀態。</h2></div></div>
 <div class="pub-source-list"><a href="https://news.tycg.gov.tw/News_Content.aspx?n=5016&s=305027" target="_blank" rel="noopener noreferrer">桃園市政府｜共融式公園計畫<small>2020｜鄭文燦：746座公園、364座有遊戲場、45座共融或特色遊戲場開放或施工。</small></a><a href="https://www.tycg.gov.tw/NewsPage_Content.aspx?n=7&s=1152160" target="_blank" rel="noopener noreferrer">桃園市主計處｜公共圖書館閱讀力<small>2015｜鄭文燦至2019｜鄭文燦圖書館所數、館藏與閱讀指標。</small></a><a href="https://ws.tycg.gov.tw/Download.ashx?icon=.pdf&n=5qGD5ZyS5biC56uL5ZyW5pu46aSo5ZyW5pu45YCf6Zax5Lq65qyh5oCn5Yil5YiG5p6QLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNjYvcmVsZmlsZS8xMDU2OC8xNTkwMzkyLzAwMzI2Mzg3LTE2MjktNDU2Yy04MWNmLWExNjI0N2U4NDVhMi5wZGY%3D" target="_blank" rel="noopener noreferrer">桃園市立圖書館｜2024｜張善政借閱統計分析<small>2024｜張善政：全年借閱1,610萬3,363冊、借閱人次469萬2,830。</small></a></div>
 <details class="pub-source-more"><summary>查看更多資料來源</summary><div class="pub-source-list"><a href="https://news.tycg.gov.tw/News_Content.aspx?n=5016&s=316427" target="_blank" rel="noopener noreferrer">桃園市政府｜2021｜鄭文燦年6＋1處旗艦型遊戲場<small>2021｜鄭文燦：列出的7處名單與2025｜張善政完成啟用的7座特色公園相同，用於跨任期從提出到完成的過程成果怎麼算。</small></a><a href="https://ws.tycg.gov.tw/001/Upload/152/relfile/18575/1243240/4.pdf" target="_blank" rel="noopener noreferrer">審計部｜桃園公園共融場域審核意見<small>2021–2022｜鄭文燦：797座公園，並指出部分行政區共融場域服務量能差距；最高與最低每場平均服務幼年人口相差13,468人。</small></a><a href="https://www.tycg.gov.tw/NewsPage_Content.aspx?n=7&s=1595140" target="_blank" rel="noopener noreferrer">桃園市政府｜7＋5全齡特色公園<small>2025｜張善政：承接2021｜鄭文燦已列名的同批6＋1公園，完成7座整建啟用並續推5座；「7座跨7區」不是張任內才形成。</small></a><a href="https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=497565" target="_blank" rel="noopener noreferrer">桃園市政府｜新總館開館<small>2022｜鄭文燦：新總館正式開館試營運。</small></a><a href="https://tmofa.tycg.gov.tw/ch/services/executive-info" target="_blank" rel="noopener noreferrer">桃園市立美術館｜館群從提出到完成的過程<small>確認書法館、兒童美術館與母館各階段。</small></a><a href="https://tmofa.tycg.gov.tw/ch/news/latest-news/638" target="_blank" rel="noopener noreferrer">桃園市立美術館｜母館最新時程<small>2026｜張善政仍在竣工與營運準備階段。</small></a></div></details>
-<div class="k-footnote"><strong>資料限制：</strong>公園總座數、遊戲場數、特色公園數是不同統計；2021–2022｜鄭文燦的審計資料可以確認當時存在行政區可及性差距，但目前缺少同口徑新資料判斷差距是否已消失。圖書館2020–2021｜鄭文燦受疫情影響；2024｜張善政借閱1,610萬冊是全市圖書館系統數據、並含班級書箱，不是新總館單館。不同文化活動人次不做直接加總。</div></div></section>
+<div class="k-footnote"><strong>資料限制：</strong>公園總座數、遊戲場數、特色公園數是不同統計；2021–2022｜鄭文燦的審計資料可以確認當時存在行政區可及性差距，但目前缺少可直接比較的新資料判斷差距是否已消失。圖書館2020–2021｜鄭文燦受疫情影響；2024｜張善政借閱1,610萬冊是全市圖書館系統數據、並含班級書箱，不是新總館單館。不同文化活動人次不做直接加總。</div></div></section>
 </div>`}
 function government(){
 const qs=[
@@ -7023,7 +7259,7 @@ rows:[['鄭文燦任內','乾淨的新制度是把市民卡做成跨服務實體
 {no:'13-04',t:'申請案件時效',q:'市民送進去的申請，政府到底辦得快不快？',
 a:'這一題其實有官方實際成果資料。桃園資料開放平台目前列有自2017/9｜鄭文燦起的人民申請案件月資料，欄位包括應辦案件、已辦結、依限辦結、逾限辦結、平均限辦日數、平均辦理天數與平均逾期天數。問題不是「沒有資料」，而是資料按一級機關分列，各局處案件性質、法定期限與組織調整不同，不能把所有局處直接平均後就宣稱哪一任政府比較快。',
 facts:['2017/9｜鄭文燦起：官方已有月資料資源','可追：依限／逾限、平均辦理天數','跨任期直接平均：目前不宜'],
-rows:[['可以回答什麼','這套資料足以讓後續研究真正追「人民申請案件是否依限辦結、平均花幾天」，比只看數位工具更接近政府效能實際成果。'],['為什麼先不硬算','同一個月不同機關案件量與法定期限差異很大；2018｜鄭文燦後也有組織調整。若直接把局處平均值再平均，會把案件結構差異誤認成市長效率差異。'],['目前結論','因此本頁把它納入正式效能證據，但在完成機關對齊、案件量加權與口徑清理前，不做「鄭幾天、張幾天」的排行榜。']]},
+rows:[['可以回答什麼','這套資料足以讓後續研究真正追「人民申請案件是否依限辦結、平均花幾天」，比只看數位工具更接近政府效能實際成果。'],['為什麼先不硬算','同一個月不同機關案件量與法定期限差異很大；2018｜鄭文燦後也有組織調整。若直接把局處平均值再平均，會把案件結構差異誤認成市長效率差異。'],['目前結論','因此本頁把它納入正式效能證據，但在完成機關對齊、案件量加權與統計方式整理前，不做「鄭幾天、張幾天」的排行榜。']]},
 {no:'13-05',t:'資料透明與跨局處治理',q:'政府不只上網，資料和系統真的有被整合嗎？',
 a:'有兩條長期進展。第一，開放資料平台累積到2026｜張善政任內快照約有1,200個資料集、7,636筆資料資源、34個提供機關；這是歷任累積到當下的庫存，不是張任內單獨建立。第二，組織上2018｜鄭文燦成立資訊科技局，2024｜張善政再把資訊科技局與研考會整併為智慧城鄉發展委員會。',
 facts:['截至2026｜張善政任內平台快照：1,200個資料集','2018｜鄭文燦：資訊科技局成立','2024｜張善政：智慧城鄉發展委員會整併成立'],
@@ -7064,7 +7300,7 @@ return `<div class="k-page">
 
 <section class="k-section beige gov-section" id="gov-online"><div class="k-wrap"><div class="k-section-head"><div><div class="k-side-no">04｜線上申辦與數位身分</div><div class="k-side-title">真正有感的數位政府，<br>是少跑一趟、少填一次。</div></div><div><h2 class="k-main-title">新版市民卡應用程式與桃園網路e指通顯示，市府正把會員、申辦、繳費與案件查詢往較集中的入口整合。</h2></div></div>
 <div class="gov-year-grid"><div class="gov-year"><small>2015｜鄭文燦</small><strong>市民卡</strong><small>7項服務、25項功能</small></div><div class="gov-year"><small>2022｜鄭文燦</small><strong>300＋項</strong><small>線上繳費入口規費服務</small></div><div class="gov-year"><small>2025｜張善政</small><strong>新版應用程式</strong><small>數位碼＋分眾通知＋繳費</small></div><div class="gov-year"><small>2026｜張善政</small><strong>新版e指通</strong><small>申辦流程與會員資料整合</small></div></div>
-<div class="k-highlight">這些都能算「服務能力／服務落地」進步。人民申請案件時效另有官方長期資料，但針對「線上化本身」目前仍缺同口徑全市序列告訴我們：多少臨櫃案件轉成線上、平均少跑幾趟、一次辦成率提高多少。因此不能只因平台上線就推論整體洽公效率已大幅提升。</div></div></section>
+<div class="k-highlight">這些都能算「服務能力／服務落地」進步。人民申請案件時效另有官方長期資料，但針對「線上化本身」目前仍缺可直接比較的全市序列告訴我們：多少臨櫃案件轉成線上、平均少跑幾趟、一次辦成率提高多少。因此不能只因平台上線就推論整體洽公效率已大幅提升。</div></div></section>
 
 
 <section class="k-section white gov-section" id="gov-timing"><div class="k-wrap">
@@ -7074,10 +7310,10 @@ return `<div class="k-page">
 <div class="gov-year"><small>2017/9｜鄭文燦</small><strong>開始可追</strong><small>目前平台資源可回溯的最早月份</small></div>
 <div class="gov-year"><small>每月欄位</small><strong>依限／逾限</strong><small>另有平均限辦與平均辦理天數</small></div>
 <div class="gov-year"><small>統計層級</small><strong>一級機關</strong><small>不是全市單一總平均</small></div>
-<div class="gov-year"><small>目前判讀</small><strong>先不排市長名次</strong><small>需完成機關對齊、案件量加權與口徑清理</small></div>
+<div class="gov-year"><small>目前判讀</small><strong>先不排市長名次</strong><small>需完成機關對齊、案件量加權與統計方式整理</small></div>
 </div>
 
-<div class="gov-warning"><small>怎麼讀行政效率資料</small><strong>行政效率資料有，但不能直接拿不同局處的平均辦理天數做簡單比較。</strong><p>不同局處的案件類型、法定期限與案件量差異很大，跨年又可能遇到組織調整。若直接把各機關的平均辦理天數做簡單平均，容易把案件結構差異誤認成市府效率差異。因此本頁把這套資料作為政府效能的重要證據來源，但在完成機關對齊、案件量加權與口徑整理前，不直接做跨任期排名。</p></div>
+<div class="gov-warning"><small>怎麼讀行政效率資料</small><strong>行政效率資料有，但不能直接拿不同局處的平均辦理天數做簡單比較。</strong><p>不同局處的案件類型、法定期限與案件量差異很大，跨年又可能遇到組織調整。若直接把各機關的平均辦理天數做簡單平均，容易把案件結構差異誤認成市府效率差異。因此本頁把這套資料作為政府效能的重要證據來源，但在完成機關對齊、案件量加權與統計方式整理前，不直接做跨任期排名。</p></div>
 
 <div class="k-highlight"><strong>對評分的影響：</strong>這套資料讓第13類不再只是「數位工具頁」，因為未來可以真正追「人民申請是否依限辦結、平均花多少天」。但在完整清理前，目前三任的「實際成果」仍維持保守評分，不因科技工具數量提高。</div>
 </div></section>
@@ -7089,7 +7325,7 @@ return `<div class="k-page">
 <section class="k-section beige gov-section" id="gov-control"><div class="k-wrap"><div class="k-section-head"><div><div class="k-side-no">07｜政府能控制多少</div><div class="k-side-title">地方政府影響很高，<br>但不是完全沒有外部限制。</div></div><div><h2 class="k-main-title">市府內部流程、申辦平台、1999與資料公開多由地方政府直接設計與管理，因此可算入本任的程度高；中央法規、身分驗證與共用系統仍會限制部分流程。</h2></div></div><div class="k-control"><div><small>地方政府影響程度</small><div class="level">高</div><p>系統設計、跨局處整合、客服與申辦流程多由市府直接決定。</p></div><div><h3>地方政府可以直接影響</h3><ul><li>1999與市政信箱流程</li><li>線上申辦與案件查詢</li><li>市民卡與數位服務整合</li><li>資料公開品質</li><li>跨局處資訊系統與人工智慧工具</li></ul></div><div><h3>仍有外部限制</h3><ul><li>中央身分驗證與戶政介接</li><li>全國法規要求</li><li>資安與個資限制</li><li>不同市民的數位能力</li><li>中央共用系統維護</li></ul></div></div></div></section>
 
 <section class="k-section white gov-section" id="gov-period"><div class="k-wrap"><div class="k-section-head"><div><div class="k-side-no">08｜四個時期角色</div><div class="k-side-title">桃園數位政府，<br>每一任到底增加了什麼？</div></div><div><h2 class="k-main-title">這一類不像大型工程，主要差別是制度、服務入口與跨局處整合深度。</h2></div></div>
-<div class="k-period-card-grid"><div class="k-period-card"><h3>吳志揚</h3><div class="muted">2010–2014｜吳志揚</div><div class="role">承接既有1999與電子化政府基礎</div><ul><li>1999已在2009｜朱立倫開辦</li><li>本任期不是數位服務起點</li><li>缺完整同口徑成果資料，不硬打五項分數</li></ul></div><div class="k-period-card"><h3>鄭文燦第一任</h3><div class="muted">2014–2018｜鄭文燦</div><div class="role">市民卡＋資訊專責機關制度化</div><ul><li>2015｜鄭文燦市民卡上線</li><li>2017｜鄭文燦1999文字／手語</li><li>2018｜鄭文燦資訊科技局成立</li><li>開放資料與智慧城市工具擴張</li></ul></div><div class="k-period-card"><h3>鄭文燦第二任</h3><div class="muted">2018–2022｜鄭文燦</div><div class="role">既有數位基礎擴充與整合</div><ul><li>資訊科技局持續整合市政資訊</li><li>市民卡發卡與使用規模擴大</li><li>2022｜鄭文燦整合繳費入口上線</li><li>成果多為服務擴張，城市級效率資料仍有限</li></ul></div><div class="k-period-card"><h3>張善政第一任</h3><div class="muted">2022–2026｜張善政＊</div><div class="role">組織再整併＋人工智慧小型試辦＋服務入口重構</div><ul><li>2023｜張善政1999生成式人工智慧小型試辦</li><li>2024｜張善政智慧城鄉發展委員會成立</li><li>2025｜張善政新版市民卡應用程式</li><li>2026/7/1｜張善政新版網路e指通正式上線</li><li>人民申請案件已有2017/9｜鄭文燦起實際成果資料，但跨任期比較仍需清理</li></ul></div></div></div></section>
+<div class="k-period-card-grid"><div class="k-period-card"><h3>吳志揚</h3><div class="muted">2010–2014｜吳志揚</div><div class="role">承接既有1999與電子化政府基礎</div><ul><li>1999已在2009｜朱立倫開辦</li><li>本任期不是數位服務起點</li><li>缺完整可直接比較的成果資料，不硬打五項分數</li></ul></div><div class="k-period-card"><h3>鄭文燦第一任</h3><div class="muted">2014–2018｜鄭文燦</div><div class="role">市民卡＋資訊專責機關制度化</div><ul><li>2015｜鄭文燦市民卡上線</li><li>2017｜鄭文燦1999文字／手語</li><li>2018｜鄭文燦資訊科技局成立</li><li>開放資料與智慧城市工具擴張</li></ul></div><div class="k-period-card"><h3>鄭文燦第二任</h3><div class="muted">2018–2022｜鄭文燦</div><div class="role">既有數位基礎擴充與整合</div><ul><li>資訊科技局持續整合市政資訊</li><li>市民卡發卡與使用規模擴大</li><li>2022｜鄭文燦整合繳費入口上線</li><li>成果多為服務擴張，城市級效率資料仍有限</li></ul></div><div class="k-period-card"><h3>張善政第一任</h3><div class="muted">2022–2026｜張善政＊</div><div class="role">組織再整併＋人工智慧小型試辦＋服務入口重構</div><ul><li>2023｜張善政1999生成式人工智慧小型試辦</li><li>2024｜張善政智慧城鄉發展委員會成立</li><li>2025｜張善政新版市民卡應用程式</li><li>2026/7/1｜張善政新版網路e指通正式上線</li><li>人民申請案件已有2017/9｜鄭文燦起實際成果資料，但跨任期比較仍需清理</li></ul></div></div></div></section>
 
 <section class="k-section beige gov-section" id="gov-reading"><div class="k-wrap"><div class="k-section-head"><div><div class="k-side-no">09｜怎麼讀科技政績</div><div class="k-side-title">這一類最容易被<br>哪些漂亮名詞騙到？</div></div><div><h2 class="k-main-title">「智慧」不是結果；真正的結果是更快、更少錯、更少跑現場，而且不同族群都能使用。</h2></div></div><div class="gov-reading"><div class="gov-read"><div class="k-kicker">01</div><h3>成立新機關</h3><div class="neq">≠</div><h3>市府已全面變快</h3></div><div class="gov-read"><div class="k-kicker">02</div><h3>得到科技獎項</h3><div class="neq">≠</div><h3>市民一定有感</h3></div><div class="gov-read"><div class="k-kicker">03</div><h3>線上服務存在</h3><div class="neq">≠</div><h3>申辦真的一次完成</h3></div><div class="gov-read"><div class="k-kicker">04</div><h3>小型試驗有效</h3><div class="neq">≠</div><h3>整個政府同幅改善</h3></div></div></div></section>
 
@@ -7122,7 +7358,7 @@ return `<div class="k-page">
 <a href="https://opendata.tycg.gov.tw/datalist/ac782f02-c6cf-4960-950b-17e1c58918db" target="_blank" rel="noopener noreferrer">桃園市政府｜人民申請案件統計<small>平台資源目前可回溯至106年9月（2017/9｜鄭文燦），欄位含依限／逾限辦結、平均限辦日數、平均辦理天數與平均逾期天數；本頁因機關、案件結構與法定期限差異，不直接拼成跨任期排行榜。</small></a>
 <a href="https://opendata.tycg.gov.tw/datalist/0b26eb52-4b09-406a-a1a3-1b9546944859" target="_blank" rel="noopener noreferrer">桃園市政府｜一般公文時效資料<small>2023｜張善政起持續公開新版月資料，作為透明度與後續研究基礎。</small></a>
 </div></details>
-<div class="k-footnote"><strong>資料限制：</strong>1999的409萬2,627通是2009開辦後的跨任期累計，不是張善政任內獨立成果；人工智慧20.75秒是4人、近1個月的小型前後比較，只代表平均通話時間縮短；1,200個資料集是截至2026｜張善政的跨任期平台庫存；人民申請資料雖可回溯至2017/9｜鄭文燦，但必須先做機關對齊、案件量加權與法定期限口徑清理，才能公平比較任期。</div></div></section>
+<div class="k-footnote"><strong>資料限制：</strong>1999的409萬2,627通是2009開辦後的跨任期累計，不是張善政任內獨立成果；人工智慧20.75秒是4人、近1個月的小型前後比較，只代表平均通話時間縮短；1,200個資料集是截至2026｜張善政的跨任期平台庫存；人民申請資料雖可回溯至2017/9｜鄭文燦，但必須先做機關對齊、案件量加權與法定期限統計方式整理，才能公平比較任期。</div></div></section>
 </div>`}
 
 function dashboard(){
@@ -7315,11 +7551,11 @@ ${[
     </details>
     <details>
       <summary>什麼資料可以放在一起比較？</summary>
-      <div class="method-answer"><p>只有在年度定義、統計母體與計算方式足夠一致時，才直接做長期比較。若口徑改變、制度變更或資料中斷，會標示斷點、分段解讀，或明確說明不能公平比較。</p></div>
+      <div class="method-answer"><p>只有在年度定義、統計母體與計算方式足夠一致時，才直接做長期比較。若統計方式改變、制度變更或資料中斷，會標示斷點、分段解讀，或明確說明不能公平比較。</p></div>
     </details>
     <details>
       <summary>遇到異常值怎麼處理？</summary>
-      <div class="method-answer"><p>單年或單季突然變化，不直接寫成政策成果或失敗。會先檢查統計口徑、制度變動、中央政策、景氣與特殊事件；證據不足時，只描述變化，不硬做因果解釋。</p></div>
+      <div class="method-answer"><p>單年或單季突然變化，不直接寫成政策成果或失敗。會先檢查統計方式、制度變動、中央政策、景氣與特殊事件；證據不足時，只描述變化，不硬做因果解釋。</p></div>
     </details>
     <details>
       <summary>跨任期成果怎麼歸因？</summary>
@@ -7726,121 +7962,219 @@ const roadHeatmapPositions={
   guanyin:{x:27,y:23}, xinwu:{x:20,y:38}, fuxing:{x:70,y:78}
 };
 
-const roadCurrentDataset={
-  updated:'2026.09.13',
-  districts:{
-    taoyuan:{name:'桃園區',note:'目前可確認多筆持續中的道路工程與挖掘案件。',events:[
-      {type:'road',road:'中正路（同德六街～同德五街；同德十一街～中寧街）',period:'2026/06/01–11/30'},
-      {type:'road',road:'成功路二段（朝陽街口～三民路口）',period:'2026/06/30–2027/01/25'},
-      {type:'road',road:'樹仁二街（建新街～樹仁二街152號）',period:'2026/09/05–10/04'},
-      {type:'road',road:'中平路（宏昌七街～宏昌十二街）',period:'2026/09/05–09/14'}]},
-    zhongli:{name:'中壢區',note:'道路工程與一般挖掘都不少，包含橋梁修繕與道路工程。',events:[
-      {type:'road',road:'中原陸橋｜橋梁修繕（全橋維修）',period:'2026/09/09–10/11'},
-      {type:'road',road:'中美路及中美路一段（新生路～元化路）',period:'2026/09/09–10/08'},
-      {type:'road',road:'龍岡路三段～龍文三街',period:'2026/09/03–09/30'},
-      {type:'general',road:'榮安一街506號～167號一帶',period:'2026/08/24–10/24'}]},
-    pingzhen:{name:'平鎮區',note:'目前已核對到多筆一般挖掘／道路施工持續到月底或10月。',events:[
-      {type:'general',road:'新富一街、新富三街、新富四街',period:'2026/09/02–10/02'},
-      {type:'general',road:'民族路二段89號～209號',period:'2026/09/01–09/30'},
-      {type:'general',road:'中豐路341巷',period:'2026/09/10–10/09'},
-      {type:'general',road:'金山街、金陵路及環南路三段321巷一帶',period:'2026/09/07–10/06'}]},
-    bade:{name:'八德區',note:'可確認道路工程、人行道與較長期挖掘案件同時存在。',events:[
-      {type:'road',road:'興豐路（建德路～豐田路）',period:'2026/08/10–09/15'},
-      {type:'road',road:'大智路99號～介壽路口｜水溝蓋改善',period:'2026/07/15–09/30'},
-      {type:'road',road:'和強路463號～447號｜人行道改善',period:'2026/09/07–11/05'},
-      {type:'general',road:'重慶街56號～172號',period:'2026/04/20–09/29'}]},
-    yangmei:{name:'楊梅區',note:'目前有道路工程與一般挖掘；選舉週期研究仍要另外看路平／歲修派工。',events:[
-      {type:'road',road:'環南路338號｜寬頻管道路基改善',period:'2026/09/11–09/14'},
-      {type:'general',road:'中山北路二段87巷一帶',period:'2026/09/11–09/14'},
-      {type:'general',road:'新農街378巷、中山北路一段390巷、金山街',period:'2026/09/12–09/15'}]},
-    luzhu:{name:'蘆竹區',note:'目前最值得看的代表案是山林路二段全路幅道路工程；同區也有一般挖掘。',events:[
-      {type:'road',road:'山林路二段（山林路90巷～赤塗路）｜全路幅',period:'2026/09/09–09/30'},
-      {type:'general',road:'五福一路210號～五福路路口一帶',period:'2026/09/11–09/14'},
-      {type:'general',road:'六福路247巷1號～六福路245號',period:'2026/09/10–09/13'}]},
-    daxi:{name:'大溪區',note:'目前有多筆較長區段的一般挖掘案件，集中於9月。',events:[
-      {type:'general',road:'仁和路一段239巷～仁和七街239號一帶',period:'2026/09/01–09/30'},
-      {type:'general',road:'石園路39巷',period:'2026/09/01–09/30'},
-      {type:'general',road:'埔頂街、公園五街、埔頂六至八街一帶',period:'2026/09/01–09/30'}]},
-    longtan:{name:'龍潭區',note:'目前道路工程通報非常密集，包含多條道路與全路幅工程。',events:[
-      {type:'road',road:'高原路｜全路幅',period:'2026/09/12–10/19'},
-      {type:'road',road:'桃68',period:'2026/09/11–10/18'},
-      {type:'road',road:'福龍路三段｜水溝蓋更新',period:'2026/09/09–10/18'},
-      {type:'road',road:'113乙（中正路～大昌路）及北龍路、東龍路等',period:'2026/09/01–10/04'}]},
-    guishan:{name:'龜山區',note:'目前已核對到一般挖掘持續案件；代表事件較少。',events:[
-      {type:'general',road:'光榮路、光明街周邊多巷弄',period:'2026/08/25–09/29'},
-      {type:'general',road:'光峯路8號～22號',period:'2026/09/10–09/13'}]},
-    dayuan:{name:'大園區',note:'目前有道路工程與一般案件持續中。',events:[
-      {type:'road',road:'中正東路三段536巷｜電桿旁',period:'2026/09/12–09/14'},
-      {type:'general',road:'南港里環區南路79號旁',period:'2026/09/11–09/14'},
-      {type:'general',road:'中山南路二段5K+700～8K+200',period:'2026/09/01–10/01'}]},
-    guanyin:{name:'觀音區',note:'目前在已核對的施工中樣本裡，尚未抓到可穩定列出的代表案；不等於全區沒有工程。',events:[]},
-    xinwu:{name:'新屋區',note:'目前已核對到的是 9/14 起的近期公告，9/13 當下不列為施工中。',events:[]},
-    fuxing:{name:'復興區',note:'目前在已核對的施工中樣本裡尚未抓到代表案；不等於全區沒有工程。',events:[]}
-  }
+const roadDistrictDefinitions={
+  dayuan:{name:'大園區'}, luzhu:{name:'蘆竹區'}, guishan:{name:'龜山區'}, taoyuan:{name:'桃園區'}, bade:{name:'八德區'},
+  zhongli:{name:'中壢區'}, pingzhen:{name:'平鎮區'}, yangmei:{name:'楊梅區'}, longtan:{name:'龍潭區'}, daxi:{name:'大溪區'},
+  guanyin:{name:'觀音區'}, xinwu:{name:'新屋區'}, fuxing:{name:'復興區'}
 };
+const roadDistrictIdByName=Object.fromEntries(Object.entries(roadDistrictDefinitions).map(([id,d])=>[d.name,id]));
+const roadOfficialTypeKey={'道路工程通報':'road','一般案件':'general','搶修案件':'emergency'};
 
+let roadRecords=[];
+let roadDataMeta={};
+let roadDataReady=false;
+let roadDataError='';
+let roadSixMonthCounts=Object.fromEntries(Object.keys(roadDistrictDefinitions).map(id=>[id,0]));
+let roadSixMonthTotal=0;
+let roadHeatThresholds={q1:0,q2:0,q3:0};
 let roadHeatmapState={type:'all',selected:'city'};
 
+function roadQuantile(sorted,q){
+  if(!sorted.length)return 0;
+  const pos=(sorted.length-1)*q;
+  const base=Math.floor(pos),rest=pos-base;
+  return sorted[base+1]!==undefined?sorted[base]+rest*(sorted[base+1]-sorted[base]):sorted[base];
+}
+function recalcRoadStats(){
+  roadSixMonthCounts=Object.fromEntries(Object.keys(roadDistrictDefinitions).map(id=>[id,0]));
+  roadRecords.forEach(r=>{
+    const id=roadDistrictIdByName[r.district];
+    if(id) roadSixMonthCounts[id]=(roadSixMonthCounts[id]||0)+1;
+  });
+  roadSixMonthTotal=roadRecords.length;
+  const sorted=Object.values(roadSixMonthCounts).slice().sort((a,b)=>a-b);
+  roadHeatThresholds={q1:roadQuantile(sorted,.25),q2:roadQuantile(sorted,.5),q3:roadQuantile(sorted,.75)};
+}
+function hydrateRoadMeta(){
+  document.querySelectorAll('[data-road-total]').forEach(el=>el.textContent=roadSixMonthTotal);
+  const covered=Object.values(roadSixMonthCounts).filter(n=>n>0).length;
+  document.querySelectorAll('[data-road-covered]').forEach(el=>el.textContent=covered);
+  const snap=roadDataMeta.snapshot_date||'2026-09-13';
+  document.querySelectorAll('[data-road-snapshot]').forEach(el=>el.textContent=snap.replaceAll('-','/'));
+}
+function escapeRoadHtml(value){
+  return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[ch]));
+}
+function roadTypeKey(record){return roadOfficialTypeKey[record.official_type]||'general'}
+function roadTypeLabel(record){return record.official_type||'未標示'}
+function roadTypeCounts(records){
+  return records.reduce((acc,r)=>{const k=roadTypeKey(r);acc[k]=(acc[k]||0)+1;return acc},{road:0,general:0,emergency:0});
+}
+function roadDistrictRecords(id){
+  const name=roadDistrictDefinitions[id]?.name;
+  return roadRecords.filter(r=>r.district===name);
+}
+function filteredRoadRecords(id){
+  const source=id==='city'?roadRecords:roadDistrictRecords(id);
+  return source.filter(r=>roadHeatmapState.type==='all'||roadTypeKey(r)===roadHeatmapState.type);
+}
 function heatPalette(level){
   if(level>=4) return {core:'rgba(122,61,240,.82)',mid:'rgba(176,94,255,.56)',ring:'rgba(176,94,255,0)'};
   if(level===3) return {core:'rgba(242,85,90,.82)',mid:'rgba(255,124,104,.56)',ring:'rgba(255,124,104,0)'};
   if(level===2) return {core:'rgba(255,159,67,.82)',mid:'rgba(255,191,92,.56)',ring:'rgba(255,191,92,0)'};
   if(level===1) return {core:'rgba(248,228,92,.84)',mid:'rgba(255,212,94,.55)',ring:'rgba(255,212,94,0)'};
-  return {core:'rgba(126,217,87,.58)',mid:'rgba(173,232,120,.34)',ring:'rgba(173,232,120,0)'};
+  return {core:'rgba(126,217,87,.28)',mid:'rgba(173,232,120,.12)',ring:'rgba(173,232,120,0)'};
 }
-function filteredEvents(d){return d.events.filter(e=>roadHeatmapState.type==='all'||e.type===roadHeatmapState.type)}
-function levelFromCount(n){return n>=4?4:n>=3?3:n>=2?2:n>=1?1:0}
-function roadDistrictArray(){return Object.entries(roadCurrentDataset.districts).map(([id,d])=>({id,name:d.name,...roadHeatmapPositions[id]}))}
+function levelFromCount(n){
+  if(n<=0)return 0;
+  if(n>roadHeatThresholds.q3)return 4;
+  if(n>roadHeatThresholds.q2)return 3;
+  if(n>roadHeatThresholds.q1)return 2;
+  return 1;
+}
+function roadDistrictArray(){
+  return Object.entries(roadDistrictDefinitions).map(([id,d])=>({id,name:d.name,...roadHeatmapPositions[id]}));
+}
 function renderRoadHeatmap(){
   const mount=document.getElementById('heat-spots');if(!mount)return;
-  mount.innerHTML=roadDistrictArray().map(d=>{const n=filteredEvents(roadCurrentDataset.districts[d.id]).length;const p=heatPalette(levelFromCount(n));return `<button class="heat-spot ${n===0?'no-heat':''} ${roadHeatmapState.selected===d.id?'is-selected':''}" style="left:${d.x}%;top:${d.y}%;--heat-core:${p.core};--heat-mid:${p.mid};--heat-ring:${p.ring}" data-heat-district="${d.id}" aria-label="${d.name}"><span class="heat-label">${d.name}</span></button>`}).join('');
+  if(!roadDataReady){
+    mount.innerHTML='';
+    return;
+  }
+  mount.innerHTML=roadDistrictArray().map(d=>{
+    const n=roadSixMonthCounts[d.id]||0;
+    const p=heatPalette(levelFromCount(n));
+    return `<button class="heat-spot ${n===0?'no-heat':''} ${roadHeatmapState.selected===d.id?'is-selected':''}" style="left:${d.x}%;top:${d.y}%;--heat-core:${p.core};--heat-mid:${p.mid};--heat-ring:${p.ring}" data-heat-district="${d.id}" aria-label="${escapeRoadHtml(d.name)}，9月13日施工中快照 ${n} 筆"><span class="heat-label">${escapeRoadHtml(d.name)}<b>${n}</b></span></button>`;
+  }).join('');
   mount.querySelectorAll('[data-heat-district]').forEach(btn=>btn.addEventListener('click',()=>{
     const districtId=btn.dataset.heatDistrict;
-    const district=roadCurrentDataset.districts[districtId];
-    const eventCount=district?filteredEvents(district).length:0;
     roadHeatmapState.selected=districtId;
     trackEvent('road_map_district_click',{
-      investigation_id:INVESTIGATION_ID,
-      page_route:'road-paving',
-      district_id:districtId,
-      district_name:district?.name||'',
-      filter_type:roadHeatmapState.type,
-      event_count:eventCount
+      investigation_id:INVESTIGATION_ID,page_route:'road-paving',
+      district_id:districtId,district_name:roadDistrictDefinitions[districtId]?.name||'',
+      filter_type:roadHeatmapState.type,event_count:roadSixMonthCounts[districtId]||0,
+      representative_event_count:filteredRoadRecords(districtId).length
     });
-    renderRoadHeatmap();
-    updateHeatSide();
+    renderRoadHeatmap();updateHeatSide();
   }));
+}
+function roadRecordHtml(r,index=0){
+  const key=roadTypeKey(r);
+  const typeLabel=escapeRoadHtml(roadTypeLabel(r));
+  const status=r.analysis_status||'待確認';
+  const statusClass=status==='排除'?'exclude':'';
+  const source=escapeRoadHtml(r.source_url||roadDataMeta.source_url||'#');
+  return `<div class="current-event">
+    <div class="current-event-top">
+      <strong>${escapeRoadHtml(r.location)}</strong>
+      <span class="etype ${key}">${typeLabel}</span>
+    </div>
+    <small>${escapeRoadHtml(r.start_date)} ～ ${escapeRoadHtml(r.end_date)}</small>
+    <span class="analysis-tag ${statusClass}">後續分析：${escapeRoadHtml(status)}</span>
+    <small>${escapeRoadHtml(r.analysis_note||'尚未完成工程性質查核。')}</small>
+    <a class="heat-source-link" href="${source}" target="_blank" rel="noopener noreferrer">查看公開資料來源 ↗</a>
+  </div>`;
+}
+function roadListAccordion(records){
+  if(!records.length)return '<div class="heat-loading">這個篩選條件下沒有案件。</div>';
+  return `<details class="road-list-accordion">
+    <summary>查看是哪些路段</summary>
+    <div class="road-list-accordion-body">${records.map((r,i)=>roadRecordHtml(r,i)).join('')}</div>
+  </details>`;
 }
 function updateHeatSide(){
   const title=document.getElementById('heat-side-title'),read=document.getElementById('heat-side-read'),stateBox=document.getElementById('heat-data-state'),list=document.getElementById('heat-case-list');
   const mAll=document.getElementById('heat-metric-all'),mRoad=document.getElementById('heat-metric-paving'),mGen=document.getElementById('heat-metric-utility'),mJudge=document.getElementById('heat-metric-restoration');
-  if(roadHeatmapState.selected==='city'){
-    const all=Object.values(roadCurrentDataset.districts).flatMap(d=>d.events);const road=all.filter(e=>e.type==='road').length;const gen=all.filter(e=>e.type==='general').length;
-    title.textContent='桃園全市';read.textContent='目前道路施工快照｜截至 2026.09.13';stateBox.innerHTML='<strong>這一張只回答「目前哪裡在施工」。</strong><br>目前已核對到的公開事件集中在桃園、中壢、平鎮、八德、龍潭、大溪、蘆竹等區；不同案件性質仍需逐筆拆分。';
-    mAll.textContent=all.length+' 筆已核對';mRoad.textContent=road+' 筆';mGen.textContent=gen+' 筆';mJudge.textContent='現況分布';
-    list.innerHTML=`<div class="current-event"><div class="current-event-top"><strong>怎麼讀這張圖？</strong></div><small>黃 → 橘 → 紅 → 紫代表目前已核對到的施工事件由少到多；目前沒有核對到施工中事件的行政區不上色。不上色不等於該區完全沒有任何工程，只代表目前這份公開事件快照沒有列到。</small></div>`;return;
+  const lAll=document.getElementById('heat-label-all'),lRoad=document.getElementById('heat-label-paving'),lGen=document.getElementById('heat-label-utility'),lJudge=document.getElementById('heat-label-restoration');
+  if(!title||!read||!stateBox||!list)return;
+
+  if(!roadDataReady){
+    read.textContent=roadDataError?'資料載入失敗':'正在載入道路施工資料…';
+    stateBox.innerHTML=roadDataError
+      ? `<strong>roadworks.json 無法載入。</strong><br>${escapeRoadHtml(roadDataError)}<br>請用 Vercel Preview 或本機 HTTP server 開啟；直接雙擊 index.html 可能會被瀏覽器阻擋 JSON 讀取。`
+      : '<strong>資料讀取中。</strong><br>行政區總數與案件清單會由同一份道路施工資料自動計算。';
+    list.innerHTML='<div class="heat-loading">等待資料檔…</div>';
+    return;
   }
-  const d=roadCurrentDataset.districts[roadHeatmapState.selected];const events=filteredEvents(d);const roads=d.events.filter(e=>e.type==='road').length;const gens=d.events.filter(e=>e.type==='general').length;
-  title.textContent=d.name;read.textContent=(roadHeatmapState.type==='all'?'全部施工':roadHeatmapState.type==='road'?'道路工程通報':'一般挖掘／管線')+'｜目前快照';stateBox.innerHTML=`<strong>${d.note}</strong>`;
-  mAll.textContent=d.events.length+' 筆已核對';mRoad.textContent=roads+' 筆';mGen.textContent=gens+' 筆';mJudge.textContent=events.length?'施工中':'尚未核對到';
-  list.innerHTML=events.length?events.map(e=>`<div class="current-event"><div class="current-event-top"><strong>${e.road}</strong><span class="etype">${e.type==='road'?'道路工程':'一般案件'}</span></div><small>${e.period}</small></div>`).join(''):`<div class="current-event"><strong>目前沒有列出施工中代表案</strong><small>這只代表目前已核對的公開事件樣本中沒有，不等於該區完全沒有施工。</small></div>`;
+
+  const snapshot=(roadDataMeta.snapshot_date||'2026-09-13').replaceAll('-','/');
+  const covered=Object.values(roadSixMonthCounts).filter(n=>n>0).length;
+
+  if(roadHeatmapState.selected==='city'){
+    const shown=filteredRoadRecords('city');
+    const tc=roadTypeCounts(roadRecords);
+    title.textContent='桃園全市';
+    read.textContent=`${snapshot} 施工中快照｜${roadSixMonthTotal} 筆`;
+    stateBox.innerHTML=`<strong>共 ${roadSixMonthTotal} 筆，分布在 ${covered} 個行政區。</strong><br>官方分類：一般案件 ${tc.general} 筆、道路工程通報 ${tc.road} 筆、搶修案件 ${tc.emergency} 筆。這只是公告分類，不代表道路工程通報就是鋪路，也不代表與選舉有關。`;
+    lAll.textContent='總筆數';lRoad.textContent='有紀錄行政區';lGen.textContent='資料快照';lJudge.textContent='目前顯示';
+    mAll.textContent=roadSixMonthTotal+' 筆';mRoad.textContent=covered+' / 13 區';mGen.textContent=snapshot;mJudge.textContent=shown.length+' 筆';
+    const sorted=roadDistrictArray().map(d=>({name:d.name,n:roadSixMonthCounts[d.id]||0})).sort((a,b)=>b.n-a.n);
+    list.innerHTML='<div class="heat-empty-state">各行政區的件數已經標在左側地圖上。<br>請點一個行政區，再查看這區有哪些施工路段。</div>';
+  }else{
+    const id=roadHeatmapState.selected;
+    const name=roadDistrictDefinitions[id]?.name||'';
+    const all=roadDistrictRecords(id);
+    const shown=filteredRoadRecords(id);
+    const tc=roadTypeCounts(all);
+    title.textContent=name;
+    read.textContent=`${snapshot} 施工中快照｜${all.length} 筆`;
+    stateBox.innerHTML=`<strong>${name}共有 ${all.length} 筆施工中事件。</strong><br>其中官方分類：一般案件 ${tc.general} 筆、道路工程通報 ${tc.road} 筆、搶修 ${tc.emergency} 筆。下方目前顯示 ${shown.length} / ${all.length} 筆。分類名稱不等於工程性質，也不能直接判斷是否與選舉有關。`;
+    lAll.textContent='該區總數';lRoad.textContent='道路工程通報';lGen.textContent='一般案件';lJudge.textContent='目前顯示';
+    mAll.textContent=all.length+' 筆';mRoad.textContent=tc.road+' 筆';mGen.textContent=tc.general+' 筆';mJudge.textContent=shown.length+' / '+all.length;
+    list.innerHTML=roadListAccordion(shown);
+  }
+
+  const legend=document.getElementById('heat-legend');
+  if(legend){
+    const zero=roadDistrictArray().filter(d=>(roadSixMonthCounts[d.id]||0)===0).map(d=>d.name);
+    legend.lastElementChild?.remove?.();
+    if(zero.length){
+      const span=document.createElement('span');
+      span.textContent=`｜本次快照 0 筆：${zero.join('、')}`;
+      legend.appendChild(span);
+    }
+  }
+}
+async function loadRoadworksData(){
+  if(roadDataReady){renderRoadHeatmap();updateHeatSide();return;}
+  roadDataError='';updateHeatSide();
+  try{
+    let payload=window.__ROADWORKS_PREVIEW__||null;
+    if(!payload){
+      const res=await fetch('./roadworks.json',{cache:'no-store'});
+      if(!res.ok)throw new Error(`HTTP ${res.status}`);
+      payload=await res.json();
+    }
+    if(!payload||!Array.isArray(payload.records))throw new Error('資料格式不正確');
+    roadRecords=payload.records;
+    roadDataMeta=payload.meta||{};
+    recalcRoadStats();hydrateRoadMeta();
+    roadDataReady=true;
+    renderRoadHeatmap();updateHeatSide();
+  }catch(err){
+    roadDataError=err?.message||String(err);
+    roadDataReady=false;updateHeatSide();
+    console.error('roadworks data load failed',err);
+  }
 }
 function initRoadHeatmap(){
   const mount=document.getElementById('heat-spots');if(!mount)return;
-  document.querySelectorAll('[data-heat-type] .heat-chip').forEach(btn=>btn.addEventListener('click',()=>{
-    document.querySelectorAll('[data-heat-type] .heat-chip').forEach(x=>x.classList.toggle('is-active',x===btn));
-    roadHeatmapState.type=btn.dataset.heatTypeValue;
-    trackEvent('road_map_filter_change',{
-      investigation_id:INVESTIGATION_ID,
-      page_route:'road-paving',
-      filter_type:roadHeatmapState.type,
-      filter_label:btn.textContent.trim(),
-      selected_district:roadHeatmapState.selected
+  document.querySelectorAll('[data-heat-type] .heat-chip').forEach(btn=>{
+    if(btn.dataset.bound==='true')return;
+    btn.dataset.bound='true';
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('[data-heat-type] .heat-chip').forEach(x=>x.classList.toggle('is-active',x===btn));
+      roadHeatmapState.type=btn.dataset.heatTypeValue;
+      trackEvent('road_map_filter_change',{
+        investigation_id:INVESTIGATION_ID,page_route:'road-paving',
+        filter_type:roadHeatmapState.type,filter_label:btn.textContent.trim(),
+        selected_district:roadHeatmapState.selected
+      });
+      renderRoadHeatmap();updateHeatSide();
     });
-    renderRoadHeatmap();
-    updateHeatSide();
-  }));
-  roadHeatmapState.selected='city';renderRoadHeatmap();updateHeatSide();
+  });
+  roadHeatmapState.selected='city';
+  loadRoadworksData();
 }
 
 
