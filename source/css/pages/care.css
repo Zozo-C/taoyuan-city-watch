@@ -1,0 +1,62 @@
+/* D｜社會安全網與全齡照顧：route-scoped reader structure only.
+   Data, scoring and source content remain in js/pages/care.js. */
+body[data-route="care"] .d-track-map{
+  margin-top:22px;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+body[data-route="care"] .d-track-map > a,
+body[data-route="care"] .d-track-cross{
+  min-width:0;
+  border:1px solid #D8E2E9;
+  border-radius:16px;
+  background:#F8FAFB;
+  padding:16px;
+}
+body[data-route="care"] .d-track-map > a{
+  display:grid;
+  gap:4px;
+  transition:transform .16s ease,border-color .16s ease,background .16s ease;
+}
+body[data-route="care"] .d-track-map > a:hover{
+  transform:translateY(-1px);
+  border-color:#AFC0CC;
+  background:#FFFFFF;
+}
+body[data-route="care"] .d-track-map span{
+  color:#C85A82;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.04em;
+}
+body[data-route="care"] .d-track-map strong{
+  color:#17364D;
+  font-size:16px;
+  line-height:1.4;
+}
+body[data-route="care"] .d-track-map small{
+  color:#667B8B;
+  font-size:13px;
+  line-height:1.6;
+}
+body[data-route="care"] .d-track-cross{
+  grid-column:1/-1;
+  display:flex;
+  align-items:baseline;
+  gap:12px;
+  background:#EEF4F8;
+}
+body[data-route="care"] .d-track-cross strong{white-space:nowrap}
+@media(max-width:640px){
+  body[data-route="care"] .d-track-map{grid-template-columns:1fr;gap:8px;margin-top:16px}
+  body[data-route="care"] .d-track-map > a,
+  body[data-route="care"] .d-track-cross{padding:12px 14px;border-radius:13px}
+  body[data-route="care"] .d-track-map > a{grid-template-columns:64px 1fr;align-items:baseline;column-gap:8px;row-gap:2px}
+  body[data-route="care"] .d-track-map > a span{grid-column:1}
+  body[data-route="care"] .d-track-map > a strong{grid-column:2;font-size:15px}
+  body[data-route="care"] .d-track-map > a small{grid-column:2;font-size:12.5px}
+  body[data-route="care"] .d-track-cross{display:grid;gap:2px}
+  body[data-route="care"] .d-track-cross strong{white-space:normal;font-size:14px}
+  body[data-route="care"] .d-track-cross small{font-size:12.5px}
+}
