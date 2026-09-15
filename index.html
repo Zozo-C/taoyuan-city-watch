@@ -3357,8 +3357,7 @@ body[data-route="care"] .d-track-map{
   grid-template-columns:repeat(3,minmax(0,1fr));
   gap:12px;
 }
-body[data-route="care"] .d-track-map > a,
-body[data-route="care"] .d-track-cross{
+body[data-route="care"] .d-track-map > a{
   min-width:0;
   border:1px solid #D8E2E9;
   border-radius:16px;
@@ -3391,25 +3390,75 @@ body[data-route="care"] .d-track-map small{
   font-size:13px;
   line-height:1.6;
 }
-body[data-route="care"] .d-track-cross{
-  grid-column:1/-1;
-  display:flex;
-  align-items:baseline;
-  gap:12px;
-  background:#EEF4F8;
-}
-body[data-route="care"] .d-track-cross strong{white-space:nowrap}
 @media(max-width:640px){
   body[data-route="care"] .d-track-map{grid-template-columns:1fr;gap:8px;margin-top:16px}
-  body[data-route="care"] .d-track-map > a,
-  body[data-route="care"] .d-track-cross{padding:12px 14px;border-radius:13px}
-  body[data-route="care"] .d-track-map > a{grid-template-columns:64px 1fr;align-items:baseline;column-gap:8px;row-gap:2px}
+  body[data-route="care"] .d-track-map > a{padding:12px 14px;border-radius:13px;grid-template-columns:64px 1fr;align-items:baseline;column-gap:8px;row-gap:2px}
   body[data-route="care"] .d-track-map > a span{grid-column:1}
   body[data-route="care"] .d-track-map > a strong{grid-column:2;font-size:15px}
   body[data-route="care"] .d-track-map > a small{grid-column:2;font-size:12.5px}
-  body[data-route="care"] .d-track-cross{display:grid;gap:2px}
-  body[data-route="care"] .d-track-cross strong{white-space:normal;font-size:14px}
-  body[data-route="care"] .d-track-cross small{font-size:12.5px}
+
+  /* Mobile: use a stable two-line timeline layout — line 1 for time label,
+     line 2 for the explanation sentence, with the key number on the right and vertically centered.
+     Similar compact fact cards should follow this rule. */
+  body[data-route="care"] .d-timeline-grid{gap:8px}
+  body[data-route="care"] .d-time-card{
+    padding:12px 14px;
+    border-radius:14px;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:start;
+    column-gap:12px;
+    row-gap:6px;
+  }
+  body[data-route="care"] .d-time-card small{grid-column:1;grid-row:1;white-space:nowrap;font-size:13px;min-width:0}
+  body[data-route="care"] .d-time-card strong{grid-column:2;grid-row:1 / span 2;align-self:center;justify-self:end;margin:0;font-size:18px;line-height:1.2;white-space:nowrap}
+  body[data-route="care"] .d-time-card p{grid-column:1;grid-row:2;margin:0;font-size:13.5px;line-height:1.45;min-width:0}
+
+
+  /* Mobile: prevent chart headline metrics from being squeezed into a narrow right column. */
+  body[data-route="care"] .k-chart-head{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:10px;
+  }
+  body[data-route="care"] .k-chart-head > div + div{
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+    flex-wrap:wrap;
+    text-align:left;
+    min-width:0;
+  }
+  body[data-route="care"] .k-chart-head > div + div br{display:none}
+  body[data-route="care"] .k-chart-head .k-big-num{
+    white-space:nowrap;
+    font-size:28px;
+    line-height:1.1;
+  }
+  body[data-route="care"] .k-chart-head > div + div small{
+    white-space:nowrap;
+  }
+
+  /* Mobile: turn the four “A ≠ B” cards into compact comparison rows. */
+  body[data-route="care"] .d-reading-grid{gap:8px}
+  body[data-route="care"] .d-reading{
+    padding:12px 14px;
+    border-radius:14px;
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);
+    align-items:center;
+    column-gap:7px;
+    row-gap:4px;
+  }
+  body[data-route="care"] .d-reading .k-kicker{grid-column:1;margin:0;font-size:13px}
+  body[data-route="care"] .d-reading h3{margin:0;font-size:14px;line-height:1.4}
+  body[data-route="care"] .d-reading h3:first-of-type{grid-column:2}
+  body[data-route="care"] .d-reading .neq{grid-column:3;margin:0;font-size:16px;line-height:1}
+  body[data-route="care"] .d-reading h3:nth-of-type(2){grid-column:4}
+  body[data-route="care"] .d-reading p{grid-column:2/-1;margin:1px 0 0;font-size:12.5px;line-height:1.45}
+
+  /* Do not force manual title breaks on small screens; let the browser use the full row. */
+  body[data-route="care"] .k-side-title br{display:none}
 }
 
 </style>
@@ -5503,12 +5552,12 @@ const life = [
     ]
   },
   {
-    no:'4-02', title:'兒少保護', q:'孩子已經被通報可能受虐，政府真的接得住嗎？',
-    a:'桃園有完整的兒保、托育監管與安置機制，也有實際裁罰與安置案例；但歷史上曾被監察院正式認定兒保機制失靈，近年也仍出現處理時效與風險評估爭議，因此不能只看「有通報、有訪視」就判定安全網有效。',
-    facts:['2012–2015：9歲女童遭通報8次仍持續受虐','2016｜鄭文燦：監察院正式糾正桃園家防中心','2025｜張善政：保母案通報至裁處近2個月，引發時效爭議'],
+    no:'4-02', title:'早期療育', q:'孩子疑似發展遲緩，能不能及早被發現、評估、開始療育？',
+    a:'過去確實有明顯瓶頸。審計指出，3歲以下疑似遲緩兒童的早期通報率未及5成，部分聯合評估曾需等待數月甚至一年。張任內成立婦幼衛生所後，已看到分流與轉診速度改善的早期結果，但全市仍有待排需求。',
+    facts:['112年度審計：3歲以下通報率未及5成','2025/4｜張善政：婦幼衛生所營運','至2026/2｜張善政：綠色通道141人，平均等待18天'],
     rows:[
-      ['跨任期歷史教訓','9歲女童案橫跨吳志揚末期與鄭文燦初期；監察院認定篩案、訪視、風險評估、處遇、追蹤與跨單位聯繫都有重大缺失。'],
-      ['2022–2026｜張善政','2023｜張善政 托嬰中心案有調閱420小時影像、裁罰與限制任職等實際處置；但2025｜張善政保母案與2026｜張善政脆弱家庭案都顯示「處理速度與風險評估品質」仍需檢驗。']
+      ['2014–2022｜鄭文燦','既有早療通報、發展中心與醫療聯評體系持續運作，但等待與及早發現仍是結構問題。'],
+      ['2022–2026｜張善政','婦幼發展局＋婦幼衛生所是清楚的新制度；綠色通道已出現平均18天的初步結果，但這只代表該分流管道，不等於全市所有早療等待都降到18天。']
     ]
   },
   {
@@ -5521,12 +5570,12 @@ const life = [
     ]
   },
   {
-    no:'4-04', title:'早期療育', q:'孩子疑似發展遲緩，能不能及早被發現、評估、開始療育？',
-    a:'過去確實有明顯瓶頸。審計指出，3歲以下疑似遲緩兒童的早期通報率未及5成，部分聯合評估曾需等待數月甚至一年。張任內成立婦幼衛生所後，已看到分流與轉診速度改善的早期結果，但全市仍有待排需求。',
-    facts:['112年度審計：3歲以下通報率未及5成','2025/4｜張善政：婦幼衛生所營運','至2026/2｜張善政：綠色通道141人，平均等待18天'],
+    no:'4-04', title:'兒少保護', q:'孩子已經被通報可能受虐，政府真的接得住嗎？',
+    a:'桃園有完整的兒保、托育監管與安置機制，也有實際裁罰與安置案例；但歷史上曾被監察院正式認定兒保機制失靈，近年也仍出現處理時效與風險評估爭議，因此不能只看「有通報、有訪視」就判定安全網有效。',
+    facts:['2012–2015：9歲女童遭通報8次仍持續受虐','2016｜鄭文燦：監察院正式糾正桃園家防中心','2025｜張善政：保母案通報至裁處近2個月，引發時效爭議'],
     rows:[
-      ['2014–2022｜鄭文燦','既有早療通報、發展中心與醫療聯評體系持續運作，但等待與及早發現仍是結構問題。'],
-      ['2022–2026｜張善政','婦幼發展局＋婦幼衛生所是清楚的新制度；綠色通道已出現平均18天的初步結果，但這只代表該分流管道，不等於全市所有早療等待都降到18天。']
+      ['跨任期歷史教訓','9歲女童案橫跨吳志揚末期與鄭文燦初期；監察院認定篩案、訪視、風險評估、處遇、追蹤與跨單位聯繫都有重大缺失。'],
+      ['2022–2026｜張善政','2023｜張善政 托嬰中心案有調閱420小時影像、裁罰與限制任職等實際處置；但2025｜張善政保母案與2026｜張善政脆弱家庭案都顯示「處理速度與風險評估品質」仍需檢驗。']
     ]
   },
   {
@@ -5547,6 +5596,7 @@ const life = [
       ['目前限制','托育有完整區域資料；兒保、早療與長照缺少一致的行政區實際成果，因此公平性只評到證據支持的程度。']
     ]
   }
+
 ];
 
 const district = [
@@ -5601,7 +5651,7 @@ return `<div class="k-page">
 <section class="k-section white d-section" id="d-life"><div class="k-wrap">
 <div class="k-section-head">
 <div><div class="k-side-no">01｜先問我的生活</div><div class="k-side-title">平常需要照顧，<br>或真的出事時，政府接得住嗎？</div><div class="k-side-note">六個問題涵蓋不同生命階段與不同類型的照顧風險。</div></div>
-<div><h2 class="k-main-title">「全齡照顧」要同時檢驗日常服務是否方便取得服務與危機保護有效性；只看據點數，會漏掉安全網最重要的那一半。</h2></div>
+<div><h2 class="k-main-title">「全齡照顧」要同時檢驗日常服務是否方便取得，以及危機發生時保護是否有效；只看據點數，會漏掉安全網最重要的那一半。</h2></div>
 </div>
 <div class="d-life-grid">
 ${life.map(x=>`<div class="d-life-card"><div class="k-kicker">${x.no}｜${x.title}</div><div class="q">${x.q}</div><div class="a">${x.a}</div><div class="d-facts">${x.facts.map(f=>`<div class="d-fact">${f}</div>`).join('')}</div><div class="d-attrib">${x.rows.map(r=>`<div class="d-attrib-row"><strong>${r[0]}</strong><span>${r[1]}</span></div>`).join('')}</div></div>`).join('')}
@@ -5610,7 +5660,6 @@ ${life.map(x=>`<div class="d-life-card"><div class="k-kicker">${x.no}｜${x.titl
 <a href="#care/d-childcare"><span>主線 A</span><strong>家庭與婦幼支持</strong><small>托育、生育育兒、早療</small></a>
 <a href="#care/d-early"><span>主線 B</span><strong>危機與社會安全網</strong><small>脆弱家庭、提早介入、兒少保護</small></a>
 <a href="#care/d-longcare"><span>主線 C</span><strong>高齡與長照</strong><small>長照服務、獨居與長者保護</small></a>
-<div class="d-track-cross"><strong>橫向檢查｜區域公平</strong><small>總量增加，不代表每個行政區與生活圈都同樣拿得到。</small></div>
 </div>
 </div></section>
 
@@ -5661,8 +5710,8 @@ ${life.map(x=>`<div class="d-life-card"><div class="k-kicker">${x.no}｜${x.titl
 
 <section class="k-section white d-section" id="d-family-support"><div class="k-wrap">
 <div class="k-section-head">
-<div><div class="k-side-no">03｜主線 A・家庭與婦幼支持｜生育育兒</div><div class="k-side-title">除了托育名額，<br>家庭日常有沒有真的少一點負擔？</div></div>
-<div><h2 class="k-main-title">桃園的家庭支持不是從某一任才開始：鄭文燦任內先建立現金補助與托育加碼基底，張善政任內則明顯增加臨托、孕產婦交通、弱勢托育差額與產後到宅等「生活型服務」。</h2></div>
+<div><div class="k-side-no">03｜主線 A・家庭與婦幼支持｜生活支持＋早療</div><div class="k-side-title">除了托育名額，<br>家庭日常與孩子發展有沒有被接住？</div></div>
+<div><h2 class="k-main-title">家庭與婦幼支持不只看補助和托育：一邊是家長在懷孕、產後與育兒日常有沒有實際支援，另一邊是孩子出現發展疑慮時，能不能及早被發現、評估並進入療育。</h2></div>
 </div>
 
 <div class="k-highlight"><strong>這不是第七個市民問題。</strong>它是在補完整前面的「托育好不好找」：有小孩後的負擔不只有固定托育，還包括臨時沒人顧、產檢交通、產後支援，以及不同家庭付不付得起服務。</div>
@@ -5682,6 +5731,15 @@ ${life.map(x=>`<div class="d-life-card"><div class="k-kicker">${x.no}｜${x.titl
 <div class="d-case"><div class="k-kicker">到宅坐月子｜2026</div><div class="big">120–200小時</div><p>針對不利處境與多胞胎家庭，提供產婦照顧、新生兒育兒指導、簡易家事與月子餐製作。</p></div>
 </div>
 
+
+<div class="k-chart-card">
+<div class="k-chart-head"><div><div class="k-kicker">早療｜家庭與婦幼支持的另一塊</div><strong>孩子疑似發展遲緩時，重點不是只有「有沒有早療中心」，而是能不能及早進入評估與療育</strong></div><div><span class="k-big-num">平均18天</span><br><small class="muted">至2026/2｜綠色通道個案</small></div></div>
+<div class="d-case-grid">
+<div class="d-case"><div class="k-kicker">過去的真正瓶頸</div><h3 class="h3">黃金期通報不足＋聯合評估等待過久</h3><p>112年度審計指出，疑似發展遲緩兒童在3歲以下黃金期的通報率未及5成，部分聯合評估等待時間過長；當時甚至有醫院待排可達數月到1年。</p><p class="muted">因此早療要看「及早發現、等多久、能不能開始療育」，不能只數服務據點。</p></div>
+<div class="d-case"><div class="k-kicker">2025–2026｜張善政任內的新分流結果</div><h3 class="h3">婦幼衛生所開始把一部分需求從醫院長隊伍中分流出來</h3><p>至2026/2，綠色通道已轉介141名幼童，官方公布該批個案平均等待18天。</p><p class="muted">同一時間全市聯合評估仍有314人待排，因此18天只代表這個分流管道，不等於全市所有孩子都只等18天。</p></div>
+</div>
+<div class="k-highlight">這比單看「成立婦幼衛生所」更有意義：新制度已出現可測量的服務結果，但目前仍是局部管道的成果，不提前宣稱全市早療等待已解決。</div>
+</div>
 <div class="d-audit">
 <small>任期交界要保守歸因</small>
 <strong>生育津貼「第一胎3萬、第二胎4萬、第三胎以上5萬」自2022/12/25起適用，日期正好落在市長交接時點。</strong>
@@ -5691,10 +5749,10 @@ ${life.map(x=>`<div class="d-life-card"><div class="k-kicker">${x.no}｜${x.titl
 <div class="k-footnote"><strong>這些數字能告訴我們什麼：</strong>補助金額、據點數與搭乘人次可以證明「政府提供了什麼」以及「有沒有人使用」；但不能直接證明生育率因此提高，也不能單靠使用量判定所有家庭的育兒壓力都已下降。</div>
 </div></section>
 
-<section class="k-section white d-section" id="d-early"><div class="k-wrap">
+<section class="k-section beige d-section" id="d-early"><div class="k-wrap">
 <div class="k-section-head">
-<div><div class="k-side-no">04｜主線 B・危機與社會安全網｜提早介入</div><div class="k-side-title">不要等到真的出事，<br>能不能更早把家庭和孩子接住？</div></div>
-<div><h2 class="k-main-title">安全網不是等到出事才開始：一條是家庭風險惡化前先提供支持，另一條是孩子疑似發展遲緩時及早評估與療育；兩者都在檢驗政府能不能「早一點接住」。</h2></div>
+<div><div class="k-side-no">04｜主線 B・危機與社會安全網｜提早介入</div><div class="k-side-title">不要等到真的出事，<br>能不能更早把家庭接住？</div></div>
+<div><h2 class="k-main-title">危機安全網的第一關不是安置，而是能不能在家庭風險惡化前看見問題、提供課後照顧、關懷與資源連結，避免事情一路走到更嚴重的保護案件。</h2></div>
 </div>
 
 <div class="d-case-grid">
@@ -5705,26 +5763,16 @@ ${life.map(x=>`<div class="d-life-card"><div class="k-kicker">${x.no}｜${x.titl
 <div class="arrow">新屋 9.09% → 63.64%</div>
 <p class="muted">審計要求改善後，到2025｜張善政 6月新屋課後臨托涵蓋率明顯提高。這是「既有制度被發現有洞 → 本任期補洞」的乾淨案例。</p>
 </div>
-
 <div class="d-case">
-<div class="k-kicker">早療｜過去的真正瓶頸</div>
-<h3 class="h3">不是只有「有沒有早療中心」，而是孩子能不能及早進去</h3>
-<p>112年度審計指出，疑似發展遲緩兒童在3歲以下黃金期的通報率未及5成，部分聯合評估等待時間過長；當時甚至有醫院待排可達數月到1年。</p>
-<p class="muted">這些等待與及早發現問題，才是評估早療政策是否有效時真正需要追蹤的重點。</p>
+<div class="k-kicker">怎麼判斷「提早介入」有沒有作用？</div>
+<h3 class="h3">不能只數據點，要看原本接不到的地方有沒有真的補上</h3>
+<p>守護家庭小衛星的價值，是讓家庭在危機變嚴重以前，就有課後照顧、關懷與資源連結。新屋涵蓋率改善可以證明特定地區的服務缺口有被補強。</p>
+<p class="muted">但目前沒有一致的全市結果資料可以直接證明所有脆弱家庭的風險都因此下降，所以不把「據點變多」直接寫成「危機已減少」。</p>
 </div>
-</div>
-
-<div class="k-chart-card">
-<div class="k-chart-head"><div><div class="k-kicker">2025–2026｜張善政任內的新服務結果</div><strong>婦幼衛生所開始把一部分早療需求從醫院長隊伍中分流出來</strong></div><div><span class="k-big-num">141人</span><br><small class="muted">至2026/2｜張善政透過綠色通道轉介聯評</small></div></div>
-<div class="d-case-grid">
-<div class="d-case"><div class="k-kicker">綠色通道個案</div><div class="big">平均18天</div><p>官方公布這批轉介幼童的平均等待天數。</p></div>
-<div class="d-case"><div class="k-kicker">但全市仍有需求</div><div class="big">314人待排</div><p>同一時間全市聯合評估仍有待排人數，因此不能把18天寫成所有孩子的平均等待。</p></div>
-</div>
-<div class="k-highlight">這是比「成立婦幼衛生所」更有意義的判讀：新制度已出現可測量的服務結果，但目前仍是局部管道的成果，不提前宣稱全市早療塞車已解決。</div>
 </div>
 </div></section>
 
-<section class="k-section beige d-section" id="d-protection"><div class="k-wrap">
+<section class="k-section white d-section" id="d-protection"><div class="k-wrap">
 <div class="k-section-head">
 <div><div class="k-side-no">05｜主線 B・危機與社會安全網｜兒少保護</div><div class="k-side-title">「有通報」之後，<br>孩子真的安全了嗎？</div></div>
 <div><h2 class="k-main-title">兒保不能用據點數來評。真正要看的是：通報有沒有被正確辨識、風險有沒有評估對、該安置時有沒有及時介入，之後有沒有追蹤到底。</h2></div>
@@ -5754,7 +5802,7 @@ ${life.map(x=>`<div class="d-life-card"><div class="k-kicker">${x.no}｜${x.titl
 </div>
 </div></section>
 
-<section class="k-section white d-section" id="d-longcare"><div class="k-wrap">
+<section class="k-section beige d-section" id="d-longcare"><div class="k-wrap">
 <div class="k-section-head">
 <div><div class="k-side-no">06｜主線 C・高齡與長照</div><div class="k-side-title">服務網有長大，<br>保護網也一樣可靠嗎？</div></div>
 <div><h2 class="k-main-title">長照據點與服務涵蓋率長期有明顯進步，但「有很多據點」和「失能、獨居或受虐長者都能被妥善保護」仍要分開。</h2></div>
@@ -5784,7 +5832,7 @@ ${[['190','190','20.25%','2017｜鄭文燦'],['430','140','32.26%','2018｜鄭�
 </div>
 </div></section>
 
-<section class="k-section beige d-section" id="d-control"><div class="k-wrap">
+<section class="k-section white d-section" id="d-control"><div class="k-wrap">
 <div class="k-section-head">
 <div><div class="k-side-no">07｜政府能控制多少</div><div class="k-side-title">照顧或保護沒有接住，<br>能直接算市長責任嗎？</div></div>
 <div><h2 class="k-main-title">地方政府對公托布建、托育監管、兒保風險評估、家庭服務、地方早療整合與長照據點都有直接責任；但中央制度、醫療量能與全國人力市場仍會影響結果。</h2></div>
@@ -5796,7 +5844,7 @@ ${[['190','190','20.25%','2017｜鄭文燦'],['430','140','32.26%','2018｜鄭�
 </div>
 </div></section>
 
-<section class="k-section white d-section" id="d-period"><div class="k-wrap">
+<section class="k-section beige d-section" id="d-period"><div class="k-wrap">
 <div class="k-section-head">
 <div><div class="k-side-no">08｜四個時期角色</div><div class="k-side-title">誰建立、誰規模化，<br>又有哪些安全網問題沒有被解決？</div></div>
 <div><h2 class="k-main-title">這裡不只列「做了什麼」，也把同一任期留下的限制放進來。</h2></div>
@@ -5813,7 +5861,7 @@ ${[['190','190','20.25%','2017｜鄭文燦'],['430','140','32.26%','2018｜鄭�
 </div>
 </div></section>
 
-<section class="k-section beige d-section" id="d-reading"><div class="k-wrap">
+<section class="k-section white d-section" id="d-reading"><div class="k-wrap">
 <div class="k-section-head">
 <div><div class="k-side-no">09｜怎麼讀照顧數字</div><div class="k-side-title">服務變多，<br>為什麼還不能直接說安全網變好？</div></div>
 <div><h2 class="k-main-title">照顧政策最容易把「有制度、有據點、有訪視」當成最終結果，這一頁刻意把它們拆開。</h2></div>
@@ -5827,7 +5875,7 @@ ${[['190','190','20.25%','2017｜鄭文燦'],['430','140','32.26%','2018｜鄭�
 </div>
 </div></section>
 
-<section class="k-section white d-section" id="d-score"><div class="k-wrap">
+<section class="k-section beige d-section" id="d-score"><div class="k-wrap">
 <div class="k-section-head">
 <div><div class="k-side-no">10｜政府表現</div><div class="k-side-title">把「有做事」和<br>「真的接住人」分開之後呢？</div></div>
 <div><h2 class="k-main-title">托育與早療有清楚進展，但把兒少保護、托育安全與早療及時性一起納入後，張善政第一任的「實際成果」不宜再給到4分。</h2></div>
