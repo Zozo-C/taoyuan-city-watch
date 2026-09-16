@@ -33,9 +33,9 @@ return `<div class="k-page">
 
 <section class="k-top"><div class="k-wrap"><div class="k-hero"><div class="k-hero-grid">
 <div><div class="k-kicker">🛡️ 第 6 類｜治安與詐騙</div><h1 class="k-title">桃園這幾年，真的變得比較不安全嗎？</h1>
-<p class="k-subtitle">先把「巷口會不會被偷、街上有沒有暴力犯罪」和「手機裡會不會被騙走一生積蓄」拆開。因為今天的治安問題，已經跟十年前長得很不一樣。</p>
-<div class="f-range"><span>2010–2014｜吳志揚</span><span>2014–2022｜鄭文燦</span><span>2022–2026｜張善政</span></div></div>
-<div class="k-answer"><small>這一頁目前看到的核心答案</small><strong>傳統治安長期有改善：竊盜與暴力犯罪都比十多年前低很多；但詐騙已經成為新的主要財產安全風險。張善政任內打詐查緝、警銀攔阻與科技治理都有可辨識增量，2025｜張善政 下半年可直接比較的詐騙件數與財損也下降，但這不是地方政府單獨造成的結果。</strong><div class="k-answer-meta">最重要的資料限制｜2024｜張善政  9 月刑案統計制度改革，2024｜張善政 總刑案數不可直接與過去比較</div></div>
+<p class="k-subtitle">先把「巷口會不會被偷、街上有沒有暴力犯罪」和「手機裡會不會被騙走一生積蓄」拆開。因為今天的治安問題，已經跟十年前長得很不一樣。</p></div>
+<div class="k-answer"><small>這一頁目前看到的核心答案</small><ul class="k-answer-core-list"><li>鄭文燦八年間，竊盜與暴力犯罪明顯下降，第二任也開始導入科技警政。</li><li>但詐騙風險同期上升，因此不能只看傳統犯罪下降就說整體財產安全改善。</li><li>張善政任內加強打詐與科技警政，部分詐騙指標已有改善；但中央政策與統計制度變更影響很大。</li></ul>
+<div class="k-answer-meta">2024 刑案統計制度改變，總刑案數不可直接與過去比較</div></div>
 </div></div>
 
 <div class="k-stat-grid">
@@ -82,7 +82,7 @@ return `<div class="k-page">
 <div class="f-scam"><small>2025｜張善政  9 月</small><strong>1,644 件</strong><p>財損約 7.70 億元</p></div>
 <div class="f-scam"><small>2025｜張善政  11 月</small><strong>1,406 件</strong><p>財損約 5.90 億元</p></div>
 </div>
-<div class="k-highlight">用同一套新統計方式來看，2025｜張善政 7→11 月受理件數約下降 25%，財損約下降 52%。這可以算「桃園的實際變化有改善」，但必須拆開看各方貢獻：中央打詐法制、警政署、金融機構、數位平台與桃園警方都在其中。</div>
+<div class="k-highlight compact-note"><ul class="compact-note-list"><li>同一套新統計方式下，2025｜張善政 7→11 月：受理件數約降 25%、財損約降 52%。</li><li>這是桃園實際改善，但貢獻來自中央法制、警政署、金融機構、數位平台與桃園警方共同作用。</li></ul></div>
 </div></section>
 
 <section class="k-section beige f-section" id="f-control"><div class="k-wrap">
@@ -153,6 +153,6 @@ return `<div class="k-page">
 <a href="https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=1560937" target="_blank" rel="noopener noreferrer">桃園市政府｜智慧警政深化<small>戰情中心、人力、預算與既有巡防系統擴充。</small></a>
 <a href="https://www.cib.npa.gov.tw/ch/app/news/view?id=1887&module=news&serno=ec05985f-e77c-4906-835a-50416dd85dae" target="_blank" rel="noopener noreferrer">內政部警政署刑事警察局｜國家打詐制度<small>2024｜張善政 打詐新法、打詐儀錶板與中央跨部會制度，供成果怎麼算。</small></a>
 </div></details>
-<div class="k-footnote"><strong>資料怎麼看：</strong>2024｜張善政  9 月起部分刑案由「1 案 1 發生數」改為「1 被害人 1 發生數」；因此網站不把 2024｜張善政 全般刑案件數與過去年份直接算增減率。詐騙則把 2014–2023 舊序列與 2024｜張善政  8 月後打詐儀錶板新序列分開呈現。</div>
+<div class="k-footnote compact-note"><strong>資料怎麼看</strong><ul class="compact-note-list"><li>2024｜張善政 9 月起部分刑案改為「1 被害人 1 發生數」，不能與過去年份直接算增減率。</li><li>詐騙則把 2014–2023 舊序列與 2024｜張善政 8 月後打詐儀錶板新序列分開。</li></ul></div>
 </div></section>
 </div>`}

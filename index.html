@@ -3282,6 +3282,88 @@ body[data-route="road-paving"] .paving-data-card span b{color:#496377;font-weigh
 
 
 </style>
+<style data-source="css/mobile-core-answer.css">
+/* Shared mobile reading pattern for the 13 research pages.
+   Desktop keeps the original paragraph; mobile converts the same text into compact bullets. */
+.k-answer-mobile-list{display:none}
+@media(max-width:640px){
+  .k-answer > strong[data-mobile-bullets="ready"]{display:none}
+  .k-answer-mobile-list{
+    display:grid;
+    gap:9px;
+    margin:14px 0 0;
+    padding:0;
+    list-style:none;
+  }
+  .k-answer-mobile-list li{
+    position:relative;
+    margin:0;
+    padding-left:18px;
+    color:#17364D;
+    font-size:16px;
+    line-height:1.65;
+    font-weight:780;
+  }
+  .k-answer-mobile-list li::before{
+    content:"";
+    position:absolute;
+    left:1px;
+    top:.72em;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#C85A82;
+  }
+  .k-answer .k-answer-meta{margin-top:14px}
+}
+
+</style>
+<style data-source="css/core-answer-list.css">
+/* Shared core-answer list for the 13 research categories.
+   Each page now presents exactly three reader-first conclusions.
+   The first conclusion uses the Zheng Wen-tsan era as the main historical baseline;
+   later bullets keep outcome limits and the Chang San-cheng-era continuation visible. */
+.k-answer-core-list{
+  display:grid;
+  gap:12px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.k-answer-core-list li{
+  position:relative;
+  margin:0;
+  padding-left:20px;
+  color:#17364D;
+  font-size:21px;
+  line-height:1.55;
+  font-weight:800;
+}
+.k-answer-core-list li::before{
+  content:"";
+  position:absolute;
+  left:1px;
+  top:.72em;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#C85A82;
+}
+@media(max-width:640px){
+  .k-answer-core-list{gap:9px}
+  .k-answer-core-list li{
+    padding-left:18px;
+    font-size:16px;
+    line-height:1.65;
+    font-weight:780;
+  }
+  .k-answer-core-list li::before{
+    width:6px;
+    height:6px;
+  }
+}
+
+</style>
 <style data-source="css/pages/home.css">
 /* home: route-scoped overrides only.
    v25 refactor baseline: intentionally empty so rendered output stays identical to v24.
@@ -3310,6 +3392,77 @@ body[data-route="road-paving"] .paving-data-card span b{color:#496377;font-weigh
 /* dashboard: route-scoped overrides only.
    v25 refactor baseline: intentionally empty so rendered output stays identical to v24.
    New visual changes for this route should be added here instead of editing legacy.css. */
+
+/* v41: compact term summary cards. Keep the two classification dimensions visually separate. */
+body[data-route="dashboard"] .term-grid-compact{gap:14px}
+body[data-route="dashboard"] .term-card-compact{padding:22px 22px 18px}
+body[data-route="dashboard"] .term-name-compact{margin-bottom:8px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+body[data-route="dashboard"] .term-name-compact .term-core-count{margin-left:0;font-size:15px}
+body[data-route="dashboard"] .term-total-note{
+  margin:0 0 16px;color:#6E7F8C;font-size:12px;line-height:1.65
+}
+body[data-route="dashboard"] .term-total-note strong{color:#40596D;font-weight:900}
+body[data-route="dashboard"] .term-breakdown{
+  border-top:1px solid #E6EDF2;border-bottom:1px solid #E6EDF2;padding:6px 0
+}
+body[data-route="dashboard"] .term-breakdown-row{
+  display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start;padding:8px 0
+}
+body[data-route="dashboard"] .term-breakdown-label{
+  color:#788A98;font-size:12px;font-weight:900;line-height:1.55
+}
+body[data-route="dashboard"] .term-breakdown-values{
+  display:flex;gap:7px 14px;flex-wrap:wrap;color:#40596D;font-size:12px;line-height:1.55
+}
+body[data-route="dashboard"] .term-breakdown-values span{white-space:nowrap}
+body[data-route="dashboard"] .term-breakdown-values span+span::before{
+  content:"·";color:#9AA9B4;margin-right:14px
+}
+body[data-route="dashboard"] .term-breakdown-values strong{
+  color:#263E52;font-size:14px;font-weight:950;margin-left:3px
+}
+body[data-route="dashboard"] .term-other-row{
+  display:flex;justify-content:space-between;gap:12px;align-items:center;padding-top:14px
+}
+body[data-route="dashboard"] .term-other-row>div{min-width:0}
+body[data-route="dashboard"] .term-other-row strong{
+  display:block;color:#40596D;font-size:13px;font-weight:900;margin-bottom:2px
+}
+body[data-route="dashboard"] .term-other-row span:not(.term-other-count){
+  display:block;color:#82909B;font-size:11px;line-height:1.55
+}
+body[data-route="dashboard"] .term-other-count{
+  flex:0 0 auto;color:#48677F;font-size:20px;font-weight:950
+}
+@media(max-width:900px){
+  body[data-route="dashboard"] .term-card-compact{padding:20px 20px 16px}
+  body[data-route="dashboard"] .term-period{margin-bottom:5px}
+  body[data-route="dashboard"] .term-name-compact{font-size:22px;margin-bottom:6px}
+  body[data-route="dashboard"] .term-total-note{margin-bottom:12px}
+}
+@media(max-width:520px){
+  body[data-route="dashboard"] .term-card-compact{padding:18px 18px 15px;border-radius:20px}
+  body[data-route="dashboard"] .term-breakdown-row{grid-template-columns:38px 1fr;gap:8px;padding:7px 0}
+  body[data-route="dashboard"] .term-breakdown-values{gap:4px 10px;font-size:11.5px}
+  body[data-route="dashboard"] .term-breakdown-values span+span::before{margin-right:10px}
+  body[data-route="dashboard"] .term-breakdown-values strong{font-size:13px}
+  body[data-route="dashboard"] .term-other-row{padding-top:12px}
+  body[data-route="dashboard"] .term-other-row strong{font-size:12.5px}
+  body[data-route="dashboard"] .term-other-row span:not(.term-other-count){font-size:10.5px}
+}
+
+
+/* v43: update note, clickable term cards, and clearer section spacing. */
+body[data-route="dashboard"] .dashboard-update-note{display:flex;align-items:flex-start;gap:10px;margin:14px 0 22px;padding:12px 14px;border:1px solid #DCE7EE;border-radius:14px;background:#F6F9FB;color:#647887;font-size:12px;line-height:1.65}
+body[data-route="dashboard"] .dashboard-update-note strong{flex:0 0 auto;color:#40596D;font-weight:950}
+body[data-route="dashboard"] .term-card-jump{width:100%;text-align:left;font:inherit;color:inherit;appearance:none;-webkit-appearance:none;cursor:pointer;position:relative}
+body[data-route="dashboard"] .term-card-jump:hover{transform:translateY(-1px);box-shadow:0 12px 30px rgba(38,62,82,.08)}
+body[data-route="dashboard"] .term-card-jump:focus-visible{outline:3px solid rgba(207,86,126,.28);outline-offset:3px}
+body[data-route="dashboard"] .term-card-jump-hint{display:block;margin-top:12px;color:#C9587D;font-size:11px;font-weight:900;text-align:right}
+body[data-route="dashboard"] .dash-mobile-static-section.dash-mobile-accordion-matrix{margin-top:34px}
+body[data-route="dashboard"] .audit-group{scroll-margin-top:88px}
+@media(max-width:900px){body[data-route="dashboard"] .dashboard-update-note{margin:12px 0 18px}body[data-route="dashboard"] .dash-mobile-static-section.dash-mobile-accordion-matrix{margin-top:30px}}
+@media(max-width:520px){body[data-route="dashboard"] .dashboard-update-note{display:block;padding:11px 12px;margin:10px 0 16px;font-size:11px}body[data-route="dashboard"] .dashboard-update-note strong{display:block;margin-bottom:2px}body[data-route="dashboard"] .term-card-jump-hint{margin-top:10px;font-size:10.5px}body[data-route="dashboard"] .dash-mobile-static-section.dash-mobile-accordion-matrix{margin-top:28px}}
 
 </style>
 <style data-source="css/pages/investigations.css">
@@ -3461,6 +3614,26 @@ body[data-route="care"] .d-track-map small{
   body[data-route="care"] .k-side-title br{display:none}
 }
 
+
+/* D｜三任快速看 */
+body[data-route="care"] #d-term-quick .d-quick-takeaway{
+  margin-top:22px;padding:18px 20px;border:1px solid #CFDBE4;border-radius:16px;
+  background:#F8FBFD;color:#3F5668;line-height:1.8;
+}
+body[data-route="care"] #d-term-quick .d-quick-takeaway strong{color:#233746}
+body[data-route="care"] #d-term-quick .d-deep-bridge{
+  margin-top:26px;padding:22px 24px;border-radius:18px;background:#233746;color:#F2F6F8;
+}
+body[data-route="care"] #d-term-quick .d-deep-bridge h3{margin:0 0 8px;font-size:20px;color:#fff}
+body[data-route="care"] #d-term-quick .d-deep-bridge p{margin:0;color:#D7E1E8;line-height:1.75}
+body[data-route="care"] #d-term-quick .d-deep-bridge a{display:inline-block;margin-top:12px;color:#fff;font-weight:900;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:640px){
+  body[data-route="care"] #d-term-quick .d-quick-takeaway{margin-top:14px;padding:14px 15px;line-height:1.65}
+  body[data-route="care"] #d-term-quick .d-deep-bridge{margin-top:16px;padding:16px;border-radius:15px}
+  body[data-route="care"] #d-term-quick .d-deep-bridge h3{font-size:17px}
+  body[data-route="care"] #d-term-quick .d-term-grid{gap:10px}
+}
+
 </style>
 <style data-source="css/pages/transport.css">
 /* transport: route-scoped overrides only.
@@ -3514,6 +3687,65 @@ body[data-route="care"] .d-track-map small{
 /* government: route-scoped overrides only.
    v25 refactor baseline: intentionally empty so rendered output stays identical to v24.
    New visual changes for this route should be added here instead of editing legacy.css. */
+
+</style>
+<style data-source="css/mobile-reading-compact.css">
+/* Shared mobile reading rules for the 13 research categories. */
+.compact-note-list{
+  margin:8px 0 0;
+  padding-left:1.2em;
+  display:grid;
+  gap:6px;
+}
+.compact-note-list li{
+  margin:0;
+  line-height:1.65;
+}
+.compact-note-list li::marker{color:#C85A82}
+.compact-note-list strong{color:inherit}
+
+@media(max-width:640px){
+  /* Dense explanatory boxes: bullets scan faster than one long paragraph. */
+  .compact-note-list{margin-top:6px;gap:5px;padding-left:1.08em}
+  .compact-note-list li{font-size:13.5px;line-height:1.55}
+
+  /* “A ≠ B” reading cards: match D — keep the comparison on one row when it fits. */
+  :is(.urb-read,.pub-read,.eco-read,.d-reading,.f-read,.fin-read,.h-read,.env-read,.j-reading,.lab-read,.gov-read){
+    padding:12px 14px !important;
+    border-radius:14px !important;
+    display:grid !important;
+    grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr) !important;
+    align-items:center !important;
+    column-gap:7px !important;
+    row-gap:4px !important;
+  }
+  :is(.urb-read,.pub-read,.eco-read,.d-reading,.f-read,.fin-read,.h-read,.env-read,.j-reading,.lab-read,.gov-read) .k-kicker{
+    grid-column:1 !important;
+    margin:0 !important;
+    font-size:13px !important;
+  }
+  :is(.urb-read,.pub-read,.eco-read,.d-reading,.f-read,.fin-read,.h-read,.env-read,.j-reading,.lab-read,.gov-read) h3{
+    margin:0 !important;
+    font-size:14px !important;
+    line-height:1.4 !important;
+    min-width:0;
+  }
+  :is(.urb-read,.pub-read,.eco-read,.d-reading,.f-read,.fin-read,.h-read,.env-read,.j-reading,.lab-read,.gov-read) h3:first-of-type{grid-column:2 !important}
+  :is(.urb-read,.pub-read,.eco-read,.d-reading,.f-read,.fin-read,.h-read,.env-read,.j-reading,.lab-read,.gov-read) .neq{
+    grid-column:3 !important;
+    margin:0 !important;
+    font-size:16px !important;
+    line-height:1 !important;
+    align-self:center;
+  }
+  :is(.urb-read,.pub-read,.eco-read,.d-reading,.f-read,.fin-read,.h-read,.env-read,.j-reading,.lab-read,.gov-read) h3:nth-of-type(2){grid-column:4 !important}
+  :is(.urb-read,.pub-read,.eco-read,.d-reading,.f-read,.fin-read,.h-read,.env-read,.j-reading,.lab-read,.gov-read) p{
+    grid-column:2/-1 !important;
+    margin:1px 0 0 !important;
+    font-size:12.5px !important;
+    line-height:1.45 !important;
+  }
+}
 
 </style>
 
@@ -4470,12 +4702,10 @@ return `<div class="k-page">
 <div class="k-kicker">🚌 第 5 類｜交通與移動</div>
 <h1 class="k-title">桃園這幾年，移動有變得更好嗎？</h1>
 <p class="k-subtitle">先不要看政府蓋了多少、宣布多少。回到一個普通市民真正會問的問題：我每天出門，有沒有比較不塞、比較好停、比較安全，也更容易不用開車？</p>
-<div class="e-range">長期觀察：2014–2026　｜　2014–2022｜鄭文燦　｜　2022–2026｜張善政</div>
 </div>
 <div class="k-answer">
 <small>這一頁目前看到的核心答案</small>
-<strong>不能說交通停滯。桃園的交通選項持續增加，部分道路安全與治理效率也確實改善；但對塞車、停車、公車可靠度與步行環境，目前缺乏足夠一致、能代表全市的長期結果資料，因此不能宣稱多數市民已明顯有感改善。</strong>
-<div class="k-answer-meta">長期觀察 2014–2026｜2014–2022｜鄭文燦｜2022–2026｜張善政</div>
+<ul class="k-answer-core-list"><li>鄭文燦八年間是桃園交通建設快速擴張期。YouBike、機場捷運與捷運綠線等公共運輸陸續投入或推進。</li><li>交通建設增加，不等於塞車、停車、公車可靠度與步行環境都改善。</li><li>張善政任內較多是既有工程續建與治理改善，如智慧號誌、通學安全與智慧停車；目前仍不足以證明整體移動體驗明顯變順。</li></ul>
 </div>
 </div></div>
 
@@ -4550,7 +4780,7 @@ ${[
 <text x="${x[0]}" y="118" text-anchor="middle" font-size="16" font-weight="800" fill="#1F2A35">${x[1]}</text>
 <text x="${x[0]}" y="192" text-anchor="middle" font-size="14" fill="#667583">${x[2]}</text>`).join('')}
 </svg>
-<div class="k-highlight">一個可以提出、但不能直接當結論的解釋假說｜2014–2022｜鄭文燦以新增運具、軌道與大型工程為主；2022–2026｜張善政則較多是號誌、路口、安全與停車優化。這種施政重點差異可能影響市民對「城市發展」的感受，但目前沒有代表性調查驗證，因此本頁不把這個假說當成市民體感結論。</div>
+<div class="k-highlight compact-note"><strong>一個可提出、但不能直接當結論的假說</strong><ul class="compact-note-list"><li>2014–2022｜鄭文燦：新增運具、軌道與大型工程較多。</li><li>2022–2026｜張善政：號誌、路口、安全與停車優化較多。</li><li>這可能影響「城市發展」體感，但目前沒有代表性調查驗證。</li></ul></div>
 </div>
 
 <div class="k-chart-card">
@@ -4803,8 +5033,8 @@ return `<div class="k-page">
 <p class="k-subtitle">先把「一般家庭買不買得起」和「政府有沒有增加住宅支持」分開看。兩者可能同時往不同方向走。</p>
 </div>
 <div class="k-answer"><small>這一頁目前看到的核心答案</small>
-<strong>購屋負擔比 2022｜鄭文燦 更重，但桃園目前仍是六都相對最可負擔；另一方面，社宅與弱勢住宅支持持續推進，只是大量新供給仍在規劃、設計、發包或施工，不能提前算成已入住成果。</strong>
-<div class="k-answer-meta">最新購屋負擔：2026｜張善政 第1季　｜　社宅工程統計：截至 2026/6/30｜張善政</div>
+<ul class="k-answer-core-list"><li>鄭文燦第一任建立較完整的市級社宅體系，第二任讓第一批社宅大量完工；2022 年底已有 3,407 戶可使用。</li><li>但社宅增加不等於房價負擔改善；鄭2後段房價所得比開始上升。</li><li>張善政任內承接部分社宅完工並推進新案，但 2026 年購屋負擔仍高於 2022 年，跨任期案件仍有 6,826 戶未完工。</li></ul>
+<div class="k-answer-meta">最新購屋負擔｜2026 Q1　｜　社宅工程｜截至 2026/6/30</div>
 </div>
 </div></div>
 
@@ -4914,8 +5144,8 @@ ${[
 ['既有案件 → 張善政任內政策重構','屬既有案件的政策重構，不算全新起案；約 70 戶',8,'70']
 ].map(x=>`<div class="k-pipe-row"><div><div class="k-pipe-title">${x[0]}</div><div class="k-pipe-note">${x[1]}</div></div><div><div class="k-pipe-track"><div class="k-pipe-fill" style="width:${x[2]}%"></div></div><span class="badge" style="margin-top:8px">${x[2]===100?'已完工':'尚未完工'}</span></div><div class="k-pipe-count">${x[3]}<small> 戶</small></div></div>`).join('')}
 </div>
-<div class="k-footnote"><strong>2014｜吳志揚 前不是「零」。</strong>目前至少可確認：A20 393 戶的社宅政策脈絡可追溯到 2013｜吳志揚任桃園縣長期間；中運段 634 戶則可確認 2013｜吳志揚已有都市開發脈絡，但目前不足以證明當時就已明確指定為社宅。<br><br><strong>土地／開發源頭 ≠ 社宅政策源頭 ≠ 正式社宅專案源頭。</strong></div>
-<div class="k-highlight"><strong>跨任期案件追蹤量：2022｜鄭文燦交接後有可確認進度的案件共 7,793 戶。</strong>其中 967 戶已在張任內走到完工，6,826 戶仍未完工。<strong>因此 6,826 戶的統計方式，是「7,793 戶跨任期追蹤集合中的未完工部分」，不是桃園全市所有未完工社宅的總量。</strong>這個數字描述的是「交接後又往下一個從提出到完成的過程推進的案件量」，不是張善政任內新建 7,793 戶，也不是政績占比。</div>
+<div class="k-footnote compact-note"><strong>2014｜吳志揚前不是「零」</strong><ul class="compact-note-list"><li>A20 393 戶的社宅政策脈絡可追溯到 2013｜吳志揚。</li><li>中運段 634 戶可確認 2013 已有都市開發脈絡，但不足以證明當時已指定為社宅。</li><li><strong>土地／開發源頭 ≠ 社宅政策源頭 ≠ 正式社宅專案源頭。</strong></li></ul></div>
+<div class="k-highlight compact-note"><strong>跨任期社宅 7,793 戶怎麼讀</strong><ul class="compact-note-list"><li>2022｜鄭文燦交接後，可確認持續推進的案件共 7,793 戶。</li><li>其中 967 戶已在張任內完工，6,826 戶仍未完工。</li><li>6,826 戶是這組跨任期案件的未完工部分，不是桃園全市所有未完工社宅。</li><li>7,793 戶也不是張善政任內新建戶數或政績占比。</li></ul></div>
 </div></section>
 
 <section class="k-section beige" id="k-period"><div class="k-wrap">
@@ -5080,17 +5310,11 @@ return `<div class="k-page">
 <div class="k-kicker">🏥 第 10 類｜醫療與健康</div>
 <h1 class="k-title">桃園能不能讓市民更早發現疾病；真的生病時，又接得住？</h1>
 <p class="k-subtitle">這一頁不只看醫院與病床，也把癌症篩檢、疫苗、孕前／孕產婦照護等「生病以前」的公共衛生重新放回同一條 12 年時間線。</p>
-<div class="j-range">
-<span>2010–2014｜吳志揚</span>
-<span>2014–2018｜鄭文燦 1.0</span>
-<span>2018–2022｜鄭文燦 2.0</span>
-<span>2022–2026｜張善政 1.0</span>
-</div>
 </div>
 <div class="k-answer">
 <small>這一頁目前看到的核心答案</small>
-<strong>2014 年後，桃園的預防健康服務明顯擴張：鄭文燦八年間，四癌社區篩檢、HPV 疫苗、孕前／孕期補助、慢性病與高風險孕產婦照護逐步形成服務網；張善政任內再增加擴大肺癌篩檢與一般孕產婦追蹤。另一端，醫事人力雖持續增加，但病床、急診與區域醫療落差仍是明顯缺口，大型新增醫療量能至今仍未完全落地。</strong>
-<div class="k-answer-meta">最後更新｜2026.09.15　｜　醫療人力完整年度比較至 2024　｜　預防醫學與重大醫院進度補至 2026/9</div>
+<ul class="k-answer-core-list"><li>鄭文燦八年間，癌篩、HPV、孕前孕期補助、慢性病與高風險孕產婦照護逐步形成預防健康網。</li><li>但預防服務增加，不代表後端醫療量能同步補足；病床、急診與區域差距仍是主要缺口。</li><li>張善政任內擴大肺癌篩檢與孕產婦照護，也推進多個醫院方案；但新增大型醫療量能多數仍未真正開業。</li></ul>
+<div class="k-answer-meta">最後更新｜2026.09.15　｜　醫療人力比較至 2024　｜　預防醫學與重大醫院進度補至 2026/9</div>
 </div>
 </div></div>
 
@@ -5613,6 +5837,7 @@ const district = [
 return `<div class="k-page">
 <div class="k-subnav"><div class="inner">
 <a href="#care">快速結論</a>
+<a href="#care/d-term-quick">三任快速看</a>
 <a href="#care/d-life">市民六問</a>
 <a href="#care/d-childcare">家庭婦幼</a>
 <a href="#care/d-early">安全網</a>
@@ -5631,12 +5856,11 @@ return `<div class="k-page">
 <div class="k-kicker">👨‍👩‍👧 第 4 類｜社會安全網與全齡照顧</div>
 <h1 class="k-title">當生活需要有人接手，桃園接得住嗎？</h1>
 <p class="k-subtitle">這一頁不把所有「照顧」混在一起，而分成三條線看：<strong>家庭與婦幼支持</strong>、<strong>危機與社會安全網</strong>、<strong>高齡與長照</strong>；最後再用區域公平檢查，資源是不是只有部分生活圈拿得到。</p>
-<div class="d-range"><span>2010–2014｜吳志揚</span><span>2014–2022｜鄭文燦</span><span>2022–2026｜張善政</span></div>
 </div>
 <div class="k-answer">
 <small>這一頁目前看到的核心答案</small>
-<strong>桃園的照顧網絡確實比十多年前密得多，托育、家庭支持與長照都有明顯擴張；張善政任內除了托育與早療分流，也新增好孕專車、定點臨托等更貼近日常情境的婦幼服務。但「服務更多」和「安全網在最危急時真的有效」必須分開看：兒少保護曾有被監察院認定的制度失靈，近年托育安全、處理時效與早療等待也仍有官方監督機關指出的缺口。</strong>
-<div class="k-answer-meta">最後更新｜2026.09.15　｜　因此 這一類不只數據點與名額，也檢查：通報後有沒有正確評估、該保護時有沒有及時介入，以及服務是否真的到得了需要的人。</div>
+<ul class="k-answer-core-list"><li>桃園照顧網絡的主要基底，是在鄭文燦八年間建立與擴張。鄭1建立補助、公托、親子館與家庭支持，鄭2再擴大托育、早療與長照。</li><li>今天看到的托育、家庭支持與長照，是多年累積的結果；但服務變多，不等於每個家庭都用得到。</li><li>張善政任內新增好孕專車、定點臨托等生活型服務，但兒保、托育安全、處理時效與早療等待仍有缺口。</li></ul>
+<div class="k-answer-meta">最後更新｜2026.09.15　｜　不只看據點與名額，也看服務是否真的到得了需要的人。</div>
 </div>
 </div></div>
 
@@ -5645,6 +5869,76 @@ return `<div class="k-page">
 <div class="k-stat"><small>托育資源覆蓋率</small><strong>27.98 → 38.29%</strong><span class="k-side-note">2022｜鄭文燦 → 2024｜可直接比較的</span></div>
 <div class="k-stat"><small>早療分流初步結果</small><strong>平均18天</strong><span class="k-side-note">至2026/2｜綠色通道個案</span></div>
 <div class="k-stat"><small>安全網最大限制</small><strong>執行品質</strong><span class="k-side-note">有制度，不等於每次都及時接住</span></div>
+</div>
+</div></section>
+
+<section class="k-section beige d-section" id="d-term-quick"><div class="k-wrap">
+<div class="k-section-head">
+<div>
+<div class="k-side-no">先看｜三任快速看</div>
+<div class="k-side-title">先用 30 秒看懂：<br>三任各自把照顧政策推到哪裡？</div>
+<div class="k-side-note">只想先知道誰建立、誰擴大、誰新增生活型服務，可以先看這裡；後面再用六問檢查實際效果。</div>
+</div>
+<div>
+<h2 class="k-main-title">先分清「建立制度」、「擴大服務」與「危機時是否真的接得住」；政策項目多，不等於安全網就一定有效。</h2>
+<div class="k-highlight d-quick-read-note"><strong>怎麼讀：</strong>這裡只整理本頁已查核的代表性政策演進；中央制度在地方落地會標成「地方執行／擴大」，不直接算成市長從零創設。</div>
+</div>
+</div>
+
+<div class="k-period-card-grid d-term-grid">
+<div class="k-period-card">
+<h3>鄭文燦第一任</h3>
+<div class="muted">2014–2018｜建立家庭支持與提早介入基底</div>
+<div class="role">本任新推動</div>
+<ul>
+<li><strong>三讚福利</strong><br><span class="muted">2015：生育津貼、3歲以下育兒津貼等家庭經濟支持。</span></li>
+<li><strong>守護家庭小衛星</strong><br><span class="muted">2017 起建立脆弱家庭的社區支持據點。</span></li>
+</ul>
+<div class="role">延續／擴大／地方落地</div>
+<ul>
+<li>公共托育與家庭支持據點持續布建</li>
+<li>2018 準公共托育上路後，桃園增加地方加碼</li>
+<li>長照 2.0 中央制度在桃園擴大地方服務觸及</li>
+</ul>
+</div>
+
+<div class="k-period-card">
+<h3>鄭文燦第二任</h3>
+<div class="muted">2018–2022｜把既有托育、家庭支持與長照網絡做大</div>
+<div class="role">主要擴大</div>
+<ul>
+<li><strong>公共托育增至 40 處</strong><br><span class="muted">2022 卸任前：20處公托＋20處公共托育家園。</span></li>
+<li><strong>守護家庭小衛星增至 55 處</strong></li>
+<li><strong>長照據點持續擴張</strong><br><span class="muted">2021：367處據點暨巷弄長照站。</span></li>
+<li>友善托育地方加碼持續辦理</li>
+</ul>
+</div>
+
+<div class="k-period-card">
+<h3>張善政第一任</h3>
+<div class="muted">2022–2026＊｜在既有網絡上增加更多生活型婦幼服務</div>
+<div class="role">本任新推動</div>
+<ul>
+<li><strong>婦幼發展局</strong>、<strong>好孕專車</strong>、<strong>定點臨托</strong></li>
+<li><strong>婦幼衛生所／早療綠色通道</strong></li>
+<li>2026 新增特定家庭<strong>到宅坐月子</strong>與<strong>兒童安全座椅計程車</strong></li>
+</ul>
+<div class="role">延續／擴大</div>
+<ul>
+<li><strong>公共托育增至 61 處</strong></li>
+<li>友善托育補助 2.0</li>
+<li>守護家庭小衛星持續擴點，並補部分地區服務缺口</li>
+<li>社區照顧關懷據點／巷弄長照站增至 427+ 處</li>
+</ul>
+</div>
+</div>
+
+<div class="d-quick-takeaway"><strong>30 秒看懂：</strong>鄭1先建立家庭補助、托育與脆弱家庭支持的基底；鄭2主要把托育、家庭支持與長照網絡規模化；張1則在既有網絡上增加好孕專車、臨托、婦幼衛生所等更貼近日常情境的服務。<strong>但兒少保護是否有效，不能用服務項目或據點數直接推論，仍要另外看風險評估、介入速度與實際保護結果。</strong></div>
+<div class="k-footnote">＊張善政第一任尚未結束。三任快速看只整理代表性政策，不以項目數量直接評判任期好壞。</div>
+<div class="d-deep-bridge">
+<h3>想知道這些服務真的有沒有接住人？下面開始看六個問題。</h3>
+<p>快速總覽先回答「誰做了什麼」；接下來再看托育、早療、脆弱家庭、兒少保護、長照與區域公平的實際結果。</p>
+<a href="#care/d-life">從市民六問開始 ↓</a>
 </div>
 </div></section>
 
@@ -5967,7 +6261,7 @@ ${[['190','190','20.25%','2017｜鄭文燦'],['430','140','32.26%','2018｜鄭�
 </div>
 </details>
 
-<div class="k-footnote"><strong>資料怎麼看：</strong>家庭補助、托育供給、婦幼生活服務、兒少保護、早療與長照是不同類型的結果。補助金額或搭乘人次能證明服務存在與使用，不能直接替代生育率、家庭負擔、安全與品質；個案則只用來驗證制度如何運作，不從少數事件推論整體兒虐率或社工失職率。</div>
+<div class="k-footnote compact-note"><strong>資料怎麼看</strong><ul class="compact-note-list"><li>家庭補助、托育、婦幼服務、兒保、早療、長照是不同結果，不混成一個分數。</li><li>補助金額／搭乘人次可證明服務存在與使用，不直接等於生育率、家庭負擔、安全或品質改善。</li><li>個案只用來驗證制度運作，不從少數事件推論整體兒虐率或社工失職率。</li></ul></div>
 </div></section>
 </div>`}
 
@@ -6008,9 +6302,9 @@ return `<div class="k-page">
 
 <section class="k-top"><div class="k-wrap"><div class="k-hero"><div class="k-hero-grid">
 <div><div class="k-kicker">🛡️ 第 6 類｜治安與詐騙</div><h1 class="k-title">桃園這幾年，真的變得比較不安全嗎？</h1>
-<p class="k-subtitle">先把「巷口會不會被偷、街上有沒有暴力犯罪」和「手機裡會不會被騙走一生積蓄」拆開。因為今天的治安問題，已經跟十年前長得很不一樣。</p>
-<div class="f-range"><span>2010–2014｜吳志揚</span><span>2014–2022｜鄭文燦</span><span>2022–2026｜張善政</span></div></div>
-<div class="k-answer"><small>這一頁目前看到的核心答案</small><strong>傳統治安長期有改善：竊盜與暴力犯罪都比十多年前低很多；但詐騙已經成為新的主要財產安全風險。張善政任內打詐查緝、警銀攔阻與科技治理都有可辨識增量，2025｜張善政 下半年可直接比較的詐騙件數與財損也下降，但這不是地方政府單獨造成的結果。</strong><div class="k-answer-meta">最重要的資料限制｜2024｜張善政  9 月刑案統計制度改革，2024｜張善政 總刑案數不可直接與過去比較</div></div>
+<p class="k-subtitle">先把「巷口會不會被偷、街上有沒有暴力犯罪」和「手機裡會不會被騙走一生積蓄」拆開。因為今天的治安問題，已經跟十年前長得很不一樣。</p></div>
+<div class="k-answer"><small>這一頁目前看到的核心答案</small><ul class="k-answer-core-list"><li>鄭文燦八年間，竊盜與暴力犯罪明顯下降，第二任也開始導入科技警政。</li><li>但詐騙風險同期上升，因此不能只看傳統犯罪下降就說整體財產安全改善。</li><li>張善政任內加強打詐與科技警政，部分詐騙指標已有改善；但中央政策與統計制度變更影響很大。</li></ul>
+<div class="k-answer-meta">2024 刑案統計制度改變，總刑案數不可直接與過去比較</div></div>
 </div></div>
 
 <div class="k-stat-grid">
@@ -6057,7 +6351,7 @@ return `<div class="k-page">
 <div class="f-scam"><small>2025｜張善政  9 月</small><strong>1,644 件</strong><p>財損約 7.70 億元</p></div>
 <div class="f-scam"><small>2025｜張善政  11 月</small><strong>1,406 件</strong><p>財損約 5.90 億元</p></div>
 </div>
-<div class="k-highlight">用同一套新統計方式來看，2025｜張善政 7→11 月受理件數約下降 25%，財損約下降 52%。這可以算「桃園的實際變化有改善」，但必須拆開看各方貢獻：中央打詐法制、警政署、金融機構、數位平台與桃園警方都在其中。</div>
+<div class="k-highlight compact-note"><ul class="compact-note-list"><li>同一套新統計方式下，2025｜張善政 7→11 月：受理件數約降 25%、財損約降 52%。</li><li>這是桃園實際改善，但貢獻來自中央法制、警政署、金融機構、數位平台與桃園警方共同作用。</li></ul></div>
 </div></section>
 
 <section class="k-section beige f-section" id="f-control"><div class="k-wrap">
@@ -6128,7 +6422,7 @@ return `<div class="k-page">
 <a href="https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=1560937" target="_blank" rel="noopener noreferrer">桃園市政府｜智慧警政深化<small>戰情中心、人力、預算與既有巡防系統擴充。</small></a>
 <a href="https://www.cib.npa.gov.tw/ch/app/news/view?id=1887&module=news&serno=ec05985f-e77c-4906-835a-50416dd85dae" target="_blank" rel="noopener noreferrer">內政部警政署刑事警察局｜國家打詐制度<small>2024｜張善政 打詐新法、打詐儀錶板與中央跨部會制度，供成果怎麼算。</small></a>
 </div></details>
-<div class="k-footnote"><strong>資料怎麼看：</strong>2024｜張善政  9 月起部分刑案由「1 案 1 發生數」改為「1 被害人 1 發生數」；因此網站不把 2024｜張善政 全般刑案件數與過去年份直接算增減率。詐騙則把 2014–2023 舊序列與 2024｜張善政  8 月後打詐儀錶板新序列分開呈現。</div>
+<div class="k-footnote compact-note"><strong>資料怎麼看</strong><ul class="compact-note-list"><li>2024｜張善政 9 月起部分刑案改為「1 被害人 1 發生數」，不能與過去年份直接算增減率。</li><li>詐騙則把 2014–2023 舊序列與 2024｜張善政 8 月後打詐儀錶板新序列分開。</li></ul></div>
 </div></section>
 </div>`}
 
@@ -6211,12 +6505,11 @@ return `<div class="k-page">
 <div class="k-kicker">📚 第 8 類｜教育與學習</div>
 <h1 class="k-title">桃園孩子現在，是不是更容易在安全、穩定、有人支持的學校裡學習？</h1>
 <p class="k-subtitle">這一頁不先問教育預算有多少、蓋了幾間學校，而是從家長真正會碰到的事情開始：被欺負時有人處理嗎？老師留得住嗎？孩子情緒出問題時有人接嗎？家庭負擔有沒有真的下降？</p>
-<div class="h-range"><span>2010–2014｜吳志揚</span><span>2014–2022｜鄭文燦</span><span>2022–2026｜張善政</span></div>
 </div>
 <div class="k-answer">
 <small>這一頁目前看到的核心答案</small>
-<strong>桃園教育資源與家庭支持確實持續增加：輔導人力比十年前多、代理教師待遇改善、免費午餐與教科書直接減輕家庭支出，新興地區也持續補學校容量。但在家長最在意的「霸凌處理品質、教師實際流動率、孩子心理狀態是否變好」上，目前公開資料仍不足以證明已經全面改善。</strong>
-<div class="k-answer-meta">所以 這一類的判讀會刻意分開：制度與資源進步 ≠ 孩子每天在學校的感受已經全面變好</div>
+<ul class="k-answer-core-list"><li>鄭文燦八年間，專任輔導教師、三級輔導與新興地區校舍持續擴充。</li><li>但代理教師聘期、霸凌處理、教師流動與學生心理狀態，仍缺完整長期結果資料。</li><li>張善政任內補上代理教師全年聘期與年資提敘，也新增營養午餐、教科書等減負措施；但投入增加不等於校園感受全面改善。</li></ul>
+<div class="k-answer-meta">制度與資源進步 ≠ 學生每天的校園感受已改善</div>
 </div>
 </div></div>
 
@@ -6253,13 +6546,13 @@ ${qs.map(x=>`<div class="h-card"><div class="k-kicker">${x.no}｜${x.t}</div><di
 <div class="h-step"><small>04｜完成調查</small><strong>原則2個月</strong><p>必要時可延長2次，每次最多1個月。</p></div>
 <div class="h-step"><small>05｜終局處理</small><strong>15個工作日內</strong><p>防制委員會決議後，學校應作成終局實體處理。</p></div>
 </div>
-<div class="k-highlight">這套霸凌程序來自教育部全國《校園霸凌防制準則》，不是桃園市長的地方創新。兒少保護、性平或成人對學生不當對待另有不同法定通報與調查程序。桃園市府真正能被檢驗的是：學校有沒有依法通報、調查是否獨立、被害學生有沒有先被保護，以及主管機關是否對延誤或不當處理究責。</div>
+<div class="k-highlight compact-note"><ul class="compact-note-list"><li>霸凌程序來自教育部全國準則，不是桃園市長的地方創新。</li><li>兒保、性平、成人對學生不當對待有不同法定程序。</li><li>地方政府應被檢驗的是：有沒有依法通報、獨立調查、先保護學生、對延誤究責。</li></ul></div>
 </div>
 
-<div class="h-warning">
+<div class="h-warning compact-note">
 <small>目前資料限制</small>
 <strong>目前仍不足以用一個數字回答「桃園校園安全處理得好不好」。</strong>
-<p>桃園官方有霸凌被害人校安通報資料，但通報數受定義、辨識、通報意願與制度修正影響；成人對學生不當對待又屬不同程序。目前缺乏一套公開、穩定的「知悉→通報→受理→調查→處置→再發」長期市級序列，因此本頁不把通報件數直接當安全品質。</p>
+<ul class="compact-note-list"><li>霸凌通報數會受定義、辨識、通報意願與制度修正影響。</li><li>成人對學生不當對待又屬不同程序。</li><li>目前缺「知悉→通報→受理→調查→處置→再發」的穩定長期市級序列，因此不把通報件數直接當安全品質。</li></ul>
 </div>
 
 <div class="h-news">
@@ -6464,7 +6757,7 @@ ${qs.map(x=>`<div class="h-card"><div class="k-kicker">${x.no}｜${x.t}</div><di
 <a href="https://www.tycg.gov.tw/News_Content.aspx?n=97&s=1554029" target="_blank" rel="noopener noreferrer">桃園市教育局｜反霸凌專線與服務<small>0800-775-889、教育部1953，桃園專線24小時。</small></a>
 </div></details>
 
-<div class="k-footnote"><strong>資料限制：</strong>本頁不做「桃園霸凌率下降／上升」的長期圖，也不宣稱代理教師全年聘期已證明降低全市教師流動率。校園安全事件包含不同法律程序，通報數也受定義與通報意願影響；教師流動則缺少穩定公開的前後序列。沒有足夠結果資料的地方，只寫到制度、處理流程與可確認的直接成果。</div>
+<div class="k-footnote compact-note"><strong>資料限制</strong><ul class="compact-note-list"><li>不做「桃園霸凌率升降」長期圖：通報受定義、制度與意願影響。</li><li>不宣稱全年聘期已證明降低全市教師流動率：缺穩定前後序列。</li><li>結果資料不足時，只寫制度、流程與可確認的直接成果。</li></ul></div>
 </div></section>
 </div>`}
 
@@ -6546,12 +6839,11 @@ return `<div class="k-page">
 <div class="k-kicker">🌱 第 9 類｜環境與永續</div>
 <h1 class="k-title">桃園變成更大的工業城市後，生活環境有一起變好嗎？</h1>
 <p class="k-subtitle">這一頁不先看市府辦了多少環保活動，而是問：空氣有沒有比較乾淨？大雨時還會不會淹？垃圾處理得完嗎？工業污染管得住嗎？珍貴海岸有沒有真正被保護？</p>
-<div class="env-range"><span>2010–2014｜吳志揚</span><span>2014–2022｜鄭文燦</span><span>2022–2026｜張善政</span></div>
 </div>
 <div class="k-answer">
 <small>這一頁目前看到的核心答案</small>
-<strong>桃園環境不能說停滯。PM2.5長期明顯下降，是最清楚的城市環境結果之一；垃圾處理量能也在2024–2025｜張善政任內進入新的實際運轉階段，但核心設施多屬跨任期工程。海岸治理與淨零制度持續累積；工業污染與局部積淹水則仍反覆出現。比較準確的說法是：環境治理能力確實變強，但每一項結果的成果怎麼算程度不同。</strong>
-<div class="k-answer-meta">空品使用完整年度長期監測｜淹水事件不跨不同雨量硬比件數｜垃圾大型設施依規劃、簽約、完工、營運拆開看各任貢獻</div>
+<ul class="k-answer-core-list"><li>鄭文燦八年間，桃園環境治理制度逐步完整。海岸管理、生質能中心與空污治理都往前推進。</li><li>但 PM2.5 改善受中央、地方、產業與氣象共同影響；大型垃圾與防災工程也多跨任期。</li><li>張善政任內完成部分跨任期設施並推進淨零制度，但工業污染與局部積淹水仍反覆出現。</li></ul>
+<div class="k-answer-meta">空品看長期監測｜淹水不跨不同雨量硬比｜大型設施拆規劃、施工、營運</div>
 </div>
 </div></div>
 
@@ -6594,7 +6886,7 @@ ${qs.map(x=>`<div class="env-card"><div class="k-kicker">${x.no}｜${x.t}</div><
 <polyline points="130,75 290,130 450,155 610,205 735,192" fill="none" stroke="#2F4964" stroke-width="5"/>
 ${[['130','75','24.0','2014｜吳志揚'],['290','130','17.5','2018｜鄭文燦'],['450','155','15.1','2019｜鄭文燦'],['610','205','10.8','2022｜鄭文燦'],['735','192','11.7','2025｜張善政']].map(x=>`<circle cx="${x[0]}" cy="${x[1]}" r="8" fill="#FFFFFF" stroke="#2F4964" stroke-width="4"/><text x="${x[0]}" y="${+x[1]-18}" text-anchor="middle" font-size="18" font-weight="900">${x[2]}</text><text x="${x[0]}" y="270" text-anchor="middle" font-size="15" fill="#30485F">${x[3]}</text>`).join('')}
 </svg>
-<div class="k-highlight"><strong>這能不能算地方政府的成果？</strong>PM2.5下降是桃園實際發生的變化，不是任何一任市長可以整包領走的成果。中央燃料與車輛排放規範、全國空污政策、產業技術、跨區傳輸與氣象都會影響；地方政府可以算的是固定污染源、工地、柴油車、稽查與地方空品治理等可直接算入地方政府的貢獻。</div>
+<div class="k-highlight compact-note"><strong>PM2.5 下降怎麼算？</strong><ul class="compact-note-list"><li>下降是桃園實際變化，但不能由任何一任市長整包領走。</li><li>中央規範、全國政策、產業技術、跨區傳輸與氣象都會影響。</li><li>地方可算的貢獻是固定污染源、工地、柴油車、稽查與地方空品治理。</li></ul></div>
 </div>
 </div></section>
 
@@ -6609,11 +6901,7 @@ ${[['130','75','24.0','2014｜吳志揚'],['290','130','17.5','2018｜鄭文燦'
 <div class="env-case"><div class="k-kicker">2025｜張善政壓力測試</div><div class="big">15／34處</div><p>4月豪雨15處積淹水；10月颱風與東北季風共伴時34處，多集中沿海4區。</p><p class="muted">代表局部熱點與極端降雨風險仍存在。</p></div>
 </div>
 
-<div class="env-warning">
-<small>為什麼不畫2010–2026「淹水件數下降圖」？</small>
-<strong>因為那會把不同強度的雨拿同一把尺比較。</strong>
-<p>2017｜鄭文燦豪雨曾有84件積淹水災情，但不能因2025｜張善政某場只有15件就直接宣稱治水改善82%。較可靠的做法，是追同一淹水熱點在類似降雨條件下是否改善，或檢查滯洪、抽水、退水時間等工程結果。</p>
-</div>
+<div class="env-warning compact-note"><small>為什麼不畫2010–2026「淹水件數下降圖」？</small><strong>因為那會把不同強度的雨拿同一把尺比較。</strong><ul class="compact-note-list"><li>2017｜鄭文燦豪雨 84 件、2025｜張善政某場 15 件，不能直接算成治水改善 82%。</li><li>較可靠：追同一淹水熱點在類似降雨條件下是否改善。</li><li>或看滯洪、抽水、退水時間等工程結果。</li></ul></div>
 </div></section>
 
 <section class="k-section beige env-section" id="env-waste"><div class="k-wrap">
@@ -6636,7 +6924,7 @@ ${[['130','75','24.0','2014｜吳志揚'],['290','130','17.5','2018｜鄭文燦'
 <div class="env-case"><div class="k-kicker">熱處理設計能力</div><div class="big">21.9萬噸／年</div><p>生質能中心可燃性廢棄物熱處理設計量能。</p></div>
 <div class="env-case"><div class="k-kicker">廚餘厭氧處理</div><div class="big">4.9萬噸／年</div><p>廚餘與生質廢棄物可進一步轉為能源。</p></div>
 </div>
-<div class="k-highlight"><strong>這件事怎麼算：</strong>鄭文燦任內可算入政策方案、招商簽約與前期施工推進；張善政任內可算入接手延宕案後的後段工程／完成並開始營運，以及欣榮焚化廠整改完成後的實際處理能力。2025的營運結果發生在張任內，不代表生質能中心是張任從零興建。</div>
+<div class="k-highlight compact-note"><strong>生質能中心跨任期怎麼算</strong><ul class="compact-note-list"><li>鄭文燦任內：政策方案、招商簽約、前期施工。</li><li>張善政任內：接手延宕案、後段工程、完成與營運。</li><li>2025 營運結果發生在張任內，不等於張任從零興建。</li></ul></div>
 </div>
 </div></section>
 
@@ -6770,7 +7058,7 @@ ${[['130','75','24.0','2014｜吳志揚'],['290','130','17.5','2018｜鄭文燦'
 <a href="https://tydep.tycg.gov.tw/cp.aspx?n=20010" target="_blank" rel="noopener noreferrer">桃園市環保局｜觀新藻礁保護區<small>現行核心區、緩衝區與進入管制規則。</small></a>
 <a href="https://gazette.tycg.gov.tw/TYBulletin/Home/ViewMain/537" target="_blank" rel="noopener noreferrer">桃園市政府公報｜2025/7｜張善政淨零城市自治條例<small>確認自治條例正式制定；後續公報並陸續公告部分管制對象，屬制度／執行進度，不等於排放結果。</small></a>
 </div></details>
-<div class="k-footnote"><strong>資料限制：</strong>2026｜張善政空品尚非完整年度，不放進年度趨勢；PM2.5長期改善屬中央、地方、產業、跨區傳輸與氣象共同作用；淹水件數受降雨強度影響，不做跨事件簡單增減；裁罰件數是執法產出，不直接等同污染盛行率；大型環保設施依政策、簽約、施工、完工、營運分開計算各任貢獻；淨零自治條例是制度成果，不提前算減碳結果。</div>
+<div class="k-footnote compact-note"><strong>資料限制</strong><ul class="compact-note-list"><li>2026｜張善政空品尚非完整年度，不放進年度趨勢。</li><li>PM2.5 受中央、地方、產業、跨區傳輸與氣象共同影響。</li><li>淹水件數不能忽略雨量；裁罰件數不等於污染盛行率。</li><li>大型設施按政策、簽約、施工、完工、營運分開算；淨零條例不提前算減碳結果。</li></ul></div>
 </div></section>
 </div>`}
 
@@ -6853,12 +7141,11 @@ return `<div class="k-page">
 <div class="k-kicker">💰 第 7 類｜財政與預算</div>
 <h1 class="k-title">桃園做這麼多事情，財政真的撐得住嗎？</h1>
 <p class="k-subtitle">財政不是單純問「欠多少錢」。真正要看的是：債務有沒有失控、自己的財源夠不夠、預算花不花得出去，以及今天新增的福利和建設，五年十年後還付不付得起。</p>
-<div class="fin-range"><span>2010–2014｜吳志揚</span><span>2014–2022｜鄭文燦</span><span>2022–2026｜張善政</span></div>
 </div>
 <div class="k-answer">
 <small>這一頁目前看到的核心答案</small>
-<strong>桃園目前普通公共債務仍在六都低檔，2025｜張善政底人均公共債務為六都最低；但財政健康不能只看這一項。自籌財源占歲入比率比升格初期低，非法定社會福利支出規模近年快速擴張，重大建設也仍有未來財源需求。比較準確的判讀是：普通公共債務控制尚穩，但自籌財源結構與長期支出承諾值得持續追蹤。</strong>
-<div class="k-answer-meta">債務用長債＋短債｜預算與決算分開｜福利受益與財政永續同時看｜2026｜張善政月資料不硬接年度趨勢</div>
+<ul class="k-answer-core-list"><li>鄭文燦八年間債務曾升至高點，之後回落，2022 年底普通公共債務約 327.6 億元。</li><li>但財政不能只看債務，自籌財源、基金調度與未來建設支出也要一起看。</li><li>張善政任內普通公共債務維持低檔，但自籌財源比率下降、福利支出增加，長期永續仍需觀察。</li></ul>
+<div class="k-answer-meta">債務、決算與支出承諾一起看｜月資料不硬接年度趨勢</div>
 </div>
 </div></div>
 
@@ -6904,7 +7191,7 @@ ${[['120','185','262','2014｜吳志揚'],['280','155','325.7','2018｜鄭文燦
 <div class="k-highlight">2025｜張善政底人均公共債務約1.47萬元、仍為六都最低。這可以支持「桃園普通公共債務相對可控」，但不能因此忽略自償性債務、基金調度與未來重大建設財源。</div>
 </div>
 
-<div class="fin-warning"><small>另一種常被漏掉的財務承擔</small><strong>普通公共債務低，不代表自償性債務也低；但兩種統計方式不能直接相加製造「總負債」恐慌。</strong><p>2022｜鄭文燦的審計資料曾顯示更廣義舉借債務接近998億元；最新2026/8｜張善政財政局快照則列出普通公共債務320億元，另列自償性公共債務未償餘額（含非營業特種基金）1,042億元。兩者還款來源與法定計算方式不同，本頁分開呈現，不直接相加。</p></div>
+<div class="fin-warning compact-note"><small>另一種常被漏掉的財務承擔</small><strong>普通公共債務低，不代表自償性債務也低；但兩種統計方式不能直接相加製造「總負債」恐慌。</strong><ul class="compact-note-list"><li>2022｜鄭文燦審計資料：更廣義舉借債務接近 998 億元。</li><li>2026/8｜張善政快照：普通公共債務 320 億元；另列自償性公共債務未償餘額 1,042 億元。</li><li>兩者還款來源與法定計算方式不同，本頁分開呈現、不直接相加。</li></ul></div>
 </div></section>
 
 <section class="k-section white fin-section" id="fin-revenue"><div class="k-wrap">
@@ -6925,7 +7212,7 @@ ${[['120','185','262','2014｜吳志揚'],['280','155','325.7','2018｜鄭文燦
 <div class="fin-case"><div class="k-kicker">2024｜張善政自籌財源金額</div><div class="big">約619億元</div><p>金額比2023｜張善政增加約34.6億元，但因總歲入與非自籌收入更大，占比仍只有43.17%。</p></div>
 <div class="fin-case"><div class="k-kicker">2025｜張善政改善原因</div><div class="big">45%</div><p>財政局說明主要來自房屋稅、地價稅穩定成長，以及基金賸餘繳庫增加。</p></div>
 </div>
-<div class="k-highlight">所以網站不會寫「張善政讓桃園財政自主大幅惡化」這種過度成果怎麼算。自籌財源比率可以描述歲入結構，但不是單純的市長能力分數：中央統籌與補助會改變分母，2025｜張善政的45%回升也部分來自基金賸餘繳庫。最穩妥的說法是「自籌財源占歲入比重低於升格初期」。</div>
+<div class="k-highlight compact-note"><ul class="compact-note-list"><li>自籌財源比率描述歲入結構，不是單純的市長能力分數。</li><li>中央統籌、補助與基金賸餘繳庫都會影響比率。</li><li>較穩妥的結論：<strong>自籌財源占歲入比重低於升格初期。</strong></li></ul></div>
 </div></section>
 
 <section class="k-section beige fin-section" id="fin-welfare"><div class="k-wrap">
@@ -6940,11 +7227,7 @@ ${[['120','185','262','2014｜吳志揚'],['280','155','325.7','2018｜鄭文燦
 <div class="fin-year"><small>2024｜張善政</small><strong>94.0億</strong><small>持續增加</small></div>
 </div>
 
-<div class="fin-warning">
-<small>審計部的提醒</small>
-<strong>非法定福利支出近年成長速度曾高於自籌財源成長；審計部並提醒部分措施欠缺排富、退場或穩定財源設計。</strong>
-<p>審計報告引用市府估算：114至118年度非法定社福每年需求可能由約104億元增加至132億元，五年合計約594億元。這是未來需求估算，不是已發生支出；它提醒的是新增長期福利時應同步揭露穩定財源與可能的預算排擠。</p>
-</div>
+<div class="fin-warning compact-note"><small>審計部的提醒</small><strong>非法定福利支出近年成長速度曾高於自籌財源成長；審計部並提醒部分措施欠缺排富、退場或穩定財源設計。</strong><ul class="compact-note-list"><li>市府估算 114–118 年度需求可能由約 104 億元增至 132 億元，五年合計約 594 億元。</li><li>這是未來需求估算，不是已發生支出。</li><li>重點是新增長期福利時，要同步揭露穩定財源與可能的預算排擠。</li></ul></div>
 </div></section>
 
 <section class="k-section white fin-section" id="fin-execution"><div class="k-wrap">
@@ -7072,7 +7355,7 @@ ${[['120','185','262','2014｜吳志揚'],['280','155','325.7','2018｜鄭文燦
 <a href="https://www.mof.gov.tw/" target="_blank" rel="noopener noreferrer">財政部／國庫署｜各級政府公共債務統計<small>用於六都公共債務比較與官方債務統計方式交叉確認。</small></a>
 </div></details>
 
-<div class="k-footnote"><strong>資料怎麼看：</strong>2014｜吳志揚尚未完整適用升格後相同預算範圍，因此只作債務基準；普通公共債務與自償性公共債務的還款來源、法定計算方式不同，分開呈現而不直接相加；自籌財源比率會受中央移轉收入與基金繳庫影響；福利未來五年數字屬市府估算而非已發生支出；預算案不當作決算結果；2026｜張善政只使用最新月債務作快照，不拿未完整年度和歷年年底直接算增減。</div>
+<div class="k-footnote compact-note"><strong>資料怎麼看</strong><ul class="compact-note-list"><li>2014｜吳志揚只作債務基準；升格後預算範圍不同。</li><li>普通公共債務與自償性債務分開呈現，不直接相加。</li><li>自籌財源比率會受中央移轉與基金繳庫影響。</li><li>福利五年數字是估算；預算案不當決算；2026｜張善政只作最新月快照。</li></ul></div>
 </div></section>
 </div>`}
 
@@ -7113,9 +7396,9 @@ return `<div class="k-page">
 
 <section class="k-top"><div class="k-wrap"><div class="k-hero"><div class="k-hero-grid">
 <div><div class="k-kicker">💼 第 12 類｜勞動與就業</div><h1 class="k-title">桃園工作很多，但桃園人真的得到更好的工作嗎？</h1>
-<p class="k-subtitle">這一頁把「產業有沒有投資」和「市民工作有沒有變好」分開。真正要看的是就業、失業、薪資、工作品質、弱勢就業與職場安全。</p>
-<div class="lab-range"><span>2010–2014｜吳志揚</span><span>2014–2022｜鄭文燦</span><span>2022–2026｜張善政</span></div></div>
-<div class="k-answer"><small>這一頁目前看到的核心答案</small><strong>桃園勞動市場的長期變化偏穩：就業人口增加、失業率下降，2025｜張善政任內失業率為3.3%。但失業率與就業人口高度受全國景氣、人口移入與產業循環影響，不能整包當成市長創造的成果；而且「工作多」也不能直接等於「工作品質高」。青年失業仍明顯高於整體，營建、運輸等產業職災風險偏高，薪資長期比較也缺少乾淨的縣市可直接比較的資料。</strong><div class="k-answer-meta">失業率用主計總處長期序列｜薪資不硬做跨不同統計方式長期線｜職災與勞檢分開看執法產出與真正結果</div></div>
+<p class="k-subtitle">這一頁把「產業有沒有投資」和「市民工作有沒有變好」分開。真正要看的是就業、失業、薪資、工作品質、弱勢就業與職場安全。</p></div>
+<div class="k-answer"><small>這一頁目前看到的核心答案</small><ul class="k-answer-core-list"><li>鄭文燦八年間，就業人口與勞動市場規模持續擴張，2022 年失業率為 3.7%。</li><li>但低失業受景氣、人口與產業循環影響很大；工作多，也不等於薪資、穩定與職安同步改善。</li><li>張善政任內低失業延續，也有身障就業與職安輔導進展；但青年失業與工作品質仍是缺口。</li></ul>
+<div class="k-answer-meta">失業率看長期序列｜薪資不同統計方式不硬接｜勞檢產出 ≠ 職災結果</div></div>
 </div></div>
 
 <div class="k-stat-grid">
@@ -7152,7 +7435,7 @@ return `<div class="k-page">
 <div class="lab-case"><div class="k-kicker">2024｜張善政</div><div class="big">61.6萬元</div><p>桃園本國籍全時受僱員工全年總薪資中位數。</p><p class="muted">這是工作地統計，而且包含年終、獎金、加班等，不等於固定月薪。</p></div>
 <div class="lab-case"><div class="k-kicker">2025｜張善政</div><div class="big">7.8%</div><p>青年（15–29歲）失業率，仍顯著高於全市3.3%。</p><p class="muted">表示整體低失業不代表年輕人同樣容易進入穩定工作。</p></div>
 </div>
-<div class="lab-warning"><small>為什麼不畫十年薪資線？</small><strong>因為縣市薪資長期資料的統計方式、樣本與統計對象並不完全一致。</strong><p>如果硬把不同資料源的「平均月薪、投保薪資、總薪資中位數」接在一起，會得到很漂亮但錯的趨勢。這一頁寧可少畫一張圖，也不做假精準。</p></div>
+<div class="lab-warning compact-note"><small>為什麼不畫十年薪資線？</small><strong>因為縣市薪資長期資料的統計方式、樣本與統計對象並不完全一致。</strong><ul class="compact-note-list"><li>平均月薪、投保薪資、總薪資中位數不是同一種資料。</li><li>硬接不同資料源會得到漂亮但錯的趨勢。</li><li>這一頁寧可少畫一張圖，也不做假精準。</li></ul></div>
 </div></section>
 
 <section class="k-section beige lab-section" id="lab-inclusion"><div class="k-wrap">
@@ -7173,7 +7456,7 @@ return `<div class="k-page">
 <div class="lab-year"><small>2025｜張善政</small><strong>5.078‰</strong><small>運輸倉儲職災給付千人率</small></div>
 <div class="lab-year"><small>2025｜張善政</small><strong>94%</strong><small>中小企業輔導缺失改善率</small></div>
 </div>
-<div class="k-highlight">缺失改善率94%可以肯定輔導後改善的執行結果；職災給付千人率方面，營建工程業由2024｜張善政7.143‰降至2025｜張善政6.506‰、運輸倉儲由5.696‰降至5.078‰，方向改善，但只看兩年仍不足以證明職安結構已出現長期轉折。</div>
+<div class="k-highlight compact-note"><ul class="compact-note-list"><li>缺失改善率 94%：可肯定輔導後的執行改善。</li><li>2024→2025｜張善政：營建職災給付千人率 7.143‰→6.506‰；運輸倉儲 5.696‰→5.078‰。</li><li>方向改善，但兩年不足以證明職安結構已長期轉折。</li></ul></div>
 </div></section>
 
 <section class="k-section beige lab-section" id="lab-control"><div class="k-wrap">
@@ -7264,7 +7547,7 @@ return `<div class="k-page">
 <a href="https://oli.tycg.gov.tw/cp.aspx?n=8497" target="_blank" rel="noopener noreferrer">桃園市勞動檢查處｜施政目標與成果<small>勞動條件檢查、職安輔導與職災個案管理的地方責任。</small></a>
 <a href="https://announcement.mol.gov.tw/" target="_blank" rel="noopener noreferrer">勞動部｜違反勞動法令事業單位查詢<small>用於確認地方裁罰與職安違規資料；裁罰不直接當工作品質實際成果。</small></a>
 </div></details>
-<div class="k-footnote"><strong>資料限制：</strong>失業率是抽樣調查結果，適合看長期方向，但不宜拿0.1、0.2個百分點的小差距直接排市長高下；就業人口會受人口移入與勞參率影響；薪資縣市長期序列統計方式不一致，因此不做跨任期假比較；定額進用是中央法制，地方主要負責執行與輔導；職災給付千人率與勞檢件數用途不同，不能混成單一「職場安全分數」。</div>
+<div class="k-footnote compact-note"><strong>資料限制</strong><ul class="compact-note-list"><li>失業率適合看長期方向，不用 0.1、0.2 個百分點直接排市長高下。</li><li>就業人口受人口移入與勞參率影響；薪資長期統計方式不一致，不硬接跨任期序列。</li><li>定額進用是中央法制，地方以執行與輔導為主。</li><li>職災給付千人率與勞檢件數用途不同，不混成單一職安分數。</li></ul></div>
 </div></section>
 </div>`}
 
@@ -7346,12 +7629,11 @@ return `<div class="k-page">
 <div class="k-kicker">🏭 第 3 類｜城市發展與經濟</div>
 <h1 class="k-title">桃園這些年，產業和經濟真的有往前走嗎？</h1>
 <p class="k-subtitle">這一頁不把「宣布招商」當成經濟成果。先看城市經濟規模有沒有長大、企業有沒有真的投資、產業有沒有提高研發能力，再回頭看各任政府真正能算多少貢獻。</p>
-<div class="eco-range"><span>2010–2014｜吳志揚</span><span>2014–2022｜鄭文燦</span><span>2022–2026｜張善政</span></div>
 </div>
 <div class="k-answer">
 <small>這一頁目前看到的核心答案</small>
-<strong>資料不支持「桃園產業活動停滯」。工廠名目營收、研發投入、營利事業家數與名目銷售額長期都比十年前大，近年投資服務案件也維持高量。但這些營收與銷售額不是扣除物價後的實質成長率；桃園本來就有很強的工業基底，中央政策、全球製造景氣與企業決策影響也很大，所以不能把任內城市數字整包算成任何一任市長的個人政績。</strong>
-<div class="k-answer-meta">工廠長期資料使用經濟部可直接比較的調查｜投資協處不等於全市投資｜重大招商一定追到真正設廠／營運｜所有年度直接標示當時市長</div>
+<ul class="k-answer-core-list"><li>鄭文燦八年間，投資服務制度重新建立，工廠、研發與產業規模整體成長。</li><li>但桃園原本就有強工業基底，中央政策、景氣與企業決策影響都很大，不能整包算成市長政績。</li><li>張善政任內產業規模續增，也增加智慧製造與轉型輔導；但招商宣布仍要追到真正設廠與營運。</li></ul>
+<div class="k-answer-meta">投資協處 ≠ 全市投資｜招商要追到設廠／營運</div>
 </div>
 </div></div>
 
@@ -7393,7 +7675,7 @@ ${qs.map(x=>`<div class="eco-card"><div class="k-kicker">${x.no}｜${x.t}</div><
 <polyline points="150,160 340,178 535,95 710,65" fill="none" stroke="#2F4964" stroke-width="5"/>
 ${[['150','160','3.11兆','2014｜吳志揚'],['340','178','2.93兆','2018｜鄭文燦'],['535','95','4.06兆','2022｜鄭文燦'],['710','65','4.48兆','2024｜張善政']].map(x=>`<circle cx="${x[0]}" cy="${x[1]}" r="8" fill="#FFFFFF" stroke="#2F4964" stroke-width="4"/><text x="${x[0]}" y="${+x[1]-18}" text-anchor="middle" font-size="18" font-weight="900">${x[2]}</text><text x="${x[0]}" y="282" text-anchor="middle" font-size="14" fill="#30485F">${x[3]}</text>`).join('')}
 </svg>
-<div class="k-highlight">2014｜吳志揚→2018｜鄭文燦名目營收其實下降，之後才明顯上升。這條線同時受到全球景氣、產品價格、出口循環與企業本身影響，而且沒有做物價平減，因此可以用來看工廠名目規模，不適合直接當成某任市長創造的實質經濟成長。</div>
+<div class="k-highlight compact-note"><ul class="compact-note-list"><li>2014｜吳志揚 → 2018｜鄭文燦名目營收先降，之後才明顯上升。</li><li>營收同時受景氣、價格、出口與企業影響，且未做物價平減。</li><li>因此只看名目規模，不直接當成市長創造的實質成長。</li></ul></div>
 </div>
 
 <div class="eco-year-grid">
@@ -7434,7 +7716,7 @@ ${[['150','160','3.11兆','2014｜吳志揚'],['340','178','2.93兆','2018｜鄭
 </div>
 </div>
 
-<div class="k-highlight"><strong>這段最重要的這件事怎麼算：</strong>桃園今天的產業版圖是長期累積。吳志揚以前就有航空物流、南崁、龍潭等發展軸；鄭文燦任內青埔、航空城與高科技供應鏈布局更集中；張善政任內則增加智慧產業轉型與新園區推進。沒有任何一任可以合理宣稱「桃園的產業版圖是我從零打造」。</div>
+<div class="k-highlight compact-note"><strong>產業版圖是長期累積</strong><ul class="compact-note-list"><li>升格前已有航空物流、南崁、龍潭等發展軸。</li><li>鄭文燦任內：青埔、航空城與高科技供應鏈布局更集中。</li><li>張善政任內：增加智慧產業轉型與新園區推進。</li><li>任何一任都不能合理宣稱「從零打造」桃園產業版圖。</li></ul></div>
 </div></section>
 
 <section class="k-section white eco-section" id="eco-invest"><div class="k-wrap">
@@ -7450,11 +7732,7 @@ ${[['150','160','3.11兆','2014｜吳志揚'],['340','178','2.93兆','2018｜鄭
 <div class="eco-year"><small>2025｜張善政</small><strong>2,190.5億</strong><small>40件｜投資服務中心協處</small></div>
 </div>
 
-<div class="eco-warning">
-<small>這個數字不能誤讀</small>
-<strong>投資服務中心的「協處金額」不是桃園全市民間投資總額，也不適合單純拿前後兩年算成「招商成長率」。</strong>
-<p>官方同一頁提供2015｜鄭文燦至2026｜張善政的完整序列，但每年案件數與個案規模差異很大；統計又包含部分建照、民間參與公共建設（促參）金額，且不含經濟部「投資台灣三大方案」。因此它最適合比較市府投資服務的案件規模與工作量，不適合宣稱某任市長單獨創造多少投資。</p>
-</div>
+<div class="eco-warning compact-note"><small>這個數字不能誤讀</small><strong>投資服務中心的「協處金額」不是桃園全市民間投資總額，也不適合單純拿前後兩年算成「招商成長率」。</strong><ul class="compact-note-list"><li>每年案件數與個案規模差異很大。</li><li>統計包含部分建照與促參金額，且不含經濟部「投資台灣三大方案」。</li><li>適合看市府投資服務的案件規模／工作量，不適合宣稱某任市長單獨創造多少投資。</li></ul></div>
 
 <div class="eco-two">
 <div class="eco-case"><div class="k-kicker">2022｜鄭文燦 → 2025｜張善政任內實際變化</div><div class="big">+27.11%</div><p>桃園營利事業名目全年銷售額由約5.32兆元增加至6.77兆元；不是地方政府可直接算在本任的成長率。</p></div>
@@ -7478,7 +7756,7 @@ ${[['150','160','3.11兆','2014｜吳志揚'],['340','178','2.93兆','2018｜鄭
 <div class="eco-case"><div class="k-kicker">截至2026/8｜張善政</div><div class="big">221家</div><p>官方公布已完成企業健檢諮詢。</p></div>
 <div class="eco-case"><div class="k-kicker">截至2026/8｜張善政</div><div class="big">137件</div><p>協助計畫申請，爭取逾4億元轉型補助。</p></div>
 </div>
-<div class="k-highlight">這些這些可以支持「執行力」與「觸及」，但目前還不能直接說221家企業因此生產力或獲利都提高。真正長期成果要等企業數位轉型後的營運結果。</div>
+<div class="k-highlight compact-note"><ul class="compact-note-list"><li>221 家企業參與可支持「執行力」與「觸及」。</li><li>不能直接推論生產力或獲利都提高；長期成果仍要看轉型後營運結果。</li></ul></div>
 </div></section>
 
 <section class="k-section white eco-section" id="eco-tsmc"><div class="k-wrap">
@@ -7494,12 +7772,8 @@ ${[['150','160','3.11兆','2014｜吳志揚'],['340','178','2.93兆','2018｜鄭
 <span class="eco-step wait">截至2026/9/7｜張善政任內：5月通過科學園區審議、6月提報行政院，目前仍在中央審議</span>
 </div>
 
-<div class="eco-warning">
-<small>截至2026/9/7｜張善政任內</small>
-<strong>「可望9月核定」≠「已核定」；台積電「有條件進駐意願」≠「已經回來」。</strong>
-<p>目前公開進度是：龍科三期5月通過科學園區審議、6月提報行政院，行政院交由國發會審查；桃園市府曾表示「可望9月核定」，但截至本頁查核日仍未看到正式核定公告。竹科管理局表示台積電若程序通過有進駐意願，因此網站既不把它列成張善政已完成招商成果，也不把2023年的不進駐決策寫成永久破局。</p>
-</div>
-<div class="k-highlight">成果怎麼算要拆成三層：<strong>中央</strong>負責科學園區籌設、核定與後續法定程序；<strong>桃園市府</strong>負責地方溝通、都市／交通／學校等配套與用地協作；<strong>台積電</strong>最後是否設廠則是企業投資決策。真正真正完成並落地前，不能把成功或失敗整包算給任何一任桃園市長。</div>
+<div class="eco-warning compact-note"><small>截至2026/9/7｜張善政任內</small><strong>「可望9月核定」≠「已核定」；台積電「有條件進駐意願」≠「已經回來」。</strong><ul class="compact-note-list"><li>5 月通過科學園區審議、6 月提報行政院，目前由國發會審查。</li><li>截至查核日仍未看到正式核定公告。</li><li>因此不列為張善政已完成招商，也不把 2023 不進駐寫成永久破局。</li></ul></div>
+<div class="k-highlight compact-note"><strong>重大投資要拆三層</strong><ul class="compact-note-list"><li><strong>中央：</strong>科學園區籌設、核定與法定程序。</li><li><strong>桃園市府：</strong>地方溝通、都市／交通／學校配套與用地協作。</li><li><strong>企業：</strong>最後是否設廠仍是企業投資決策。</li><li>真正落地前，不把成功或失敗整包算給任何一任市長。</li></ul></div>
 </div></section>
 
 <section class="k-section beige eco-section" id="eco-control"><div class="k-wrap">
@@ -7614,7 +7888,7 @@ ${[['150','160','3.11兆','2014｜吳志揚'],['340','178','2.93兆','2018｜鄭
 <a href="https://www.moea.gov.tw/MNS/DOS/content/wHandMenuFile.ashx?file_id=38976" target="_blank" rel="noopener noreferrer">經濟部｜2024｜張善政桃園工廠最終統計表<small>2024｜張善政工廠全年營業收入約4.48兆元、研發經費約1,755.7億元等最終調查數字。</small></a>
 </div></details>
 
-<div class="k-footnote"><strong>資料怎麼看：</strong>工廠全年營業收入與營利事業銷售額都是名目金額，未扣除物價或產品價格變動，也不是地區生產毛額的實質成長率；兩者又屬不同統計系統，本頁不混接。投資服務中心協處金額不等於全市全部民間投資；研發經費增加則只能直接證明投入金額增加，不能單獨證明生產力或獲利提升。</div>
+<div class="k-footnote compact-note"><strong>資料怎麼看</strong><ul class="compact-note-list"><li>工廠營收與營利事業銷售額都是名目金額，未扣除物價，且屬不同統計系統。</li><li>投資服務中心協處金額 ≠ 全市民間投資總額。</li><li>研發經費增加只直接證明投入增加，不等於生產力或獲利同步提高。</li></ul></div>
 </div></section>
 </div>`}
 
@@ -7696,12 +7970,11 @@ return `<div class="k-page">
 <div class="k-kicker">🏙️ 第 1 類｜都市更新與城市空間</div>
 <h1 class="k-title">桃園一直蓋新區，但老城真的有一起被更新嗎？</h1>
 <p class="k-subtitle">這一頁不看房價，也不把所有公園與文化館舍算進來。只追老屋重建、公辦都更、防災更新、車站節點與舊城街區，最後確認城市空間是不是從「計畫」真正走到「完工」。</p>
-<div class="urb-range"><span>2010–2014｜吳志揚</span><span>2014–2022｜鄭文燦</span><span>2022–2026｜張善政</span></div>
 </div>
 <div class="k-answer">
 <small>這一頁目前看到的核心答案</small>
-<strong>桃園的都市更新沒有停擺，而且近十年確實從「劃更新地區」逐步走向公辦都更施工、危老核准與舊城街區實體改善。但老屋規模仍遠大於已更新量體，大型都更從提出到完成的過程又常跨任期，因此不能用「成立辦公室、核准案件、舉行動土」直接當成老城已翻新。</strong>
-<div class="k-answer-meta">更新制度早於2014｜危老核准不等於完工｜跨任期工程拆開看各任貢獻｜街區實體完成才算空間成果</div>
+<ul class="k-answer-core-list"><li>鄭文燦八年間，把既有都更制度往實際執行推進。東門、中興巷等案件從簽約走到施工。</li><li>都更多跨任期，啟動、核定、施工與完工必須拆開看。危老核准或動土，也不等於老城已翻新。</li><li>張善政任內承接部分案件完工，並新增防災都更與街區改善工具；但整體更新速度仍慢。</li></ul>
+<div class="k-answer-meta">跨任期工程拆開看｜核准不等於完工｜實際完成才算空間成果</div>
 </div>
 </div></div>
 
@@ -7757,11 +8030,7 @@ ${qs.map(x=>`<div class="urb-card"><div class="k-kicker">${x.no}｜${x.t}</div><
 </div>
 </div>
 
-<div class="urb-warning">
-<small>一個曾經很容易被我們誤讀的數字</small>
-<strong>2016｜鄭文燦的26,100件初評、540件詳評，不是「桃園已完成2.6萬棟老屋健檢」。</strong>
-<p>當年的官方附件寫得很清楚：26,100與540是內政部核定給桃園的補助額度／預計評估量。網站因此不把這兩個數字放進實際成果比較，也不拿它替鄭任內灌分。</p>
-</div>
+<div class="urb-warning compact-note"><small>一個曾經很容易被我們誤讀的數字</small><strong>2016｜鄭文燦的26,100件初評、540件詳評，不是「桃園已完成2.6萬棟老屋健檢」。</strong><ul class="compact-note-list"><li>26,100 與 540 是內政部核定給桃園的補助額度／預計評估量。</li><li>不是已完成 2.6 萬棟老屋健檢。</li><li>因此不放進實際成果比較，也不拿來替任期加分。</li></ul></div>
 </div></section>
 
 <section class="k-section beige urb-section" id="urb-public"><div class="k-wrap">
@@ -7909,7 +8178,7 @@ ${qs.map(x=>`<div class="urb-card"><div class="k-kicker">${x.no}｜${x.t}</div><
 <a href="https://ohd.tycg.gov.tw/News_Content.aspx?n=15462&s=1598767" target="_blank" rel="noopener noreferrer">桃園市住宅發展及都市更新處｜民間申請公辦都更辦理情況<small>2025–2026｜張善政：可看到有案件達招商門檻，也有案件因同意率不足而停止，避免只報成功案例。</small></a>
 </div></details>
 
-<div class="k-footnote"><strong>資料限制：</strong>危老計畫核准、都市更新事業核定、公辦都更簽約、工程完工是不同從提出到完成的過程；本頁不互相替代。市民對「城市變新」的整體感受，目前沒有代表性民調，因此只呈現可驗證的實體改善，不自行推論全市滿意度。</div>
+<div class="k-footnote compact-note"><strong>資料限制</strong><ul class="compact-note-list"><li>危老核准、都更核定、簽約、完工是不同階段，不互相替代。</li><li>目前沒有代表性民調衡量「城市變新」體感，只呈現可驗證的實體改善。</li></ul></div>
 </div></section>
 </div>`}
 
@@ -7944,14 +8213,15 @@ rows:[['判讀','文化資產活化往往跨任期：前期保存、修復，後
 ];
 return `<div class="k-page">
 <div class="k-subnav"><div class="inner"><a href="#culture">快速結論</a><a href="#culture/pub-q">市民六問</a><a href="#culture/pub-park">公園與共融</a><a href="#culture/pub-library">圖書館</a><a href="#culture/pub-culture">藝文館舍</a><a href="#culture/pub-life">文化參與</a><a href="#culture/pub-control">政府影響</a><a href="#culture/pub-period">四個時期</a><a href="#culture/pub-reading">怎麼讀文化數字</a><a href="#culture/pub-score">政府表現</a><a href="#culture/pub-final">最後判讀</a><a href="#culture/pub-sources">資料來源</a></div></div>
-<section class="k-top"><div class="k-wrap"><div class="k-hero"><div class="k-hero-grid"><div><div class="k-kicker">🌳 第 2 類｜公共空間與文化生活</div><h1 class="k-title">桃園這幾年，真的變得更好玩、更好逛、更有文化生活嗎？</h1><p class="k-subtitle">這一頁不只數公園和館舍，而是看公園品質、閱讀使用、藝文場館、文化參與與舊空間活化，確認這些地方是不是真的進入市民日常。</p><div class="pub-range"><span>2010–2014｜吳志揚</span><span>2014–2022｜鄭文燦</span><span>2022–2026｜張善政</span></div></div><div class="k-answer"><small>這一頁目前看到的核心答案</small><strong>桃園的公共空間與文化生活確實比十年前更豐富：公園從「有遊具」走向共融與特色化，圖書館館藏、館舍與使用量明顯成長，書法館、兒童美術館、文創園區等新型文化空間也陸續出現。但大型館舍多跨任期，市立美術館母館至2026｜張善政仍未正式開館，而「每個行政區是否都同樣容易享受高品質公共空間」仍缺完整資料。</strong><div class="k-answer-meta">公園品質 ≠ 公園座數｜開館 ≠ 規劃｜活動人次不亂相加｜跨任期館舍依從提出到完成的過程成果怎麼算</div></div></div></div>
+<section class="k-top"><div class="k-wrap"><div class="k-hero"><div class="k-hero-grid"><div><div class="k-kicker">🌳 第 2 類｜公共空間與文化生活</div><h1 class="k-title">桃園這幾年，真的變得更好玩、更好逛、更有文化生活嗎？</h1><p class="k-subtitle">這一頁不只數公園和館舍，而是看公園品質、閱讀使用、藝文場館、文化參與與舊空間活化，確認這些地方是不是真的進入市民日常。</p></div><div class="k-answer"><small>這一頁目前看到的核心答案</small><ul class="k-answer-core-list"><li>鄭文燦八年間，桃園公共空間與文化設施明顯擴張。共融公園、圖書館、新總館、木博館與橫山書法藝術館陸續推進。</li><li>很多公園與館舍跨任期，不能只看最後在哪一任啟用。</li><li>張善政任內承接部分特色公園與文化空間營運，但市立美術館母館仍未正式開館，區域差距也缺完整資料。</li></ul>
+<div class="k-answer-meta">公園品質 ≠ 公園座數｜開館 ≠ 規劃｜活動人次不直接加總</div></div></div></div>
 <div class="k-stat-grid"><div class="k-stat"><small>公園基礎</small><strong>746 → 797座</strong><span class="k-side-note">2020｜鄭文燦 → 2021｜鄭文燦</span></div><div class="k-stat"><small>全市圖書館系統借閱</small><strong>1,610萬冊</strong><span class="k-side-note">2024｜張善政｜全系統、含班級書箱</span></div><div class="k-stat"><small>新型藝文館舍</small><strong>持續增加</strong><span class="k-side-note">書法館、兒美館、文創園區等</span></div><div class="k-stat"><small>最大未完成</small><strong>市立美術館母館</strong><span class="k-side-note">2026｜張善政仍未正式開館</span></div></div></div></section>
 
 <section class="k-section white pub-section" id="pub-q"><div class="k-wrap"><div class="k-section-head"><div><div class="k-side-no">01｜市民真正會問什麼</div><div class="k-side-title">不是「蓋了幾座」，<br>而是生活真的有變豐富嗎？</div></div><div><h2 class="k-main-title">公共空間要看能不能用、好不好用；文化設施則要看開館後有沒有人真的走進去。</h2></div></div><div class="pub-grid">${qs.map(x=>`<div class="pub-card"><div class="k-kicker">${x.no}｜${x.t}</div><div class="q">${x.q}</div><div class="a">${x.a}</div><div class="pub-facts">${x.facts.map(f=>`<div class="pub-fact">${f}</div>`).join('')}</div><div class="pub-attrib">${x.rows.map(r=>`<div class="pub-attrib-row"><strong>${r[0]}</strong><span>${r[1]}</span></div>`).join('')}</div></div>`).join('')}</div></div></section>
 
 <section class="k-section beige pub-section" id="pub-park"><div class="k-wrap"><div class="k-section-head"><div><div class="k-side-no">02｜公園與共融空間</div><div class="k-side-title">桃園公園的變化，<br>其實不是從7座開始。</div></div><div><h2 class="k-main-title">真正的長期變化，是從大量一般公園逐步走向共融、全齡、特色化與更重視使用體驗。</h2></div></div>
 <div class="pub-flow"><div class="pub-flow-row"><div class="yr">2018｜鄭文燦</div><div class="txt"><strong>共融遊戲場策略逐步成形。</strong></div></div><div class="pub-flow-row"><div class="yr">2020｜鄭文燦</div><div class="txt"><strong>全市746座公園，364座有遊戲場；45座共融或特色遊戲場開放或施工。</strong></div></div><div class="pub-flow-row"><div class="yr">2021｜鄭文燦</div><div class="txt"><strong>同一批「6＋1處旗艦型遊戲場」已列入推動名單。</strong><br>名單即包含後來張任內完成啟用的陽明、光明、華興池、楓樹腳、龍潭運動、四維、平鎮運動公園。</div></div><div class="pub-flow-row"><div class="yr">2021–2022｜鄭文燦</div><div class="txt"><strong>審計同時指出共融場域存在行政區可及性差距。</strong><br>不同行政區每座共融場域平均服務幼年人口最高與最低差距達13,468人，並要求均衡布局。</div></div><div class="pub-flow-row"><div class="yr">2025｜張善政</div><div class="txt"><strong>承接前期6＋1名單，完成同批7座公園整建並啟用。</strong><br>這裡可以算在張任內的是後續施工、整建、啟用與再推5座；7座原始名單與跨7區配置並非張任內新創。</div></div><div class="pub-flow-row"><div class="yr">2026｜張善政</div><div class="txt"><strong>公園遊戲場平台收錄366處遊戲場。</strong><br>這不是全市公園總座數，也不是新的可及性評估。</div></div></div>
-<div class="pub-warning"><small>最重要的公園成果怎麼算</small><strong>這7座公園的「名單與跨區配置」在鄭文燦任內就已形成；張善政任內完成的是後續工程與啟用。</strong><p>2021｜鄭文燦時，同批6＋1旗艦遊戲場已列入推動，且名單本身就跨7個行政區；2025｜張善政承接前期計畫，完成7座整建與啟用，並再推後續5座。因此不能把「7座跨7區」寫成張任內新創成果。</p></div></div></section>
+<div class="pub-warning compact-note"><small>最重要的公園成果怎麼算</small><strong>這7座公園的「名單與跨區配置」在鄭文燦任內就已形成；張善政任內完成的是後續工程與啟用。</strong><ul class="compact-note-list"><li>2021｜鄭文燦：同批 6＋1 旗艦遊戲場已列入推動，名單跨 7 個行政區。</li><li>2025｜張善政：承接前期計畫，完成 7 座整建與啟用，並再推後續 5 座。</li><li>因此「7 座跨 7 區」不能寫成張任內新創成果。</li></ul></div></div></section>
 
 <section class="k-section white pub-section" id="pub-library"><div class="k-wrap"><div class="k-section-head"><div><div class="k-side-no">03｜圖書館與閱讀</div><div class="k-side-title">文化生活裡，<br>圖書館的使用證據最清楚。</div></div><div><h2 class="k-main-title">不只是蓋了新總館，館藏、借閱與入館都有可驗證結果。</h2></div></div>
 <div class="pub-year-grid"><div class="pub-year"><small>2015｜鄭文燦</small><strong>34所</strong><small>館藏232.3萬冊</small></div><div class="pub-year"><small>2019｜鄭文燦</small><strong>37所</strong><small>館藏325.4萬冊</small></div><div class="pub-year"><small>2022｜鄭文燦</small><strong>新總館</strong><small>12月17日開館試營運</small></div><div class="pub-year"><small>2024｜張善政</small><strong>1,610萬冊</strong><small>全市圖書館系統借閱｜469萬借閱人次</small></div></div>
@@ -7963,14 +8233,14 @@ return `<div class="k-page">
 <div class="pub-warning"><small>最容易被提前寫成成果的案例</small><strong>「2026｜張善政竣工」仍不等於「2026｜張善政正式開館」。</strong><p>工程後仍有內裝與營運準備，因此目前不把母館寫成已提供完整使用。</p></div></div></section>
 
 <section class="k-section white pub-section" id="pub-life"><div class="k-wrap"><div class="k-section-head"><div><div class="k-side-no">05｜文化真的進入日常嗎</div><div class="k-side-title">館舍蓋好之後，<br>市民真的走進去了嗎？</div></div><div><h2 class="k-main-title">目前圖書館、兒美館與展演場館都有強使用訊號，但這裡呈現的是「使用結果發生在哪一年」，不是把建設或場館的全部功勞歸給當年市長。</h2></div></div>
-<div class="k-highlight"><strong>閱讀方式：</strong>以下年份只表示「使用結果發生年度」。如果場館本身是跨任期建設，建設成果怎麼算仍回到前面的從提出到完成的過程，不因人次發生在張善政任內就改算成張個人創造成果。</div>
+<div class="k-highlight compact-note"><ul class="compact-note-list"><li>年份只代表<strong>使用結果發生年度</strong>。</li><li>跨任期場館仍按規劃、施工、開館分開看，不因人次發生在張任內就重算建設歸屬。</li></ul></div>
 <div class="pub-year-grid">
 <div class="pub-year"><small>2023｜張善政任內使用結果</small><strong>388萬+</strong><small>新總館約10個月入館｜館舍於2022｜鄭文燦開館</small></div>
 <div class="pub-year"><small>2023｜張善政任內使用結果</small><strong>15萬</strong><small>桃園文博會16天｜活動人次，不等於園區建設成果怎麼算</small></div>
 <div class="pub-year"><small>2024｜張善政任內使用結果</small><strong>7,000+</strong><small>兒美館單日入館｜館舍為跨任期工程</small></div>
 <div class="pub-year"><small>2025｜張善政任內使用結果</small><strong>約38萬</strong><small>文化局相關藝文場館特色展演活動觀眾｜屬營運使用結果</small></div>
 </div>
-<div class="k-highlight">這些數字支持「館舍／活動在張善政任內有被使用」，但<strong>使用結果與建設成果怎麼算必須分開</strong>。例如新總館388萬＋入館發生在2023｜張善政任內，但新總館本身是2022｜鄭文燦開館；兒美館2024｜張善政的入館人次，也不能反過來抹掉2018｜鄭文燦競圖與2020｜鄭文燦主體開工。不同活動統計目的也不同，不全部加總成一個「文化參與總人次」。</div></div></section>
+<div class="k-highlight compact-note"><ul class="compact-note-list"><li><strong>使用結果 ≠ 建設成果。</strong></li><li>新總館 388 萬＋入館發生在 2023｜張善政；館舍本身是 2022｜鄭文燦開館。</li><li>兒美館 2024｜張善政入館人次，不抹掉 2018｜鄭文燦競圖、2020｜鄭文燦主體開工。</li><li>不同活動統計目的不同，不加總成單一「文化參與總人次」。</li></ul></div></div></section>
 
 <section class="k-section beige pub-section" id="pub-control"><div class="k-wrap"><div class="k-section-head"><div><div class="k-side-no">06｜政府能控制多少</div><div class="k-side-title">公園和文化生活，<br>市長能負多少責任？</div></div><div><h2 class="k-main-title">地方控制力偏高：公園、圖書館、市立館舍、文化資產活化大多可由市府直接規劃與營運。</h2></div></div><div class="k-control"><div><small>地方政府影響程度</small><div class="level">高</div><p>空間品質與館舍營運多屬地方直接責任。</p></div><div><h3>地方政府可以直接影響</h3><ul><li>公園整建與維護</li><li>共融遊戲場設計</li><li>市立圖書館與文化館舍</li><li>藝文活動與場館營運</li><li>地方文化資產修復與活化</li></ul></div><div><h3>地方政府不能完全控制</h3><ul><li>中央補助額度</li><li>大型工程物價與工期</li><li>私人文化資產所有權</li><li>市民是否實際參與</li><li>疫情等突發事件</li></ul></div></div></div></section>
 
@@ -7990,14 +8260,14 @@ return `<div class="k-page">
 <div class="k-cell"><strong>鄭文燦第一任</strong><br><small>2014–2018｜鄭文燦</small></div><div class="k-cell"><strong>4</strong><br><small>木博館、土地公文化館實際開館，也把橫山、新總圖與桃美館推進正式執行；但大型代表館舍多數任內尚未完成。</small></div><div class="k-cell"><strong>3</strong><br><small>已有新館舍實際提供服務，但整體公共文化覆蓋仍未進入後來大型硬體大量投入使用的規模。</small></div><div class="k-cell"><strong>3</strong><br><small>文化館舍供給與機構多樣性確實增加，鐵玫瑰也走向專業策展；但主要大型成果仍待後續任期兌現。</small></div><div class="k-cell"><strong>2</strong><br><small>對後續文化結構影響很大，但任期內還不足以證明桃園日常文化生活已廣泛改變。</small></div><div class="k-cell"><strong>N/A</strong><br><small>有公共文化擴張方向，但缺完整可直接比較的的區域可近性、人口與不同族群使用資料，不硬評公平性。</small></div>
 <div class="k-cell"><strong>鄭文燦第二任</strong><br><small>2018–2022｜鄭文燦</small></div><div class="k-cell"><strong>4</strong><br><small>橫山、新總圖真正開放，桃美館主體大幅推進，特色／共融公園制度也逐步成形。</small></div><div class="k-cell"><strong>3</strong><br><small>館舍、文化品牌與公園體系的覆蓋增加；但新總圖接近任期末才開館，後續大量使用不能全部回算這一任。</small></div><div class="k-cell"><strong>4</strong><br><small>大型閱讀與書藝設施真正可用，特色公園也從零散案例走向制度化，直接改善相對明確。</small></div><div class="k-cell"><strong>3</strong><br><small>城市文化結構已有明顯變化，但更大規模的日常使用與體感是在下一任才繼續展開。</small></div><div class="k-cell"><strong>N/A</strong><br><small>有「一區一旗艦」等均衡布局意圖，但缺完整可直接比較的的每區人均文化資源、交通可近性與族群使用資料。</small></div>
 <div class="k-cell"><strong>張善政第一任</strong><br><small>2022–2026｜張善政＊</small></div><div class="k-cell"><strong>4</strong><br><small>七座旗艦公園完成、兒美館開館、中原開放、淘動漫活化，活動與場館營運持續深化；但公園維護問題使執行尚不到滿分。</small></div><div class="k-cell"><strong>3</strong><br><small>營運、活化與品牌深化確實觸及大量人群，但不少熱門場域屬跨任期資產，不能把全部人流歸給本任。</small></div><div class="k-cell"><strong>3</strong><br><small>成熟與跨任期資產真正投入使用，策展與品牌深化有進步；但公園可靠度、回訪率、滿意度與成本效率證據仍不足。</small></div><div class="k-cell"><strong>3</strong><br><small>公園、兒美館、中原與文化活動已形成可感知變化，但屬跨任期共享成果，尚不足證明全市已形成高密度日常文化生活。</small></div><div class="k-cell"><strong>N/A</strong><br><small>有一區一旗艦、藝術巡演與全齡設計等公平性意圖，但缺每區人均資源、交通可近性與不同所得／年齡使用率資料。</small></div>
-</div><div class="k-footnote"><strong>吳志揚任期：</strong>既有文化與公園基礎存在，但缺少足夠完整、可與升格後可直接比較的比較的2010–2014｜吳志揚使用與品質資料，因此不硬打完整五項分數。<br><strong>公平性：</strong>三任皆暫列 N/A；不是代表沒有均衡布局，而是目前缺足夠完整、可直接比較的的區域可近性與不同族群使用資料，不能硬給分。</div></div></section>
+</div><div class="k-footnote compact-note"><ul class="compact-note-list"><li><strong>吳志揚任期：</strong>既有文化與公園基礎存在，但 2010–2014 使用／品質資料不足，不硬打完整五項分數。</li><li><strong>公平性：</strong>三任暫列 N/A；目前缺可直接比較的區域可近性與不同族群使用資料。</li></ul></div></div></section>
 
 <section class="k-section dark pub-section" id="pub-final"><div class="k-final"><div class="num">10｜最後判讀</div><h2>所以，桃園這些年的公共空間和文化生活，有真的進步嗎？</h2><p><strong>有，而且這一類是比較容易直接看得到的進步。</strong>公園從傳統遊具轉向共融與特色化，圖書館館舍、館藏與借閱都成長，桃園也逐步長出木博館、書法館、兒童美術館與文創園區。</p><p><strong>鄭文燦八年</strong>最大的特色是補文化設施與公共空間基礎量能；<strong>張善政任內</strong>則延續跨任期館舍，並把既有公園與文化場館往品質與營運推進。這裡所稱的「張任內成果」，主要指後續施工、開放、營運與使用結果，不把鄭任內已完成的競圖、規劃或主體施工重新歸給張。</p><p>但桃園市立美術館母館至2026｜張善政仍未正式開館，而且還不能證明每個行政區居民都同樣容易享受到高品質公共空間。</p><p>所以目前最準確的結論是：<strong>公共空間與文化生活確實變豐富了；下一階段要驗證的是既有空間能不能長期好用、好營運，而且不要只集中在少數城市節點。</strong></p></div></section>
 
 <section class="k-section white pub-section" id="pub-sources"><div class="k-wrap"><div class="k-section-head"><div><div class="k-side-no">資料來源</div><div class="k-side-title">這一頁如何避免<br>把館舍與活動堆成政績表？</div></div><div><h2 class="k-main-title">公園用工務與審計資料；閱讀用公共圖書館統計；文化館舍逐案追正式開工、開館與最新營運狀態。</h2></div></div>
 <div class="pub-source-list"><a href="https://news.tycg.gov.tw/News_Content.aspx?n=5016&s=305027" target="_blank" rel="noopener noreferrer">桃園市政府｜共融式公園計畫<small>2020｜鄭文燦：746座公園、364座有遊戲場、45座共融或特色遊戲場開放或施工。</small></a><a href="https://www.tycg.gov.tw/NewsPage_Content.aspx?n=7&s=1152160" target="_blank" rel="noopener noreferrer">桃園市主計處｜公共圖書館閱讀力<small>2015｜鄭文燦至2019｜鄭文燦圖書館所數、館藏與閱讀指標。</small></a><a href="https://ws.tycg.gov.tw/Download.ashx?icon=.pdf&n=5qGD5ZyS5biC56uL5ZyW5pu46aSo5ZyW5pu45YCf6Zax5Lq65qyh5oCn5Yil5YiG5p6QLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNjYvcmVsZmlsZS8xMDU2OC8xNTkwMzkyLzAwMzI2Mzg3LTE2MjktNDU2Yy04MWNmLWExNjI0N2U4NDVhMi5wZGY%3D" target="_blank" rel="noopener noreferrer">桃園市立圖書館｜2024｜張善政借閱統計分析<small>2024｜張善政：全年借閱1,610萬3,363冊、借閱人次469萬2,830。</small></a></div>
 <details class="pub-source-more"><summary>查看更多資料來源</summary><div class="pub-source-list"><a href="https://news.tycg.gov.tw/News_Content.aspx?n=5016&s=316427" target="_blank" rel="noopener noreferrer">桃園市政府｜2021｜鄭文燦年6＋1處旗艦型遊戲場<small>2021｜鄭文燦：列出的7處名單與2025｜張善政完成啟用的7座特色公園相同，用於跨任期從提出到完成的過程成果怎麼算。</small></a><a href="https://ws.tycg.gov.tw/001/Upload/152/relfile/18575/1243240/4.pdf" target="_blank" rel="noopener noreferrer">審計部｜桃園公園共融場域審核意見<small>2021–2022｜鄭文燦：797座公園，並指出部分行政區共融場域服務量能差距；最高與最低每場平均服務幼年人口相差13,468人。</small></a><a href="https://www.tycg.gov.tw/NewsPage_Content.aspx?n=7&s=1595140" target="_blank" rel="noopener noreferrer">桃園市政府｜7＋5全齡特色公園<small>2025｜張善政：承接2021｜鄭文燦已列名的同批6＋1公園，完成7座整建啟用並續推5座；「7座跨7區」不是張任內才形成。</small></a><a href="https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=497565" target="_blank" rel="noopener noreferrer">桃園市政府｜新總館開館<small>2022｜鄭文燦：新總館正式開館試營運。</small></a><a href="https://tmofa.tycg.gov.tw/ch/services/executive-info" target="_blank" rel="noopener noreferrer">桃園市立美術館｜館群從提出到完成的過程<small>確認書法館、兒童美術館與母館各階段。</small></a><a href="https://tmofa.tycg.gov.tw/ch/news/latest-news/638" target="_blank" rel="noopener noreferrer">桃園市立美術館｜母館最新時程<small>2026｜張善政仍在竣工與營運準備階段。</small></a></div></details>
-<div class="k-footnote"><strong>資料限制：</strong>公園總座數、遊戲場數、特色公園數是不同統計；2021–2022｜鄭文燦的審計資料可以確認當時存在行政區可及性差距，但目前缺少可直接比較的新資料判斷差距是否已消失。圖書館2020–2021｜鄭文燦受疫情影響；2024｜張善政借閱1,610萬冊是全市圖書館系統數據、並含班級書箱，不是新總館單館。不同文化活動人次不做直接加總。</div></div></section>
+<div class="k-footnote compact-note"><strong>資料限制</strong><ul class="compact-note-list"><li>公園總座數、遊戲場數、特色公園數是不同統計。</li><li>2021–2022｜鄭文燦可確認有行政區可及性差距；目前缺新資料判斷是否已消失。</li><li>2024｜張善政 1,610 萬冊是全市圖書館系統借閱，含班級書箱，不是新總館單館。</li><li>不同文化活動人次不直接加總。</li></ul></div></div></section>
 </div>`}
 
 </script>
@@ -8033,7 +8303,8 @@ rows:[['這項可以證明什麼','這是一個有量化前後比較的小型試
 return `<div class="k-page">
 <div class="k-subnav"><div class="inner"><a href="#government">快速結論</a><a href="#government/gov-q">市民六問</a><a href="#government/gov-history">數位治理沿革</a><a href="#government/gov-1999">1999服務</a><a href="#government/gov-online">線上申辦</a><a href="#government/gov-timing">申請案件時效</a><a href="#government/gov-data">資料與治理</a><a href="#government/gov-control">政府能控制多少</a><a href="#government/gov-period">四個時期</a><a href="#government/gov-reading">怎麼讀科技政績</a><a href="#government/gov-score">政府表現</a><a href="#government/gov-final">最後判讀</a><a href="#government/gov-sources">資料來源</a></div></div>
 
-<section class="k-top"><div class="k-wrap"><div class="k-hero"><div class="k-hero-grid"><div><div class="k-kicker">🏛️ 第 13 類｜政府效能與數位服務</div><h1 class="k-title">桃園市府辦事情，真的變得更快、更方便嗎？</h1><p class="k-subtitle">這一頁不把「智慧城市得獎」直接當成市民成果，而是追1999、線上申辦、市民卡、資料公開、跨局處整合與人工智慧工具，確認科技最後有沒有少填一張表、少跑一趟、少等一點時間。</p><div class="gov-range"><span>2010–2014｜吳志揚</span><span>2014–2022｜鄭文燦</span><span>2022–2026｜張善政</span></div></div><div class="k-answer"><small>這一頁目前看到的核心答案</small><strong>桃園的數位治理是長期累積，不是任何一任從零開始。鄭文燦任內有市民卡、資訊科技局與線上服務擴張；張善政任內則進一步做組織整併、生成式人工智慧試辦、新版市民卡應用程式與網路e指通重構。方向明確，但目前能證明「市民真的省多少時間」的量化結果仍以少數工具為主，還不足以宣稱整個市府效能已出現全面跳升。</strong><div class="k-answer-meta">科技工具 ≠ 市民成果｜得獎 ≠ 全市效率｜組織整併 ≠ 從零創建｜工具級量化不外推成城市級成果</div></div></div></div>
+<section class="k-top"><div class="k-wrap"><div class="k-hero"><div class="k-hero-grid"><div><div class="k-kicker">🏛️ 第 13 類｜政府效能與數位服務</div><h1 class="k-title">桃園市府辦事情，真的變得更快、更方便嗎？</h1><p class="k-subtitle">這一頁不把「智慧城市得獎」直接當成市民成果，而是追1999、線上申辦、市民卡、資料公開、跨局處整合與人工智慧工具，確認科技最後有沒有少填一張表、少跑一趟、少等一點時間。</p></div><div class="k-answer"><small>這一頁目前看到的核心答案</small><ul class="k-answer-core-list"><li>鄭文燦八年間是桃園數位治理制度化的重要階段。市民卡、1999 擴充、資訊科技局與線上服務陸續建立。</li><li>但工具變多，不等於市民真的省下多少時間；目前可量化的使用結果仍有限。</li><li>張善政任內再推組織整併、生成式 AI、新版市民卡 App 與網路 e 指通重構，但還不足以證明整體市府效能全面提升。</li></ul>
+<div class="k-answer-meta">科技工具 ≠ 市民成果｜得獎 ≠ 全市效率｜組織整併 ≠ 從零建立</div></div></div></div>
 
 <div class="k-stat-grid"><div class="k-stat"><small>1999全期累計</small><strong>409萬+</strong><span class="k-side-note">2009開辦至2026/8/31｜跨任期累積</span></div><div class="k-stat"><small>開放資料平台快照</small><strong>1,200個資料集</strong><span class="k-side-note">截至2026｜跨任期累積到張任內</span></div><div class="k-stat"><small>人民申請效能資料</small><strong>2017/9｜鄭文燦起</strong><span class="k-side-note">可追依限辦結與平均辦理天數</span></div><div class="k-stat"><small>人工智慧小型試辦</small><strong>－20.75秒</strong><span class="k-side-note">2023｜張善政｜每通平均通話時間</span></div></div>
 </div></section>
@@ -8056,11 +8327,11 @@ return `<div class="k-page">
 <section class="k-section white gov-section" id="gov-1999"><div class="k-wrap"><div class="k-section-head"><div><div class="k-side-no">03｜1999：服務很多，真的比較有效率嗎？</div><div class="k-side-title">一個很好的例子，<br>教我們不要把科技成效放大。</div></div><div><h2 class="k-main-title">張任內的人工智慧試辦有量化前後比較，但目前只能視為小型工具級證據。</h2></div></div>
 <div class="gov-year-grid"><div class="gov-year"><small>2009｜朱立倫</small><strong>開辦</strong><small>24小時1999熱線</small></div><div class="gov-year"><small>2017｜鄭文燦</small><strong>多元化</strong><small>文字＋手語視訊</small></div><div class="gov-year"><small>2023｜張善政</small><strong>4人試辦</strong><small>生成式人工智慧人機協作</small></div><div class="gov-year"><small>截至2026/8/31｜張善政任內快照</small><strong>409萬+</strong><small>2009開辦以來跨任期累計進線</small></div></div>
 <div class="gov-two"><div class="gov-case"><div class="k-kicker">2023｜張善政</div><div class="big">－20.75秒</div><p>4位話務人員、近1個月資料比較中，整體平均通話時間縮短。</p></div><div class="gov-case"><div class="k-kicker">2023｜張善政</div><div class="big">約10.2%</div><p>該小型比較中的通話時間節省比例；複雜社福問題效果較有限。</p></div></div>
-<div class="gov-warning"><small>不能外推</small><strong>「1999四人試辦省10.2%」不等於「桃園市政府效率提升10.2%」。</strong><p>這個數字只證明一個特定話務工具，在特定人員與短期試驗下有改善。要稱為城市級效能，還需要更長期、更多服務類型的等待時間、完成率與滿意度資料。</p></div></div></section>
+<div class="gov-warning compact-note"><small>不能外推</small><strong>「1999四人試辦省10.2%」不等於「桃園市政府效率提升10.2%」。</strong><ul class="compact-note-list"><li>只證明特定話務工具在 4 人、短期試驗下有改善。</li><li>要稱為城市級效能，還需更長期、多服務類型的等待時間、完成率與滿意度。</li></ul></div></div></section>
 
 <section class="k-section beige gov-section" id="gov-online"><div class="k-wrap"><div class="k-section-head"><div><div class="k-side-no">04｜線上申辦與數位身分</div><div class="k-side-title">真正有感的數位政府，<br>是少跑一趟、少填一次。</div></div><div><h2 class="k-main-title">新版市民卡應用程式與桃園網路e指通顯示，市府正把會員、申辦、繳費與案件查詢往較集中的入口整合。</h2></div></div>
 <div class="gov-year-grid"><div class="gov-year"><small>2015｜鄭文燦</small><strong>市民卡</strong><small>7項服務、25項功能</small></div><div class="gov-year"><small>2022｜鄭文燦</small><strong>300＋項</strong><small>線上繳費入口規費服務</small></div><div class="gov-year"><small>2025｜張善政</small><strong>新版應用程式</strong><small>數位碼＋分眾通知＋繳費</small></div><div class="gov-year"><small>2026｜張善政</small><strong>新版e指通</strong><small>申辦流程與會員資料整合</small></div></div>
-<div class="k-highlight">這些都能算「服務能力／服務落地」進步。人民申請案件時效另有官方長期資料，但針對「線上化本身」目前仍缺可直接比較的全市序列告訴我們：多少臨櫃案件轉成線上、平均少跑幾趟、一次辦成率提高多少。因此不能只因平台上線就推論整體洽公效率已大幅提升。</div></div></section>
+<div class="k-highlight compact-note"><ul class="compact-note-list"><li>平台與線上服務增加，可以算服務能力／落地進步。</li><li>但目前缺全市長期序列回答：多少臨櫃轉線上、少跑幾趟、一次辦成率提高多少。</li><li>因此不能只因平台上線，就推論整體洽公效率大幅提升。</li></ul></div></div></section>
 
 
 <section class="k-section white gov-section" id="gov-timing"><div class="k-wrap">
@@ -8073,14 +8344,14 @@ return `<div class="k-page">
 <div class="gov-year"><small>目前判讀</small><strong>先不排市長名次</strong><small>需完成機關對齊、案件量加權與統計方式整理</small></div>
 </div>
 
-<div class="gov-warning"><small>怎麼讀行政效率資料</small><strong>行政效率資料有，但不能直接拿不同局處的平均辦理天數做簡單比較。</strong><p>不同局處的案件類型、法定期限與案件量差異很大，跨年又可能遇到組織調整。若直接把各機關的平均辦理天數做簡單平均，容易把案件結構差異誤認成市府效率差異。因此本頁把這套資料作為政府效能的重要證據來源，但在完成機關對齊、案件量加權與統計方式整理前，不直接做跨任期排名。</p></div>
+<div class="gov-warning compact-note"><small>怎麼讀行政效率資料</small><strong>行政效率資料有，但不能直接拿不同局處的平均辦理天數做簡單比較。</strong><ul class="compact-note-list"><li>不同局處的案件類型、法定期限與案件量不同，跨年還可能遇到組織調整。</li><li>直接平均容易把案件結構差異誤認成效率差異。</li><li>完成機關對齊、案件量加權與統計方式整理前，不做跨任期排名。</li></ul></div>
 
 <div class="k-highlight"><strong>對評分的影響：</strong>這套資料讓第13類不再只是「數位工具頁」，因為未來可以真正追「人民申請是否依限辦結、平均花多少天」。但在完整清理前，目前三任的「實際成果」仍維持保守評分，不因科技工具數量提高。</div>
 </div></section>
 
 <section class="k-section beige gov-section" id="gov-data"><div class="k-wrap"><div class="k-section-head"><div><div class="k-side-no">06｜資料公開與跨局處治理</div><div class="k-side-title">資料有打開，<br>系統也有逐步整合。</div></div><div><h2 class="k-main-title">截至2026｜張善政任內的平台快照為1,200個資料集；這是歷任累積到當下的資料庫存，不是張任內單獨建立1,200個資料集。</h2></div></div>
 <div class="gov-year-grid"><div class="gov-year"><small>2015｜鄭文燦起</small><strong>開放資料</strong><small>平台可見大量早期公開資料集</small></div><div class="gov-year"><small>2018｜鄭文燦</small><strong>資訊科技局</strong><small>資料與系統治理制度化</small></div><div class="gov-year"><small>2024｜張善政</small><strong>智慧城鄉發展委員會</strong><small>資訊科技＋研考功能整併</small></div><div class="gov-year"><small>截至2026｜張善政任內快照</small><strong>1,200</strong><small>跨任期累積資料集數｜7,636筆資源／34機關</small></div></div>
-<div class="gov-warning"><small>有資料 ≠ 資料已經回答問題</small><strong>開放資料平台讓外部研究有條件驗證政府，但資料量與組織整併本身都不是市民實際成果。</strong><p>真正的政府效能還要回到申請案件是否依限完成、臨櫃是否減少、線上申辦是否一次辦成，以及跨局處問題是否真的更快解決。</p></div></div></section>
+<div class="gov-warning compact-note"><small>有資料 ≠ 資料已經回答問題</small><strong>開放資料平台讓外部研究有條件驗證政府，但資料量與組織整併本身都不是市民實際成果。</strong><ul class="compact-note-list"><li>真正結果要看申請是否依限完成、臨櫃是否減少、線上申辦是否一次辦成。</li><li>也要看跨局處問題是否真的更快解決。</li></ul></div></div></section>
 
 <section class="k-section beige gov-section" id="gov-control"><div class="k-wrap"><div class="k-section-head"><div><div class="k-side-no">07｜政府能控制多少</div><div class="k-side-title">地方政府影響很高，<br>但不是完全沒有外部限制。</div></div><div><h2 class="k-main-title">市府內部流程、申辦平台、1999與資料公開多由地方政府直接設計與管理，因此可算入本任的程度高；中央法規、身分驗證與共用系統仍會限制部分流程。</h2></div></div><div class="k-control"><div><small>地方政府影響程度</small><div class="level">高</div><p>系統設計、跨局處整合、客服與申辦流程多由市府直接決定。</p></div><div><h3>地方政府可以直接影響</h3><ul><li>1999與市政信箱流程</li><li>線上申辦與案件查詢</li><li>市民卡與數位服務整合</li><li>資料公開品質</li><li>跨局處資訊系統與人工智慧工具</li></ul></div><div><h3>仍有外部限制</h3><ul><li>中央身分驗證與戶政介接</li><li>全國法規要求</li><li>資安與個資限制</li><li>不同市民的數位能力</li><li>中央共用系統維護</li></ul></div></div></div></section>
 
@@ -8118,17 +8389,17 @@ return `<div class="k-page">
 <a href="https://opendata.tycg.gov.tw/datalist/ac782f02-c6cf-4960-950b-17e1c58918db" target="_blank" rel="noopener noreferrer">桃園市政府｜人民申請案件統計<small>平台資源目前可回溯至106年9月（2017/9｜鄭文燦），欄位含依限／逾限辦結、平均限辦日數、平均辦理天數與平均逾期天數；本頁因機關、案件結構與法定期限差異，不直接拼成跨任期排行榜。</small></a>
 <a href="https://opendata.tycg.gov.tw/datalist/0b26eb52-4b09-406a-a1a3-1b9546944859" target="_blank" rel="noopener noreferrer">桃園市政府｜一般公文時效資料<small>2023｜張善政起持續公開新版月資料，作為透明度與後續研究基礎。</small></a>
 </div></details>
-<div class="k-footnote"><strong>資料限制：</strong>1999的409萬2,627通是2009開辦後的跨任期累計，不是張善政任內獨立成果；人工智慧20.75秒是4人、近1個月的小型前後比較，只代表平均通話時間縮短；1,200個資料集是截至2026｜張善政的跨任期平台庫存；人民申請資料雖可回溯至2017/9｜鄭文燦，但必須先做機關對齊、案件量加權與法定期限統計方式整理，才能公平比較任期。</div></div></section>
+<div class="k-footnote compact-note"><strong>資料限制</strong><ul class="compact-note-list"><li>1999 的 409萬2,627 通是 2009 開辦後跨任期累計，不是張任獨立成果。</li><li>人工智慧 20.75 秒是 4 人、近 1 個月的小型前後比較。</li><li>1,200 個資料集是截至 2026｜張善政的跨任期平台庫存。</li><li>人民申請資料可回溯 2017/9｜鄭文燦，但需先做機關對齊、案件量加權與法定期限整理，才能公平比較。</li></ul></div></div></section>
 </div>`}
 
 
 </script>
 <script data-source="js/pages/dashboard.js">
 function dashboard(){
-const termData=[{"key": "2014–2018｜鄭文燦第一任", "period": "2014–2018", "name": "鄭文燦｜第一任", "className": "", "core": 9, "s1": 7, "s2": 2, "a": 7, "b": 2, "supplement": 8, "joint": 1, "status": "已完成同一套標準壓力測試"}, {"key": "2018–2022｜鄭文燦第二任", "period": "2018–2022", "name": "鄭文燦｜第二任", "className": "", "core": 4, "s1": 2, "s2": 2, "a": 3, "b": 1, "supplement": 9, "joint": 1, "status": "已完成同一套標準壓力測試"}, {"key": "2022–2026｜張善政第一任", "period": "2022–2026｜截至 2026 年 9 月 8 日", "name": "張善政｜第一任", "className": "current", "core": 5, "s1": 2, "s2": 3, "a": 3, "b": 2, "supplement": 5, "joint": 1, "status": "任期尚未結束｜截至2026-09-08"}];
-const categoryMatrix=[{"no": "01", "title": "都市更新與城市空間", "route": "urban", "counts": [1, 0, 1]}, {"no": "02", "title": "公共空間與文化生活", "route": "culture", "counts": [3, 0, 0]}, {"no": "03", "title": "城市發展與經濟", "route": "economy", "counts": [0, 1, 0]}, {"no": "04", "title": "社會安全網與全齡照顧", "route": "care", "counts": [1, 0, 0]}, {"no": "05", "title": "交通與移動", "route": "transport", "counts": [1, 0, 0]}, {"no": "06", "title": "治安與詐騙", "route": "safety", "counts": [0, 0, 0]}, {"no": "07", "title": "財政與預算", "route": "finance", "counts": [0, 0, 0]}, {"no": "08", "title": "教育與學習", "route": "education", "counts": [0, 0, 3]}, {"no": "09", "title": "環境與永續", "route": "environment", "counts": [2, 1, 0]}, {"no": "10", "title": "醫療與健康", "route": "health", "counts": [0, 1, 1]}, {"no": "11", "title": "居住與住宅負擔", "route": "housing", "counts": [1, 0, 0]}, {"no": "12", "title": "勞動與就業", "route": "labor", "counts": [0, 0, 0]}, {"no": "13", "title": "政府效能與數位服務", "route": "government", "counts": [0, 1, 0]}];
-const coreByTerm={"2014–2018｜鄭文燦第一任": [{"id": "Z1-02", "term": "2014–2018｜鄭文燦第一任", "category": "11｜居住與住宅負擔", "name": "市級社會住宅政策體系", "date": "2016（官方可確認政策公開期）", "decision": "本任實質新啟動｜前任已有政策規劃", "reason": "2014前任已有福利宅政策與示範基地規劃，但現有證據仍停留在政策宣布與前期規劃。鄭第一任成立住宅發展處、編列15億元住宅基金、選定首階段基地並進入設計／工程鏈，才跨入實質執行。", "scale": "S1｜重大／結構型", "autonomy": "B｜中央框架下地方自主加碼", "compare": "核心比較", "cross": "前任：政策提出與規劃；鄭第一任：制度化、執行預算與工程推進。", "source1": "https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=631778", "source2": "https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=635741", "confidence": "高"}, {"id": "Z1-03", "term": "2014–2018｜鄭文燦第一任", "category": "05｜交通與移動", "name": "桃園公共自行車 YouBike 系統", "date": "2016-02-04", "decision": "本任實質新啟動｜前任只有可行性評估", "reason": "103年前任可確認有公共自行車建置可行性評估；104年11月桃園才正式開始建置，105年2月4日正式營運。", "scale": "S2｜全市服務型", "autonomy": "A｜地方自主新創", "compare": "核心比較", "cross": "前任：可行性評估；鄭第一任：正式建置與營運。", "source1": "https://news.tycg.gov.tw/News_Content.aspx?n=5016&s=301034", "source2": "https://www.taiwanbuying.com.tw/ShowOrgYearClose.ASP?OrgID=11542&Y=2014", "confidence": "高"}, {"id": "Z1-05", "term": "2014–2018｜鄭文燦第一任", "category": "09｜環境與永續", "name": "桃園市發展低碳綠色城市自治條例", "date": "2016-07-01", "decision": "新啟動", "reason": "為任內形成的獨立地方自治法規。", "scale": "S1｜重大／結構型", "autonomy": "B｜中央框架下地方自主加碼", "compare": "核心比較", "cross": "後續淨零自治條例屬不同法規，但需標示制度演進關係。", "source1": "https://gazette.tycg.gov.tw/TYBulletin/Home/ViewMain/129", "source2": null, "confidence": "高"}, {"id": "Z1-06", "term": "2014–2018｜鄭文燦第一任", "category": "02｜公共空間與文化生活", "name": "桃園市立圖書館新總館計畫", "date": "2016", "decision": "本任實質新啟動｜前任只有公開倡議", "reason": "前任曾公開倡議直轄市級圖書總館，但未找到前任已完成執行預算、正式核定或設計／工程採購。104年度已明定先期規劃及專案管理並進入PCM發包。", "scale": "S1｜重大／結構型", "autonomy": "A｜地方自主新創", "compare": "核心比較", "cross": "前任：倡議；鄭第一任：正式行政化與專案執行。", "source1": "https://www.natnews.com.tw/news/news-35494.html", "source2": "https://pwb.tycg.gov.tw/News_Content.aspx?n=5035&s=799568", "confidence": "高"}, {"id": "Z1-07", "term": "2014–2018｜鄭文燦第一任", "category": "02｜公共空間與文化生活", "name": "橫山書法藝術館計畫", "date": "2017-09-08（可確認動工）", "decision": "新啟動", "reason": "為獨立文化場館專案，至少可確認任內已進入正式工程。", "scale": "S1｜重大／結構型", "autonomy": "A｜地方自主新創", "compare": "核心比較", "cross": "2021開館屬鄭文燦第二任任內交付。", "source1": "https://www.tycg.gov.tw/NewsPage_Content.aspx?n=7&s=1147135", "source2": "https://www.tycg.gov.tw/NewsPage_Content.aspx?n=7&s=1147371", "confidence": "中高"}, {"id": "Z1-09", "term": "2014–2018｜鄭文燦第一任", "category": "01｜都市更新與城市空間", "name": "市府主導公辦都市更新機制／中興巷首案", "date": "2017-01-16（首案可確認節點）", "decision": "新啟動", "reason": "以『制度＋首件旗艦案』合併算1筆，避免把每個公辦都更基地拆成多筆。", "scale": "S1｜重大／結構型", "autonomy": "A｜地方自主新創", "compare": "核心比較", "cross": "後續東門、中興巷施工與完工屬推進／交付。", "source1": "https://ohd.tycg.gov.tw/News.aspx?n=8631&sms=12599", "source2": "https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=303014", "confidence": "高"}, {"id": "Z1-10", "term": "2014–2018｜鄭文燦第一任", "category": "02｜公共空間與文化生活", "name": "桃園市立美術館／母館計畫", "date": "2018", "decision": "本任實質新啟動｜前任只有公開倡議", "reason": "前任曾公開提出美術館構想；鄭第一任才查到正式選址小組、專業評估、基地確定與規劃設計費等可核實專案鏈。", "scale": "S1｜重大／結構型", "autonomy": "A｜地方自主新創", "compare": "核心比較", "cross": "前任：倡議；鄭第一任：正式選址、評估與設計工程鏈。", "source1": "https://www.natnews.com.tw/news/news-35494.html", "source2": "https://www.tycg.gov.tw/News_Content.aspx?n=95&s=287982", "confidence": "高"}, {"id": "Z1-13", "term": "2014–2018｜鄭文燦第一任", "category": "09｜環境與永續", "name": "桃園生質能中心 BOT 專案", "date": "2018-10-22", "decision": "新啟動", "reason": "具獨立重大建設專案、合約與生命週期。", "scale": "S1｜重大／結構型", "autonomy": "A｜地方自主新創", "compare": "核心比較", "cross": "後續興建與營運屬跨任期推進／交付。", "source1": "https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=639436", "source2": "https://tydep.tycg.gov.tw/News_Content.aspx?n=20082&s=1355088", "confidence": "高"}, {"id": "Z1-16", "term": "2014–2018｜鄭文燦第一任", "category": "04｜社會安全網與全齡照顧", "name": "「三讚福利」／333生育育兒福利包", "date": "2015-01~04", "decision": "新啟動", "reason": "為升格後新建立的市級福利政策包；為避免拆碎，生育津貼、育兒津貼、老人健保補助合併算1筆。", "scale": "S2｜全市服務型", "autonomy": "A｜地方自主新創", "compare": "核心比較", "cross": "中央後續推出0-6歲國家一起養，不改變桃園104年地方政策的起點。", "source1": "https://news.tycg.gov.tw/News_Content.aspx?n=5016&s=300243", "source2": "https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=300392", "confidence": "高"}], "2018–2022｜鄭文燦第二任": [{"id": "Z2-06", "term": "2018–2022｜鄭文燦第二任", "category": "09｜環境與永續", "name": "桃園2050淨零路徑", "date": "2022", "decision": "新啟動", "reason": "2022官方資料已明確記載桃園提出2050淨零路徑。", "scale": "S1｜重大／結構型", "autonomy": "B｜中央框架下地方自主加碼", "compare": "核心比較", "cross": "2023張任公布『新版淨零路徑』屬修訂，不另算新啟動。", "source1": "https://www.tycg.gov.tw/News_Content.aspx?n=10&s=318575", "source2": "https://www.tycg.gov.tw/NewsPage_Content.aspx?n=7&s=1155688", "confidence": "高"}, {"id": "Z2-07", "term": "2018–2022｜鄭文燦第二任", "category": "13｜政府效能與數位服務", "name": "桃園市線上繳費連結入口網", "date": "2022-12-20", "decision": "新啟動", "reason": "在交接日前正式上線，具有獨立入口與跨機關繳費整合功能。", "scale": "S2｜全市服務型", "autonomy": "A｜地方自主新創", "compare": "核心比較", "cross": "後續新版入口屬改版／升級。", "source1": "https://www.mpay.tycg.gov.tw/TYCGPayWeb/portal/Index", "source2": null, "confidence": "高"}, {"id": "Z2-12", "term": "2018–2022｜鄭文燦第二任", "category": "03｜城市發展與經濟", "name": "ICLEI生態物流社群主席城市／桃園生態物流政策體系", "date": "2019-10-27", "decision": "新啟動", "reason": "2019起形成具明確政策框架、專案治理與後續示範區的城市級生態物流政策，不是單一活動。", "scale": "S1｜重大／結構型", "autonomy": "A｜地方自主新創", "compare": "核心比較", "cross": "不把生態物流專案辦公室、6大示範區、55項政策逐項拆開重複計數。", "source1": "https://www.tycg.gov.tw/NewsPage_Content.aspx?n=7&s=1150575", "source2": "https://icleikcc.org/article/news_detail2/13", "confidence": "高"}, {"id": "Z2-13", "term": "2018–2022｜鄭文燦第二任", "category": "10｜醫療與健康", "name": "桃食安心資訊平台", "date": "2022-03-08", "decision": "新啟動", "reason": "具獨立平台與全市性食安服務；官方稱全國首創，並納入大量餐飲與食材資料。", "scale": "S2｜全市服務型", "autonomy": "A｜地方自主新創", "compare": "核心比較", "cross": "食藥署開放資料屬資料來源，不等於中央要求地方必須建置此平台。", "source1": "https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=315927", "source2": "https://gazette.tycg.gov.tw/TYBulletin/Home/ViewMain/447", "confidence": "高"}], "2022–2026｜張善政第一任": [{"id": "C1-02", "term": "2022–2026｜張善政第一任", "category": "08｜教育與學習", "name": "國中小免費營養午餐", "date": "2023", "decision": "新啟動", "reason": "具獨立、全市性教育福利政策。", "scale": "S2｜全市服務型", "autonomy": "A｜地方自主新創", "compare": "核心比較", "cross": "後續年度延續不重複計。", "source1": "https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=538442", "source2": null, "confidence": "高"}, {"id": "C1-06", "term": "2022–2026｜張善政第一任", "category": "10｜醫療與健康", "name": "桃園市立醫院新設計畫", "date": "2023（啟動選址評估）；2025-02定址八德", "decision": "新啟動", "reason": "前任曾多次討論市立醫院等概念，但目前這套『19處選址→八德定址→醫院設立計畫→都市計畫變更』專案鏈在張任形成；115年8月內政部都委會已通過八德總院4.8公頃醫院用地都市計畫變更，已明顯超過單純評估。", "scale": "S1｜重大／結構型", "autonomy": "A｜地方自主新創", "compare": "核心比較", "cross": "保留為張任實質新啟動；但公開頁註明前任已有市立醫院概念與其他方案。", "source1": "https://news.tycg.gov.tw/News_Content.aspx?n=5016&s=1782059", "source2": "https://urdb.tycg.gov.tw/News_Content.aspx?n=10724&s=1674145&sms=14379", "confidence": "高"}, {"id": "C1-12", "term": "2022–2026｜張善政第一任", "category": "01｜都市更新與城市空間", "name": "都更專案辦公室＋防災都更／民間申請公辦都更機制", "date": "2024-08-30", "decision": "新啟動", "reason": "以『一組整合型都更加速政策包』合併算1筆，避免辦公室與兩項子機制各算一筆。", "scale": "S1｜重大／結構型", "autonomy": "B｜中央框架下地方自主加碼", "compare": "核心比較", "cross": "後續個案核定、施工不逐案新增計數。", "source1": "https://ohd.tycg.gov.tw/News_Content.aspx?n=8601&s=1351155&sms=12585", "source2": "https://ohd.tycg.gov.tw/News_Content.aspx?n=15462&s=1346678", "confidence": "高"}, {"id": "C1-15", "term": "2022–2026｜張善政第一任", "category": "08｜教育與學習", "name": "國中小免費教科書", "date": "2026（115學年度）", "decision": "新啟動", "reason": "具獨立全市性教育福利政策與明確實施年度。", "scale": "S2｜全市服務型", "autonomy": "A｜地方自主新創", "compare": "核心比較", "cross": "後續年度延續不重複計。", "source1": "https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=1615189", "source2": null, "confidence": "高"}, {"id": "C1-26", "term": "2022–2026｜張善政第一任", "category": "08｜教育與學習", "name": "5歲幼兒教育助學金（幼兒園大班免學雜費加碼）", "date": "2023-02", "decision": "新啟動", "reason": "為桃園市另行編列的教育助學金，與國中小免費營養午餐為不同福利工具。", "scale": "S2｜全市服務型", "autonomy": "B｜中央框架下地方自主加碼", "compare": "核心比較", "cross": "需與中央既有幼兒教育補助分開呈現；本項列地方加碼。", "source1": "https://gazette.tycg.gov.tw/TYBulletin/Doc/11204.pdf?v=040828", "source2": "https://reiso.tycg.gov.tw/governance-plan/detail/8?tid=e2efa4cf-f21a-42da-8aa1-a71c0163aafd", "confidence": "高"}]};
-const supplementByTerm={"2014–2018｜鄭文燦第一任": [{"id": "Z1-08", "term": "2014–2018｜鄭文燦第一任", "category": "04｜社會安全網與全齡照顧", "name": "守護家庭小衛星", "date": "2017", "decision": "新啟動", "reason": "具獨立政策名稱與服務模式，官方確認自106年開始。", "scale": "S3｜專項／區域型", "autonomy": "A｜地方自主新創", "compare": "補充比較", "cross": "後續據點增加視為擴張，不再計。", "source1": "https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=319070", "source2": null, "confidence": "高"}, {"id": "Z1-11", "term": "2014–2018｜鄭文燦第一任", "category": "13｜政府效能與數位服務", "name": "桃園市政府資訊科技局", "date": "2018-03-16", "decision": "新啟動", "reason": "新成立的市府一級數位治理機關，具明確法制與組織起點。", "scale": "S4｜治理組織／平台", "autonomy": "A｜地方自主新創", "compare": "補充比較", "cross": "後續組織改制需另判斷是否屬升級／重組。", "source1": "https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=637984", "source2": null, "confidence": "高"}, {"id": "Z1-12", "term": "2014–2018｜鄭文燦第一任", "category": "09｜環境與永續", "name": "桃園市海岸管理處", "date": "2018", "decision": "新啟動", "reason": "任內新設海岸專責治理機構；官方公報可確認107年成立。", "scale": "S4｜治理組織／平台", "autonomy": "A｜地方自主新創", "compare": "補充比較", "cross": "後續海岸治理成果屬執行與交付。", "source1": "https://gazette.tycg.gov.tw/TYBulletin/Home/ViewDetails/?cid=10721&classStr=%E5%B0%88%E8%BC%89", "source2": null, "confidence": "中高"}, {"id": "Z1-14", "term": "2014–2018｜鄭文燦第一任", "category": "02｜公共空間與文化生活", "name": "桃園市兒童美術館服務", "date": "2017-05-13", "decision": "補充新服務｜與市立美術館體系去重", "reason": "兒童美術館服務確實於鄭第一任出現，但與後續桃園市立美術館體系高度同源；為避免同一美術館體系重複計數，不列核心。", "scale": "S3｜專項／區域型", "autonomy": "A｜地方自主新創", "compare": "補充比較", "cross": "保留為文化服務創新補充案例。", "source1": "https://tmofa.tycg.gov.tw/images/upload/publication/33_60092df32d088.pdf", "source2": "https://tmofa.tycg.gov.tw/ch/library/journal-search/chapter/4", "confidence": "高"}, {"id": "Z1-18", "term": "2014–2018｜鄭文燦第一任", "category": "12｜勞動與就業", "name": "桃園市政府青年事務局", "date": "2015-04-01", "decision": "新啟動", "reason": "建立專責青年治理的一級機關；與單一青年補助方案不同。", "scale": "S4｜治理組織／平台", "autonomy": "A｜地方自主新創", "compare": "補充比較", "cross": "後續青創基地與活動屬該治理體系下的執行成果，不逐項全部重複計。", "source1": "https://news.tycg.gov.tw/News_Content.aspx?n=5016&s=631723", "source2": "https://news.tycg.gov.tw/News_Content.aspx?n=5016&s=633829", "confidence": "高"}, {"id": "Z1-19", "term": "2014–2018｜鄭文燦第一任", "category": "04｜社會安全網與全齡照顧", "name": "桃園市政府性別平等辦公室", "date": "2016-04-26", "decision": "新啟動", "reason": "新設跨局處性平治理辦公室，具明確成立日期。", "scale": "S4｜治理組織／平台", "autonomy": "A｜地方自主新創", "compare": "補充比較", "cross": "屬治理組織，不與重大建設直接比規模。", "source1": "https://www.oge.tycg.gov.tw/cp.aspx?n=19025", "source2": "https://sab.tycg.gov.tw/News_Content.aspx?n=7303&s=704417", "confidence": "高"}, {"id": "Z1-20", "term": "2014–2018｜鄭文燦第一任", "category": "04｜社會安全網與全齡照顧", "name": "桃園市新住民聯合服務中心", "date": "2017", "decision": "新啟動", "reason": "建立新住民第一線專責服務窗口，具明確服務對象與機制。", "scale": "S3｜專項／區域型", "autonomy": "A｜地方自主新創", "compare": "補充比較", "cross": "新住民事務委員會、文化會館等需避免與同一治理脈絡過度拆分。", "source1": "https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=636689", "source2": "https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=637952", "confidence": "高"}, {"id": "Z1-21", "term": "2014–2018｜鄭文燦第一任", "category": "10｜醫療與健康", "name": "公共疫苗專業配送制度", "date": "2018-03-01", "decision": "新啟動", "reason": "屬公共衛生流程制度創新，非單純擴大既有疫苗補助。", "scale": "S3｜專項／區域型", "autonomy": "A｜地方自主新創", "compare": "補充比較", "cross": "107年時配送至253家合約醫療院所；屬專項型，不與醫院建設等重大項目同尺度。", "source1": "https://news.tycg.gov.tw/News_Content.aspx?n=5016&s=637971", "source2": "https://www.tycg.gov.tw/NewsPage_Content.aspx?n=7&s=1148898", "confidence": "高"}], "2018–2022｜鄭文燦第二任": [{"id": "Z2-04", "term": "2018–2022｜鄭文燦第二任", "category": "09｜環境與永續", "name": "桃園市政府永續發展會", "date": "2021", "decision": "新啟動", "reason": "具正式跨局處治理機制與明確成立年份。", "scale": "S4｜治理組織／平台", "autonomy": "B｜中央框架下地方自主加碼", "compare": "補充比較", "cross": "後續政策與VLR不另重複計為同一制度。", "source1": "https://tydep.tycg.gov.tw/News_Content.aspx?n=20082&s=1359246", "source2": null, "confidence": "高"}, {"id": "Z2-05", "term": "2018–2022｜鄭文燦第二任", "category": "06｜治安與詐騙", "name": "AI巡防系統", "date": "2021-02", "decision": "新啟動｜治理平台", "reason": "2021起確為新開發的AI巡防系統，且覆蓋全市、提升警務效率；但它主要是警方內部執勤／預警系統，和免費午餐、公共自行車等直接市民服務不同尺度。", "scale": "S4｜治理組織／平台", "autonomy": "A｜地方自主新創", "compare": "補充比較", "cross": "保留為第二任新啟動，但移到治理平台補充層，不進核心件數。", "source1": "https://www.typd.gov.tw/index.php?action=view&catid=551&cid=10&id=757&pg=0", "source2": "https://www.tycg.gov.tw/News_Content.aspx?n=10&s=314918", "confidence": "高"}, {"id": "Z2-09", "term": "2018–2022｜鄭文燦第二任", "category": "13｜政府效能與數位服務", "name": "市政資料治理暨大數據分析／Azure混合雲治理平台", "date": "2022-01-12", "decision": "新啟動", "reason": "建立跨局處市政資料治理基礎設施，與既有市民卡前台服務不同。", "scale": "S4｜治理組織／平台", "autonomy": "B｜中央框架下地方自主加碼", "compare": "補充比較", "cross": "在亞洲・矽谷等中央數位轉型框架下推動，但平台設計與導入屬地方主動。", "source1": "https://www.tycg.gov.tw/NewsPage_Content.aspx?n=7&s=1153814", "source2": "https://www.tycg.gov.tw/NewsPage_Content.aspx?n=7&s=1154904", "confidence": "高"}, {"id": "Z2-14", "term": "2018–2022｜鄭文燦第二任", "category": "02｜公共空間與文化生活", "name": "台地－桃園社造資訊網／社造一站式申請", "date": "2019建置；2020正式上線", "decision": "新啟動", "reason": "建立跨局處社造資訊整合與補助申請平台，降低社區申請行政成本。", "scale": "S4｜治理組織／平台", "autonomy": "A｜地方自主新創", "compare": "補充比較", "cross": "屬治理／申請平台，不與重大建設或全市福利直接同尺度比較。", "source1": "https://taidi.tycg.gov.tw/Community/Knowledge", "source2": "https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=317727", "confidence": "高"}, {"id": "Z2-15", "term": "2018–2022｜鄭文燦第二任", "category": "12｜勞動與就業", "name": "中高齡及高齡勞動力再運用獎勵計畫", "date": "2021", "decision": "新啟動", "reason": "官方明確記載110年起推出且為全國首創，屬地方針對中高齡再就業的專項獎勵。", "scale": "S3｜專項／區域型", "autonomy": "A｜地方自主新創", "compare": "補充比較", "cross": "中央另有繼續僱用高齡者等方案，本項為桃園自行推出的勞工端獎勵。", "source1": "https://www.tycg.gov.tw/NewsPage_Content.aspx?n=7&s=1399358", "source2": "https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=313042", "confidence": "高"}, {"id": "Z2-16", "term": "2018–2022｜鄭文燦第二任", "category": "12｜勞動與就業", "name": "外國籍婦幼諮詢服務中心／移工生育諮詢暨安置措施", "date": "2022-05-19", "decision": "新啟動", "reason": "為桃園大量移工人口設置的專項婦幼服務，有獨立服務中心與安置機制。", "scale": "S3｜專項／區域型", "autonomy": "B｜中央框架下地方自主加碼", "compare": "補充比較", "cross": "官方明確寫明市府『率先配合勞動部計畫』，因此不標成完全地方自主。", "source1": "https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=317188", "source2": null, "confidence": "高"}, {"id": "Z2-17", "term": "2018–2022｜鄭文燦第二任", "category": "06｜治安與詐騙", "name": "智慧救災派遣（救災車組派遣＋智慧車輛監控＋車聯網）", "date": "2021", "decision": "新啟動", "reason": "2021起形成桃園消防局自己的救災車組智慧派遣與車聯網管理模式，後續有可量化救災效率成果。", "scale": "S4｜治理組織／平台", "autonomy": "A｜地方自主新創", "compare": "補充比較", "cross": "中央消防署已有119基礎系統，本項只計桃園自行加上的救災車組／IoT派遣治理層，不把中央基礎系統算地方新創。", "source1": "https://www.smart-taoyuan.tw/City/Case/11", "source2": "https://ws.tycg.gov.tw/001/Upload/152/relfile/18575/1243240/4.pdf", "confidence": "高"}, {"id": "Z2-18", "term": "2018–2022｜鄭文燦第二任", "category": "11｜居住與住宅負擔", "name": "實價登錄2.0申報後24小時便民查詢服務", "date": "2020-07-01", "decision": "新啟動", "reason": "中央實價登錄2.0本身是全國制度，不算地方新政；僅把桃園額外設計的24小時查詢服務視為地方加值。", "scale": "S3｜專項／區域型", "autonomy": "B｜中央框架下地方自主加碼", "compare": "補充比較", "cross": "粒度較小，因此只放補充比較。", "source1": "https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=305674", "source2": "https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=305906", "confidence": "高"}, {"id": "Z2-19", "term": "2018–2022｜鄭文燦第二任", "category": "12｜勞動與就業", "name": "銀領就業Bar／銀髮人才專屬求職服務據點", "date": "2022-09-05", "decision": "新啟動", "reason": "建立中高齡專屬實體求職服務據點，與中高齡再運用獎勵金屬不同政策工具。", "scale": "S3｜專項／區域型", "autonomy": "A｜地方自主新創", "compare": "補充比較", "cross": "同屬中高齡就業政策群，但一個是獎勵制度、一個是專責服務據點，因此保留為兩筆專項服務。", "source1": "https://oes.tycg.gov.tw/News_Content.aspx?n=8400&s=980487", "source2": null, "confidence": "高"}], "2022–2026｜張善政第一任": [{"id": "C1-03", "term": "2022–2026｜張善政第一任", "category": "03｜城市發展與經濟", "name": "智慧製造服務中心", "date": "2023", "decision": "新啟動", "reason": "具獨立產業服務平台與成立年份。", "scale": "S3｜專項／區域型", "autonomy": "A｜地方自主新創", "compare": "補充比較", "cross": "2025升級為智慧產業學院屬升級，不另算第2筆。", "source1": "https://www.tycg.gov.tw/NewsPage_Content.aspx?n=7&s=1616907", "source2": "https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=1577532", "confidence": "高"}, {"id": "C1-07", "term": "2022–2026｜張善政第一任", "category": "10｜醫療與健康", "name": "復興區洗腎中心", "date": "2023（招標中）；2025-02-27揭牌", "decision": "新啟動", "reason": "具獨立設施與服務；官方2023資料已可確認任內進入正式建置。", "scale": "S3｜專項／區域型", "autonomy": "A｜地方自主新創", "compare": "補充比較", "cross": "2025揭牌與服務屬同一項目的任內交付。", "source1": "https://news.tycg.gov.tw/News_Content.aspx?n=5016&s=785439", "source2": "https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=1431266", "confidence": "高"}, {"id": "C1-08", "term": "2022–2026｜張善政第一任", "category": "04｜社會安全網與全齡照顧", "name": "桃園市政府婦幼發展局", "date": "2024-01-01", "decision": "新啟動", "reason": "全國首創婦幼專責局，具法制與組織起點。", "scale": "S4｜治理組織／平台", "autonomy": "A｜地方自主新創", "compare": "補充比較", "cross": "婦幼衛生所等後續服務是否獨立計數另依設施／服務粒度判斷。", "source1": "https://www.taoyuan-land.tycg.gov.tw/Epaper_Send.aspx?s=28FA1E36DD28DECD", "source2": "https://dowcd.tycg.gov.tw/News_Content.aspx?n=18817&s=1451982", "confidence": "高"}, {"id": "C1-09", "term": "2022–2026｜張善政第一任", "category": "10｜醫療與健康", "name": "婦幼衛生所", "date": "2025-04", "decision": "新啟動", "reason": "具有獨立公共衛生服務機構與服務內容，非單純組織改名。", "scale": "S3｜專項／區域型", "autonomy": "A｜地方自主新創", "compare": "補充比較", "cross": "官方資料有4/2揭牌與4/7服務日期差異，均落同任期。", "source1": "https://reiso.tycg.gov.tw/governance-plan/detail/8?tid=aab0d3b2-dcf0-42b3-87e7-a08172caac18", "source2": "https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=1445850", "confidence": "高"}, {"id": "C1-10", "term": "2022–2026｜張善政第一任", "category": "06｜治安與詐騙", "name": "數位科技戰情中心", "date": "2024", "decision": "新啟動", "reason": "具獨立數位治安治理中心與跨系統整合功能。", "scale": "S4｜治理組織／平台", "autonomy": "A｜地方自主新創", "compare": "補充比較", "cross": "既有2021 AI巡防系統接入屬承接整合，不把AI巡防再算張任新創。", "source1": "https://news.tycg.gov.tw/News_Content.aspx?n=5016&s=1371828", "source2": null, "confidence": "高"}]};
+const termData=[{"key":"2014–2018｜鄭文燦第一任","period":"2014–2018","name":"鄭文燦｜第一任","className":"","core":11,"s1":7,"s2":4,"a":8,"b":3,"supplement":8,"joint":1,"status":"已完成同一套標準壓力測試"},{"key":"2018–2022｜鄭文燦第二任","period":"2018–2022","name":"鄭文燦｜第二任","className":"","core":4,"s1":2,"s2":2,"a":3,"b":1,"supplement":9,"joint":1,"status":"已完成同一套標準壓力測試"},{"key":"2022–2026｜張善政第一任","period":"2022–2026｜截至 2026 年 9 月 15 日","name":"張善政｜第一任","className":"current","core":9,"s1":2,"s2":7,"a":6,"b":3,"supplement":7,"joint":1,"status":"任期尚未結束｜截至2026-09-15"}];
+const categoryMatrix=[{"no":"01","title":"都市更新與城市空間","route":"urban","counts":[1,0,1]},{"no":"02","title":"公共空間與文化生活","route":"culture","counts":[3,0,0]},{"no":"03","title":"城市發展與經濟","route":"economy","counts":[0,1,0]},{"no":"04","title":"社會安全網與全齡照顧","route":"care","counts":[1,0,2]},{"no":"05","title":"交通與移動","route":"transport","counts":[1,0,0]},{"no":"06","title":"治安與詐騙","route":"safety","counts":[0,0,0]},{"no":"07","title":"財政與預算","route":"finance","counts":[0,0,0]},{"no":"08","title":"教育與學習","route":"education","counts":[0,0,3]},{"no":"09","title":"環境與永續","route":"environment","counts":[2,1,0]},{"no":"10","title":"醫療與健康","route":"health","counts":[2,1,3]},{"no":"11","title":"居住與住宅負擔","route":"housing","counts":[1,0,0]},{"no":"12","title":"勞動與就業","route":"labor","counts":[0,0,0]},{"no":"13","title":"政府效能與數位服務","route":"government","counts":[0,1,0]}];
+const coreByTerm={"2014–2018｜鄭文燦第一任":[{"id":"Z1-02","term":"2014–2018｜鄭文燦第一任","category":"11｜居住與住宅負擔","name":"市級社會住宅政策體系","date":"2016（官方可確認政策公開期）","decision":"本任實質新啟動｜前任已有政策規劃","reason":"2014前任已有福利宅政策與示範基地規劃，但現有證據仍停留在政策宣布與前期規劃。鄭第一任成立住宅發展處、編列15億元住宅基金、選定首階段基地並進入設計／工程鏈，才跨入實質執行。","scale":"S1｜重大／結構型","autonomy":"B｜中央框架下地方自主加碼","compare":"核心比較","cross":"前任：政策提出與規劃；鄭第一任：制度化、執行預算與工程推進。","source1":"https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=631778","source2":"https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=635741","confidence":"高"},{"id":"Z1-03","term":"2014–2018｜鄭文燦第一任","category":"05｜交通與移動","name":"桃園公共自行車 YouBike 系統","date":"2016-02-04","decision":"本任實質新啟動｜前任只有可行性評估","reason":"103年前任可確認有公共自行車建置可行性評估；104年11月桃園才正式開始建置，105年2月4日正式營運。","scale":"S2｜全市服務型","autonomy":"A｜地方自主新創","compare":"核心比較","cross":"前任：可行性評估；鄭第一任：正式建置與營運。","source1":"https://news.tycg.gov.tw/News_Content.aspx?n=5016&s=301034","source2":"https://www.taiwanbuying.com.tw/ShowOrgYearClose.ASP?OrgID=11542&Y=2014","confidence":"高"},{"id":"Z1-05","term":"2014–2018｜鄭文燦第一任","category":"09｜環境與永續","name":"桃園市發展低碳綠色城市自治條例","date":"2016-07-01","decision":"新啟動","reason":"為任內形成的獨立地方自治法規。","scale":"S1｜重大／結構型","autonomy":"B｜中央框架下地方自主加碼","compare":"核心比較","cross":"後續淨零自治條例屬不同法規，但需標示制度演進關係。","source1":"https://gazette.tycg.gov.tw/TYBulletin/Home/ViewMain/129","source2":null,"confidence":"高"},{"id":"Z1-06","term":"2014–2018｜鄭文燦第一任","category":"02｜公共空間與文化生活","name":"桃園市立圖書館新總館計畫","date":"2016","decision":"本任實質新啟動｜前任只有公開倡議","reason":"前任曾公開倡議直轄市級圖書總館，但未找到前任已完成執行預算、正式核定或設計／工程採購。104年度已明定先期規劃及專案管理並進入PCM發包。","scale":"S1｜重大／結構型","autonomy":"A｜地方自主新創","compare":"核心比較","cross":"前任：倡議；鄭第一任：正式行政化與專案執行。","source1":"https://www.natnews.com.tw/news/news-35494.html","source2":"https://pwb.tycg.gov.tw/News_Content.aspx?n=5035&s=799568","confidence":"高"},{"id":"Z1-07","term":"2014–2018｜鄭文燦第一任","category":"02｜公共空間與文化生活","name":"橫山書法藝術館計畫","date":"2017-09-08（可確認動工）","decision":"新啟動","reason":"為獨立文化場館專案，至少可確認任內已進入正式工程。","scale":"S1｜重大／結構型","autonomy":"A｜地方自主新創","compare":"核心比較","cross":"2021開館屬鄭文燦第二任任內交付。","source1":"https://www.tycg.gov.tw/NewsPage_Content.aspx?n=7&s=1147135","source2":"https://www.tycg.gov.tw/NewsPage_Content.aspx?n=7&s=1147371","confidence":"中高"},{"id":"Z1-09","term":"2014–2018｜鄭文燦第一任","category":"01｜都市更新與城市空間","name":"市府主導公辦都市更新機制／中興巷首案","date":"2017-01-16（首案可確認節點）","decision":"新啟動","reason":"以『制度＋首件旗艦案』合併算1筆，避免把每個公辦都更基地拆成多筆。","scale":"S1｜重大／結構型","autonomy":"A｜地方自主新創","compare":"核心比較","cross":"後續東門、中興巷施工與完工屬推進／交付。","source1":"https://ohd.tycg.gov.tw/News.aspx?n=8631&sms=12599","source2":"https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=303014","confidence":"高"},{"id":"Z1-10","term":"2014–2018｜鄭文燦第一任","category":"02｜公共空間與文化生活","name":"桃園市立美術館／母館計畫","date":"2018","decision":"本任實質新啟動｜前任只有公開倡議","reason":"前任曾公開提出美術館構想；鄭第一任才查到正式選址小組、專業評估、基地確定與規劃設計費等可核實專案鏈。","scale":"S1｜重大／結構型","autonomy":"A｜地方自主新創","compare":"核心比較","cross":"前任：倡議；鄭第一任：正式選址、評估與設計工程鏈。","source1":"https://www.natnews.com.tw/news/news-35494.html","source2":"https://www.tycg.gov.tw/News_Content.aspx?n=95&s=287982","confidence":"高"},{"id":"Z1-13","term":"2014–2018｜鄭文燦第一任","category":"09｜環境與永續","name":"桃園生質能中心 BOT 專案","date":"2018-10-22","decision":"新啟動","reason":"具獨立重大建設專案、合約與生命週期。","scale":"S1｜重大／結構型","autonomy":"A｜地方自主新創","compare":"核心比較","cross":"後續興建與營運屬跨任期推進／交付。","source1":"https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=639436","source2":"https://tydep.tycg.gov.tw/News_Content.aspx?n=20082&s=1355088","confidence":"高"},{"id":"Z1-16","term":"2014–2018｜鄭文燦第一任","category":"04｜社會安全網與全齡照顧","name":"「三讚福利」／333生育育兒福利包","date":"2015-01~04","decision":"新啟動","reason":"為升格後新建立的市級福利政策包；為避免拆碎，生育津貼、育兒津貼、老人健保補助合併算1筆。","scale":"S2｜全市服務型","autonomy":"A｜地方自主新創","compare":"核心比較","cross":"中央後續推出0-6歲國家一起養，不改變桃園104年地方政策的起點。","source1":"https://news.tycg.gov.tw/News_Content.aspx?n=5016&s=300243","source2":"https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=300392","confidence":"高"},{"id":"Z1-17","term":"2014–2018｜鄭文燦第一任","category":"10｜醫療與健康","name":"健康幸福家庭補助計畫","date":"2015-04-15","decision":"新啟動","reason":"2015年新推出的桃園地方生育健康方案，整合婚後孕前健康檢查、孕期羊膜穿刺與人工生殖補助，屬獨立全市性服務。","scale":"S2｜全市服務型","autonomy":"A｜地方自主新創","compare":"核心比較","cross":"後續擴充檢查與補助內容屬同一制度延伸，不重複計數。","source1":"https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=633529","source2":"https://news.tycg.gov.tw/News_Content.aspx?Create=1&n=5016&s=300475","confidence":"高"},{"id":"Z1-22","term":"2014–2018｜鄭文燦第一任","category":"10｜醫療與健康","name":"桃園市民醫療小管家","date":"2015-09","decision":"新啟動","reason":"2015年新啟動地方整合型社區醫療服務，串聯責任醫院、診所與藥局，將醫療照護延伸進社區與家庭。","scale":"S2｜全市服務型","autonomy":"B｜中央框架下地方自主加碼","compare":"核心比較","cross":"健保已有家庭醫師與基層照護制度；本項只計桃園自行建立的跨院所整合服務模式。","source1":"https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=633708","source2":null,"confidence":"高"}],"2018–2022｜鄭文燦第二任":[{"id":"Z2-06","term":"2018–2022｜鄭文燦第二任","category":"09｜環境與永續","name":"桃園2050淨零路徑","date":"2022","decision":"新啟動","reason":"2022官方資料已明確記載桃園提出2050淨零路徑。","scale":"S1｜重大／結構型","autonomy":"B｜中央框架下地方自主加碼","compare":"核心比較","cross":"2023張任公布『新版淨零路徑』屬修訂，不另算新啟動。","source1":"https://www.tycg.gov.tw/News_Content.aspx?n=10&s=318575","source2":"https://www.tycg.gov.tw/NewsPage_Content.aspx?n=7&s=1155688","confidence":"高"},{"id":"Z2-07","term":"2018–2022｜鄭文燦第二任","category":"13｜政府效能與數位服務","name":"桃園市線上繳費連結入口網","date":"2022-12-20","decision":"新啟動","reason":"在交接日前正式上線，具有獨立入口與跨機關繳費整合功能。","scale":"S2｜全市服務型","autonomy":"A｜地方自主新創","compare":"核心比較","cross":"後續新版入口屬改版／升級。","source1":"https://www.mpay.tycg.gov.tw/TYCGPayWeb/portal/Index","source2":null,"confidence":"高"},{"id":"Z2-12","term":"2018–2022｜鄭文燦第二任","category":"03｜城市發展與經濟","name":"ICLEI生態物流社群主席城市／桃園生態物流政策體系","date":"2019-10-27","decision":"新啟動","reason":"2019起形成具明確政策框架、專案治理與後續示範區的城市級生態物流政策，不是單一活動。","scale":"S1｜重大／結構型","autonomy":"A｜地方自主新創","compare":"核心比較","cross":"不把生態物流專案辦公室、6大示範區、55項政策逐項拆開重複計數。","source1":"https://www.tycg.gov.tw/NewsPage_Content.aspx?n=7&s=1150575","source2":"https://icleikcc.org/article/news_detail2/13","confidence":"高"},{"id":"Z2-13","term":"2018–2022｜鄭文燦第二任","category":"10｜醫療與健康","name":"桃食安心資訊平台","date":"2022-03-08","decision":"新啟動","reason":"具獨立平台與全市性食安服務；官方稱全國首創，並納入大量餐飲與食材資料。","scale":"S2｜全市服務型","autonomy":"A｜地方自主新創","compare":"核心比較","cross":"食藥署開放資料屬資料來源，不等於中央要求地方必須建置此平台。","source1":"https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=315927","source2":"https://gazette.tycg.gov.tw/TYBulletin/Home/ViewMain/447","confidence":"高"}],"2022–2026｜張善政第一任":[{"id":"C1-02","term":"2022–2026｜張善政第一任","category":"08｜教育與學習","name":"國中小免費營養午餐","date":"2023","decision":"新啟動","reason":"具獨立、全市性教育福利政策。","scale":"S2｜全市服務型","autonomy":"A｜地方自主新創","compare":"核心比較","cross":"後續年度延續不重複計。","source1":"https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=538442","source2":null,"confidence":"高"},{"id":"C1-06","term":"2022–2026｜張善政第一任","category":"10｜醫療與健康","name":"桃園市立醫院新設計畫","date":"2023（啟動選址評估）；2025-02定址八德","decision":"新啟動","reason":"前任曾多次討論市立醫院等概念，但目前這套『19處選址→八德定址→醫院設立計畫→都市計畫變更』專案鏈在張任形成；115年8月內政部都委會已通過八德總院4.8公頃醫院用地都市計畫變更，已明顯超過單純評估。","scale":"S1｜重大／結構型","autonomy":"A｜地方自主新創","compare":"核心比較","cross":"保留為張任實質新啟動；但公開頁註明前任已有市立醫院概念與其他方案。","source1":"https://news.tycg.gov.tw/News_Content.aspx?n=5016&s=1782059","source2":"https://urdb.tycg.gov.tw/News_Content.aspx?n=10724&s=1674145&sms=14379","confidence":"高"},{"id":"C1-12","term":"2022–2026｜張善政第一任","category":"01｜都市更新與城市空間","name":"都更專案辦公室＋防災都更／民間申請公辦都更機制","date":"2024-08-30","decision":"新啟動","reason":"以『一組整合型都更加速政策包』合併算1筆，避免辦公室與兩項子機制各算一筆。","scale":"S1｜重大／結構型","autonomy":"B｜中央框架下地方自主加碼","compare":"核心比較","cross":"後續個案核定、施工不逐案新增計數。","source1":"https://ohd.tycg.gov.tw/News_Content.aspx?n=8601&s=1351155&sms=12585","source2":"https://ohd.tycg.gov.tw/News_Content.aspx?n=15462&s=1346678","confidence":"高"},{"id":"C1-15","term":"2022–2026｜張善政第一任","category":"08｜教育與學習","name":"國中小免費教科書","date":"2026（115學年度）","decision":"新啟動","reason":"具獨立全市性教育福利政策與明確實施年度。","scale":"S2｜全市服務型","autonomy":"A｜地方自主新創","compare":"核心比較","cross":"後續年度延續不重複計。","source1":"https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=1615189","source2":null,"confidence":"高"},{"id":"C1-26","term":"2022–2026｜張善政第一任","category":"08｜教育與學習","name":"5歲幼兒教育助學金（幼兒園大班免學雜費加碼）","date":"2023-02","decision":"新啟動","reason":"為桃園市另行編列的教育助學金，與國中小免費營養午餐為不同福利工具。","scale":"S2｜全市服務型","autonomy":"B｜中央框架下地方自主加碼","compare":"核心比較","cross":"需與中央既有幼兒教育補助分開呈現；本項列地方加碼。","source1":"https://gazette.tycg.gov.tw/TYBulletin/Doc/11204.pdf?v=040828","source2":"https://reiso.tycg.gov.tw/governance-plan/detail/8?tid=e2efa4cf-f21a-42da-8aa1-a71c0163aafd","confidence":"高"},{"id":"C1-27","term":"2022–2026｜張善政第一任","category":"04｜社會安全網與全齡照顧","name":"好孕專車","date":"2024-03-08","decision":"新啟動","reason":"2024年正式上路的全市孕產婦交通服務，每次懷孕提供9,000元乘車補助、每趟最高250元，具有獨立制度與服務流程。","scale":"S2｜全市服務型","autonomy":"A｜地方自主新創","compare":"核心比較","cross":"後續擴大車隊、服務範圍與兒童安全座椅等屬同一服務體系延伸，不另重複計數。","source1":"https://www.dayuan.tycg.gov.tw/News_Content.aspx?n=7664&s=1376213","source2":"https://dowcd.tycg.gov.tw/News_Content.aspx?Create=1&n=18052&s=1511276","confidence":"高"},{"id":"C1-28","term":"2022–2026｜張善政第一任","category":"04｜社會安全網與全齡照顧","name":"定點臨時托育服務","date":"2023-10","decision":"新啟動","reason":"2023年10月正式開辦新的定點臨托制度，讓家長可在固定托育據點短時送托，後續再快速擴大據點。","scale":"S2｜全市服務型","autonomy":"A｜地方自主新創","compare":"核心比較","cross":"既有居家保母臨托不等於本項定點臨托制度；後續據點擴張仍算同一政策。","source1":"https://sab.tycg.gov.tw/News_Content.aspx?n=7303&s=1027210","source2":null,"confidence":"高"},{"id":"C1-29","term":"2022–2026｜張善政第一任","category":"10｜醫療與健康","name":"產後憂鬱心理諮商計畫","date":"2023-05-10","decision":"新啟動","reason":"桃園2023年新建立全市產後心理健康服務，具獨立預算、篩檢、心理諮商與中醫調理機制，後續再擴大為孕產婦暨婦女心理健康促進計畫。","scale":"S2｜全市服務型","autonomy":"A｜地方自主新創","compare":"核心比較","cross":"與既有高風險孕產婦追蹤屬不同政策工具；2024後擴大服務對象不另重複計數。","source1":"https://www.tycg.gov.tw/News_Content.aspx?n=10&s=724752","source2":"https://sdgs.tycg.gov.tw/News_Content.aspx?n=17893&s=1261493","confidence":"高"},{"id":"C1-30","term":"2022–2026｜張善政第一任","category":"10｜醫療與健康","name":"新生兒自費篩檢地方補助","date":"2024起；2026擴大","decision":"新啟動／地方加碼","reason":"中央已有21項公費新生兒篩檢，桃園2024起另補助SMA，2026再擴至10項自費篩檢，每案最高補助2,000元，形成地方加碼制度。","scale":"S2｜全市服務型","autonomy":"B｜中央框架下地方自主加碼","compare":"核心比較","cross":"只計桃園額外補助的自費篩檢與自付額，不把中央公費篩檢算成地方新創。","source1":"https://dowcd.tycg.gov.tw/News_Content.aspx?n=16345&s=1619357","source2":null,"confidence":"高"}]};
+const supplementByTerm={"2014–2018｜鄭文燦第一任":[{"id":"Z1-08","term":"2014–2018｜鄭文燦第一任","category":"04｜社會安全網與全齡照顧","name":"守護家庭小衛星","date":"2017","decision":"新啟動","reason":"具獨立政策名稱與服務模式，官方確認自106年開始。","scale":"S3｜專項／區域型","autonomy":"A｜地方自主新創","compare":"補充比較","cross":"後續據點增加視為擴張，不再計。","source1":"https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=319070","source2":null,"confidence":"高"},{"id":"Z1-11","term":"2014–2018｜鄭文燦第一任","category":"13｜政府效能與數位服務","name":"桃園市政府資訊科技局","date":"2018-03-16","decision":"新啟動","reason":"新成立的市府一級數位治理機關，具明確法制與組織起點。","scale":"S4｜治理組織／平台","autonomy":"A｜地方自主新創","compare":"補充比較","cross":"後續組織改制需另判斷是否屬升級／重組。","source1":"https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=637984","source2":null,"confidence":"高"},{"id":"Z1-12","term":"2014–2018｜鄭文燦第一任","category":"09｜環境與永續","name":"桃園市海岸管理處","date":"2018","decision":"新啟動","reason":"任內新設海岸專責治理機構；官方公報可確認107年成立。","scale":"S4｜治理組織／平台","autonomy":"A｜地方自主新創","compare":"補充比較","cross":"後續海岸治理成果屬執行與交付。","source1":"https://gazette.tycg.gov.tw/TYBulletin/Home/ViewDetails/?cid=10721&classStr=%E5%B0%88%E8%BC%89","source2":null,"confidence":"中高"},{"id":"Z1-14","term":"2014–2018｜鄭文燦第一任","category":"02｜公共空間與文化生活","name":"桃園市兒童美術館服務","date":"2017-05-13","decision":"補充新服務｜與市立美術館體系去重","reason":"兒童美術館服務確實於鄭第一任出現，但與後續桃園市立美術館體系高度同源；為避免同一美術館體系重複計數，不列核心。","scale":"S3｜專項／區域型","autonomy":"A｜地方自主新創","compare":"補充比較","cross":"保留為文化服務創新補充案例。","source1":"https://tmofa.tycg.gov.tw/images/upload/publication/33_60092df32d088.pdf","source2":"https://tmofa.tycg.gov.tw/ch/library/journal-search/chapter/4","confidence":"高"},{"id":"Z1-18","term":"2014–2018｜鄭文燦第一任","category":"12｜勞動與就業","name":"桃園市政府青年事務局","date":"2015-04-01","decision":"新啟動","reason":"建立專責青年治理的一級機關；與單一青年補助方案不同。","scale":"S4｜治理組織／平台","autonomy":"A｜地方自主新創","compare":"補充比較","cross":"後續青創基地與活動屬該治理體系下的執行成果，不逐項全部重複計。","source1":"https://news.tycg.gov.tw/News_Content.aspx?n=5016&s=631723","source2":"https://news.tycg.gov.tw/News_Content.aspx?n=5016&s=633829","confidence":"高"},{"id":"Z1-19","term":"2014–2018｜鄭文燦第一任","category":"04｜社會安全網與全齡照顧","name":"桃園市政府性別平等辦公室","date":"2016-04-26","decision":"新啟動","reason":"新設跨局處性平治理辦公室，具明確成立日期。","scale":"S4｜治理組織／平台","autonomy":"A｜地方自主新創","compare":"補充比較","cross":"屬治理組織，不與重大建設直接比規模。","source1":"https://www.oge.tycg.gov.tw/cp.aspx?n=19025","source2":"https://sab.tycg.gov.tw/News_Content.aspx?n=7303&s=704417","confidence":"高"},{"id":"Z1-20","term":"2014–2018｜鄭文燦第一任","category":"04｜社會安全網與全齡照顧","name":"桃園市新住民聯合服務中心","date":"2017","decision":"新啟動","reason":"建立新住民第一線專責服務窗口，具明確服務對象與機制。","scale":"S3｜專項／區域型","autonomy":"A｜地方自主新創","compare":"補充比較","cross":"新住民事務委員會、文化會館等需避免與同一治理脈絡過度拆分。","source1":"https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=636689","source2":"https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=637952","confidence":"高"},{"id":"Z1-21","term":"2014–2018｜鄭文燦第一任","category":"10｜醫療與健康","name":"公共疫苗專業配送制度","date":"2018-03-01","decision":"新啟動","reason":"屬公共衛生流程制度創新，非單純擴大既有疫苗補助。","scale":"S3｜專項／區域型","autonomy":"A｜地方自主新創","compare":"補充比較","cross":"107年時配送至253家合約醫療院所；屬專項型，不與醫院建設等重大項目同尺度。","source1":"https://news.tycg.gov.tw/News_Content.aspx?n=5016&s=637971","source2":"https://www.tycg.gov.tw/NewsPage_Content.aspx?n=7&s=1148898","confidence":"高"}],"2018–2022｜鄭文燦第二任":[{"id":"Z2-04","term":"2018–2022｜鄭文燦第二任","category":"09｜環境與永續","name":"桃園市政府永續發展會","date":"2021","decision":"新啟動","reason":"具正式跨局處治理機制與明確成立年份。","scale":"S4｜治理組織／平台","autonomy":"B｜中央框架下地方自主加碼","compare":"補充比較","cross":"後續政策與VLR不另重複計為同一制度。","source1":"https://tydep.tycg.gov.tw/News_Content.aspx?n=20082&s=1359246","source2":null,"confidence":"高"},{"id":"Z2-05","term":"2018–2022｜鄭文燦第二任","category":"06｜治安與詐騙","name":"AI巡防系統","date":"2021-02","decision":"新啟動｜治理平台","reason":"2021起確為新開發的AI巡防系統，且覆蓋全市、提升警務效率；但它主要是警方內部執勤／預警系統，和免費午餐、公共自行車等直接市民服務不同尺度。","scale":"S4｜治理組織／平台","autonomy":"A｜地方自主新創","compare":"補充比較","cross":"保留為第二任新啟動，但移到治理平台補充層，不進核心件數。","source1":"https://www.typd.gov.tw/index.php?action=view&catid=551&cid=10&id=757&pg=0","source2":"https://www.tycg.gov.tw/News_Content.aspx?n=10&s=314918","confidence":"高"},{"id":"Z2-09","term":"2018–2022｜鄭文燦第二任","category":"13｜政府效能與數位服務","name":"市政資料治理暨大數據分析／Azure混合雲治理平台","date":"2022-01-12","decision":"新啟動","reason":"建立跨局處市政資料治理基礎設施，與既有市民卡前台服務不同。","scale":"S4｜治理組織／平台","autonomy":"B｜中央框架下地方自主加碼","compare":"補充比較","cross":"在亞洲・矽谷等中央數位轉型框架下推動，但平台設計與導入屬地方主動。","source1":"https://www.tycg.gov.tw/NewsPage_Content.aspx?n=7&s=1153814","source2":"https://www.tycg.gov.tw/NewsPage_Content.aspx?n=7&s=1154904","confidence":"高"},{"id":"Z2-14","term":"2018–2022｜鄭文燦第二任","category":"02｜公共空間與文化生活","name":"台地－桃園社造資訊網／社造一站式申請","date":"2019建置；2020正式上線","decision":"新啟動","reason":"建立跨局處社造資訊整合與補助申請平台，降低社區申請行政成本。","scale":"S4｜治理組織／平台","autonomy":"A｜地方自主新創","compare":"補充比較","cross":"屬治理／申請平台，不與重大建設或全市福利直接同尺度比較。","source1":"https://taidi.tycg.gov.tw/Community/Knowledge","source2":"https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=317727","confidence":"高"},{"id":"Z2-15","term":"2018–2022｜鄭文燦第二任","category":"12｜勞動與就業","name":"中高齡及高齡勞動力再運用獎勵計畫","date":"2021","decision":"新啟動","reason":"官方明確記載110年起推出且為全國首創，屬地方針對中高齡再就業的專項獎勵。","scale":"S3｜專項／區域型","autonomy":"A｜地方自主新創","compare":"補充比較","cross":"中央另有繼續僱用高齡者等方案，本項為桃園自行推出的勞工端獎勵。","source1":"https://www.tycg.gov.tw/NewsPage_Content.aspx?n=7&s=1399358","source2":"https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=313042","confidence":"高"},{"id":"Z2-16","term":"2018–2022｜鄭文燦第二任","category":"12｜勞動與就業","name":"外國籍婦幼諮詢服務中心／移工生育諮詢暨安置措施","date":"2022-05-19","decision":"新啟動","reason":"為桃園大量移工人口設置的專項婦幼服務，有獨立服務中心與安置機制。","scale":"S3｜專項／區域型","autonomy":"B｜中央框架下地方自主加碼","compare":"補充比較","cross":"官方明確寫明市府『率先配合勞動部計畫』，因此不標成完全地方自主。","source1":"https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=317188","source2":null,"confidence":"高"},{"id":"Z2-17","term":"2018–2022｜鄭文燦第二任","category":"06｜治安與詐騙","name":"智慧救災派遣（救災車組派遣＋智慧車輛監控＋車聯網）","date":"2021","decision":"新啟動","reason":"2021起形成桃園消防局自己的救災車組智慧派遣與車聯網管理模式，後續有可量化救災效率成果。","scale":"S4｜治理組織／平台","autonomy":"A｜地方自主新創","compare":"補充比較","cross":"中央消防署已有119基礎系統，本項只計桃園自行加上的救災車組／IoT派遣治理層，不把中央基礎系統算地方新創。","source1":"https://www.smart-taoyuan.tw/City/Case/11","source2":"https://ws.tycg.gov.tw/001/Upload/152/relfile/18575/1243240/4.pdf","confidence":"高"},{"id":"Z2-18","term":"2018–2022｜鄭文燦第二任","category":"11｜居住與住宅負擔","name":"實價登錄2.0申報後24小時便民查詢服務","date":"2020-07-01","decision":"新啟動","reason":"中央實價登錄2.0本身是全國制度，不算地方新政；僅把桃園額外設計的24小時查詢服務視為地方加值。","scale":"S3｜專項／區域型","autonomy":"B｜中央框架下地方自主加碼","compare":"補充比較","cross":"粒度較小，因此只放補充比較。","source1":"https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=305674","source2":"https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=305906","confidence":"高"},{"id":"Z2-19","term":"2018–2022｜鄭文燦第二任","category":"12｜勞動與就業","name":"銀領就業Bar／銀髮人才專屬求職服務據點","date":"2022-09-05","decision":"新啟動","reason":"建立中高齡專屬實體求職服務據點，與中高齡再運用獎勵金屬不同政策工具。","scale":"S3｜專項／區域型","autonomy":"A｜地方自主新創","compare":"補充比較","cross":"同屬中高齡就業政策群，但一個是獎勵制度、一個是專責服務據點，因此保留為兩筆專項服務。","source1":"https://oes.tycg.gov.tw/News_Content.aspx?n=8400&s=980487","source2":null,"confidence":"高"}],"2022–2026｜張善政第一任":[{"id":"C1-03","term":"2022–2026｜張善政第一任","category":"03｜城市發展與經濟","name":"智慧製造服務中心","date":"2023","decision":"新啟動","reason":"具獨立產業服務平台與成立年份。","scale":"S3｜專項／區域型","autonomy":"A｜地方自主新創","compare":"補充比較","cross":"2025升級為智慧產業學院屬升級，不另算第2筆。","source1":"https://www.tycg.gov.tw/NewsPage_Content.aspx?n=7&s=1616907","source2":"https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=1577532","confidence":"高"},{"id":"C1-07","term":"2022–2026｜張善政第一任","category":"10｜醫療與健康","name":"復興區洗腎中心","date":"2023（招標中）；2025-02-27揭牌","decision":"新啟動","reason":"具獨立設施與服務；官方2023資料已可確認任內進入正式建置。","scale":"S3｜專項／區域型","autonomy":"A｜地方自主新創","compare":"補充比較","cross":"2025揭牌與服務屬同一項目的任內交付。","source1":"https://news.tycg.gov.tw/News_Content.aspx?n=5016&s=785439","source2":"https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=1431266","confidence":"高"},{"id":"C1-08","term":"2022–2026｜張善政第一任","category":"04｜社會安全網與全齡照顧","name":"桃園市政府婦幼發展局","date":"2024-01-01","decision":"新啟動","reason":"全國首創婦幼專責局，具法制與組織起點。","scale":"S4｜治理組織／平台","autonomy":"A｜地方自主新創","compare":"補充比較","cross":"婦幼衛生所等後續服務是否獨立計數另依設施／服務粒度判斷。","source1":"https://www.taoyuan-land.tycg.gov.tw/Epaper_Send.aspx?s=28FA1E36DD28DECD","source2":"https://dowcd.tycg.gov.tw/News_Content.aspx?n=18817&s=1451982","confidence":"高"},{"id":"C1-09","term":"2022–2026｜張善政第一任","category":"10｜醫療與健康","name":"婦幼衛生所","date":"2025-04","decision":"新啟動","reason":"具有獨立公共衛生服務機構與服務內容，非單純組織改名。","scale":"S3｜專項／區域型","autonomy":"A｜地方自主新創","compare":"補充比較","cross":"官方資料有4/2揭牌與4/7服務日期差異，均落同任期。","source1":"https://reiso.tycg.gov.tw/governance-plan/detail/8?tid=aab0d3b2-dcf0-42b3-87e7-a08172caac18","source2":"https://www.tycg.gov.tw/NewsPage_Content.aspx?n=10&s=1445850","confidence":"高"},{"id":"C1-10","term":"2022–2026｜張善政第一任","category":"06｜治安與詐騙","name":"數位科技戰情中心","date":"2024","decision":"新啟動","reason":"具獨立數位治安治理中心與跨系統整合功能。","scale":"S4｜治理組織／平台","autonomy":"A｜地方自主新創","compare":"補充比較","cross":"既有2021 AI巡防系統接入屬承接整合，不把AI巡防再算張任新創。","source1":"https://news.tycg.gov.tw/News_Content.aspx?n=5016&s=1371828","source2":null,"confidence":"高"},{"id":"C1-31","term":"2022–2026｜張善政第一任","category":"10｜醫療與健康","name":"凍卵營養金補助","date":"2023-04-17","decision":"新啟動","reason":"2023年開始受理，針對符合資格的女性提供凍卵營養金補助1萬元；服務對象與使用情境較特定，因此列專項服務。","scale":"S3｜專項／區域型","autonomy":"A｜地方自主新創","compare":"補充比較","cross":"與一般生育補助不同，聚焦特定年齡與完成凍卵療程者。","source1":"https://www.tycg.gov.tw/NewsPage_Content.aspx?n=7&s=1155758","source2":null,"confidence":"高"},{"id":"C1-32","term":"2022–2026｜張善政第一任","category":"04｜社會安全網與全齡照顧","name":"不利處境及多胞胎產婦到宅坐月子服務","date":"2026-01-01","decision":"新啟動","reason":"2026年新開辦到宅產後照護，提供不利處境與多胞胎產婦120至200小時的產婦照顧、育兒指導、家務與月子餐服務；因對象特定，列專項服務。","scale":"S3｜專項／區域型","autonomy":"A｜地方自主新創","compare":"補充比較","cross":"屬特定家庭支持，不與全體孕產婦服務一筆對一筆混算。","source1":"https://dowcd.tycg.gov.tw/News_Content.aspx?n=24913&s=1601326&sms=20536","source2":null,"confidence":"高"}]};
 
 const cleanLabel=s=>String(s||'').replace(/^S\d｜/,'').replace(/^[AB]｜/,'');
 const scaleLabel=s=>({
@@ -8153,7 +8424,7 @@ const renderAuditItem=item=>`<div class="audit-item">
   <p class="audit-reason">${item.reason}</p>
   ${sourceLinks(item)}
 </div>`;
-const auditGroups=(data,mode)=>termData.map(t=>`<details class="audit-group">
+const auditGroups=(data,mode)=>termData.map((t,index)=>`<details class="audit-group" id="${mode}-term-${index}">
   <summary><span>${t.name}</span><span class="audit-count">${(data[t.key]||[]).length} 項</span></summary>
   <div class="audit-list">${(data[t.key]||[]).map(renderAuditItem).join('')}</div>
 </details>`).join('');
@@ -8185,6 +8456,7 @@ return `<section class="term-dash"><div class="container">
     
   </div>
 
+  <div class="dashboard-update-note" role="note"><strong>本頁會持續更新</strong><span>隨 13 類研究補齊、官方資料更新或查核結果修正，項目與數字都可能調整。最後更新｜2026.09.16</span></div>
 
   <div class="dash-mobile-accordion dash-mobile-accordion-why" data-dashboard-accordion="why-start">
     <button type="button" class="dash-mobile-acc-head" aria-expanded="false">
@@ -8221,17 +8493,18 @@ return `<section class="term-dash"><div class="container">
     </div>
   </div>
 
-  <div class="term-grid">
-    ${termData.map(t=>`<div class="term-card ${t.className}"><div class="term-period">${t.period}</div><div class="term-name">${t.name}<span class="term-core-count">${t.core}項</span></div>
-      <div class="term-subhead">新啟動重點</div>
-      <div class="term-stat-grid">
-        <div class="term-stat"><span>重大制度／建設</span><strong>${t.s1}</strong></div>
-        <div class="term-stat"><span>全市性服務</span><strong>${t.s2}</strong></div>
-        <div class="term-stat"><span>桃園自己提出</span><strong>${t.a}</strong></div>
-        <div class="term-stat"><span>中央已有制度，桃園另外加碼</span><strong>${t.b}</strong></div>
+  <div class="term-grid term-grid-compact">
+    ${termData.map((t,index)=>{const total=t.core+t.supplement;return `<button type="button" class="term-card term-card-compact term-card-jump ${t.className}" data-term-jump="core-term-${index}" aria-label="查看${t.name}的逐筆新啟動重點">
+      <div class="term-period">${t.period}</div>
+      <div class="term-name term-name-compact">${t.name}<span class="term-core-count">${t.core}項重點</span></div>
+      <div class="term-total-note">共查到 <strong>${total} 項</strong>新行動，其中 <strong>${t.core} 項</strong>列為新啟動重點</div>
+      <div class="term-breakdown">
+        <div class="term-breakdown-row"><span class="term-breakdown-label">類型</span><div class="term-breakdown-values"><span>重大制度／建設 <strong>${t.s1}</strong></span><span>全市性服務 <strong>${t.s2}</strong></span></div></div>
+        <div class="term-breakdown-row"><span class="term-breakdown-label">來源</span><div class="term-breakdown-values"><span>桃園自己提出 <strong>${t.a}</strong></span><span>中央已有、桃園加碼 <strong>${t.b}</strong></span></div></div>
       </div>
-      <div class="metric"><div class="metric-head"><span class="metric-label">其他新做的事</span><span class="metric-value supplement">${t.supplement}</span></div><p>專項／區域服務、政府內部系統與跨局處協作機制另外列示，不併入上方數字。</p></div>
-    </div>`).join('')}
+      <div class="term-other-row"><div><strong>另外還有 ${t.supplement} 項新行動</strong><span>規模較小或服務範圍較限定，不計入上方重點</span></div><span class="term-other-count">+${t.supplement}</span></div>
+      <span class="term-card-jump-hint">看這任逐筆項目 →</span>
+    </button>`}).join('')}
   </div>
 
   <div class="dash-mobile-static-section dash-mobile-accordion-matrix">
@@ -8240,7 +8513,7 @@ return `<section class="term-dash"><div class="container">
       <span class="dash-mobile-acc-meta">13 類議題分布</span>
     </div>
   <div class="dash-section dashboard-matrix-section">
-    <div class="dash-section-head"><div><div class="eyebrow">13 類分布</div><h2>每一任把新的力氣放在哪裡？</h2></div><p>每格是目前已查核、符合上方計算標準的項目數。</p></div>
+    <div class="dash-section-head"><div><div class="eyebrow">13 類分布</div><h2>每一任把新的力氣放在哪裡？</h2></div><p>每格是目前已查核、符合上方計算標準的項目數；隨資料補齊仍可能更新。</p></div>
     <div class="dashboard-matrix-desktop">
       <div class="matrix">
         <div class="matrix-row"><div class="matrix-cell">城市議題</div><div class="matrix-cell">鄭 2014–2018</div><div class="matrix-cell">鄭 2018–2022</div><div class="matrix-cell">張 2022–2026</div></div>
@@ -8253,17 +8526,17 @@ return `<section class="term-dash"><div class="container">
       </div>
       ${mobileMatrixPanels}
     </div>
-    <div class="dash-footnote">「0」代表目前沒有找到符合這套<strong>新啟動重點</strong>計算標準的項目，不代表該任在這個領域沒有施政、沒有承接工程或沒有成果。那些內容仍在各議題研究頁與「其他重要行動」中呈現。</div>
+    <div class="dash-footnote">「0」代表目前沒有找到符合這套<strong>新啟動重點</strong>計算標準的項目，不代表該任在這個領域沒有施政、沒有承接工程或沒有成果。這是目前已查核到、符合標準的項目數，隨資料補齊仍可能更新；其他承接、擴大與跨政府推進仍在各議題研究頁與「其他重要行動」中呈現。</div>
   </div>
   </div>
 
   <div class="dash-section">
-    <div class="dash-section-head"><div><div class="eyebrow">逐筆公開</div><h2>9／4／5 到底是哪幾項？</h2></div><p>預設收合，需要時再展開看判定理由與來源。</p></div>
+    <div class="dash-section-head"><div><div class="eyebrow">逐筆公開</div><h2>11／4／9 到底是哪幾項？</h2></div><p>預設收合，需要時再展開看判定理由與來源。</p></div>
     <div class="audit-groups">${auditGroups(coreByTerm,'core')}</div>
   </div>
 
   <div class="dash-section">
-    <div class="dash-section-head"><div><div class="eyebrow">其他新做的事</div><h2>另外還有哪些新做的事，沒有和重大制度／全市性服務混在一起算？</h2></div><p>鄭1：8｜鄭2：9｜張1：5</p></div>
+    <div class="dash-section-head"><div><div class="eyebrow">其他新做的事</div><h2>另外還有哪些新做的事，沒有和重大制度／全市性服務混在一起算？</h2></div><p>鄭1：8｜鄭2：9｜張1：7</p></div>
     <div class="supplement-note"><strong>為什麼另外列？</strong> 這些項目也是真的在任內新做，但多半是專項／區域服務、政府內部系統或跨局處協作機制。如果把一個小型專項中心、一套內部系統和一座重大建設全部當成同樣「1 筆」，反而會讓比較失真。</div>
     <div class="audit-groups">${auditGroups(supplementByTerm,'supplement')}</div>
   </div>
@@ -8569,7 +8842,7 @@ function setupMobileResearchAccordions(route, anchor){
     housing:['k-long','k-six','k-control','k-support','k-period','k-score','k-sources'],
     culture:['pub-park','pub-library','pub-culture','pub-life','pub-control','pub-period','pub-reading','pub-score','pub-sources'],
     health:['j-term-quick','j-prevention','j-long','j-gap','j-hospitals','j-control','j-period','j-reading','j-score','j-sources'],
-    care:['d-childcare','d-family-support','d-protection','d-early','d-longcare','d-control','d-period','d-reading','d-score','d-sources']
+    care:['d-term-quick','d-childcare','d-family-support','d-protection','d-early','d-longcare','d-control','d-period','d-reading','d-score','d-sources']
   };
   const questionConfig={urban:'#urb-q .urb-card',transport:'#e-life .k-period-card',housing:'#k-q .k-period-card',culture:'#pub-q .pub-card',health:'#j-life .j-life-card',care:'#d-life .d-life-card'};
 
@@ -8600,8 +8873,8 @@ function setupMobileResearchAccordions(route, anchor){
     toMove.forEach(n=>body.appendChild(n));
 
     // J quick summary: keep the short section title visible, but collapse the reading note with the details on mobile.
-    if(id==='j-term-quick'){
-      const quickReadNote=head.querySelector('.j-quick-read-note');
+    if(id==='j-term-quick' || id==='d-term-quick'){
+      const quickReadNote=head.querySelector(id==='j-term-quick'?'.j-quick-read-note':'.d-quick-read-note');
       if(quickReadNote){
         quickReadNote.dataset.mobileMovedIntoBody='true';
         body.prepend(quickReadNote);
@@ -8721,6 +8994,16 @@ function setupDashboardMobileAccordions(route){
       const open=!acc.classList.contains('is-open');
       acc.classList.toggle('is-open',open);
       btn.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+  document.querySelectorAll('[data-term-jump]').forEach(card=>{
+    if(card.dataset.bound==='true') return;
+    card.dataset.bound='true';
+    card.addEventListener('click',()=>{
+      const target=document.getElementById(card.dataset.termJump);
+      if(!target) return;
+      if(target.tagName==='DETAILS') target.open=true;
+      target.scrollIntoView({behavior:'smooth',block:'start'});
     });
   });
   document.querySelectorAll('[data-mobile-matrix]').forEach(matrix=>{
@@ -9157,6 +9440,27 @@ function setupInvestigationSectionTracking(route){
   sections.forEach(section=>investigationSectionObserver.observe(section));
 }
 
+
+function setupMobileCoreAnswerBullets(){
+  document.querySelectorAll('.k-answer > strong').forEach(answer=>{
+    if(answer.dataset.mobileBullets==='ready') return;
+    const raw=(answer.textContent||'').replace(/\s+/g,' ').trim();
+    if(!raw) return;
+    const items=raw.split(/[。；]/).map(s=>s.trim()).filter(Boolean);
+    if(items.length<2) return;
+    const list=document.createElement('ul');
+    list.className='k-answer-mobile-list';
+    list.setAttribute('aria-label','核心答案重點');
+    items.forEach(item=>{
+      const li=document.createElement('li');
+      li.textContent=item;
+      list.appendChild(li);
+    });
+    answer.dataset.mobileBullets='ready';
+    answer.insertAdjacentElement('afterend',list);
+  });
+}
+
 function render(){
 const raw=(location.hash||'#home').slice(1);
 const parts=raw.split('/');
@@ -9170,6 +9474,7 @@ if(r==='home')v=home();else if(r==='quiz')v=quiz();else if(r==='result')v=result
 const trail=priorityTrail(r);
 document.body.dataset.quizContext=trail?'true':'false';
 document.getElementById('app').innerHTML=trail+v;
+setupMobileCoreAnswerBullets();
 if(window.lucide) lucide.createIcons({attrs:{'aria-hidden':'true'}});
 bind();
 initRoadHeatmap();

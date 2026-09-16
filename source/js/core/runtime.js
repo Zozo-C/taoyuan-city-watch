@@ -224,7 +224,7 @@ function setupMobileResearchAccordions(route, anchor){
     housing:['k-long','k-six','k-control','k-support','k-period','k-score','k-sources'],
     culture:['pub-park','pub-library','pub-culture','pub-life','pub-control','pub-period','pub-reading','pub-score','pub-sources'],
     health:['j-term-quick','j-prevention','j-long','j-gap','j-hospitals','j-control','j-period','j-reading','j-score','j-sources'],
-    care:['d-childcare','d-family-support','d-protection','d-early','d-longcare','d-control','d-period','d-reading','d-score','d-sources']
+    care:['d-term-quick','d-childcare','d-family-support','d-protection','d-early','d-longcare','d-control','d-period','d-reading','d-score','d-sources']
   };
   const questionConfig={urban:'#urb-q .urb-card',transport:'#e-life .k-period-card',housing:'#k-q .k-period-card',culture:'#pub-q .pub-card',health:'#j-life .j-life-card',care:'#d-life .d-life-card'};
 
@@ -255,8 +255,8 @@ function setupMobileResearchAccordions(route, anchor){
     toMove.forEach(n=>body.appendChild(n));
 
     // J quick summary: keep the short section title visible, but collapse the reading note with the details on mobile.
-    if(id==='j-term-quick'){
-      const quickReadNote=head.querySelector('.j-quick-read-note');
+    if(id==='j-term-quick' || id==='d-term-quick'){
+      const quickReadNote=head.querySelector(id==='j-term-quick'?'.j-quick-read-note':'.d-quick-read-note');
       if(quickReadNote){
         quickReadNote.dataset.mobileMovedIntoBody='true';
         body.prepend(quickReadNote);
@@ -376,6 +376,16 @@ function setupDashboardMobileAccordions(route){
       const open=!acc.classList.contains('is-open');
       acc.classList.toggle('is-open',open);
       btn.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+  document.querySelectorAll('[data-term-jump]').forEach(card=>{
+    if(card.dataset.bound==='true') return;
+    card.dataset.bound='true';
+    card.addEventListener('click',()=>{
+      const target=document.getElementById(card.dataset.termJump);
+      if(!target) return;
+      if(target.tagName==='DETAILS') target.open=true;
+      target.scrollIntoView({behavior:'smooth',block:'start'});
     });
   });
   document.querySelectorAll('[data-mobile-matrix]').forEach(matrix=>{
@@ -812,6 +822,27 @@ function setupInvestigationSectionTracking(route){
   sections.forEach(section=>investigationSectionObserver.observe(section));
 }
 
+
+function setupMobileCoreAnswerBullets(){
+  document.querySelectorAll('.k-answer > strong').forEach(answer=>{
+    if(answer.dataset.mobileBullets==='ready') return;
+    const raw=(answer.textContent||'').replace(/\s+/g,' ').trim();
+    if(!raw) return;
+    const items=raw.split(/[。；]/).map(s=>s.trim()).filter(Boolean);
+    if(items.length<2) return;
+    const list=document.createElement('ul');
+    list.className='k-answer-mobile-list';
+    list.setAttribute('aria-label','核心答案重點');
+    items.forEach(item=>{
+      const li=document.createElement('li');
+      li.textContent=item;
+      list.appendChild(li);
+    });
+    answer.dataset.mobileBullets='ready';
+    answer.insertAdjacentElement('afterend',list);
+  });
+}
+
 function render(){
 const raw=(location.hash||'#home').slice(1);
 const parts=raw.split('/');
@@ -825,6 +856,7 @@ if(r==='home')v=home();else if(r==='quiz')v=quiz();else if(r==='result')v=result
 const trail=priorityTrail(r);
 document.body.dataset.quizContext=trail?'true':'false';
 document.getElementById('app').innerHTML=trail+v;
+setupMobileCoreAnswerBullets();
 if(window.lucide) lucide.createIcons({attrs:{'aria-hidden':'true'}});
 bind();
 initRoadHeatmap();

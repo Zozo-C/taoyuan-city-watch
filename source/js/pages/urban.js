@@ -74,12 +74,11 @@ return `<div class="k-page">
 <div class="k-kicker">🏙️ 第 1 類｜都市更新與城市空間</div>
 <h1 class="k-title">桃園一直蓋新區，但老城真的有一起被更新嗎？</h1>
 <p class="k-subtitle">這一頁不看房價，也不把所有公園與文化館舍算進來。只追老屋重建、公辦都更、防災更新、車站節點與舊城街區，最後確認城市空間是不是從「計畫」真正走到「完工」。</p>
-<div class="urb-range"><span>2010–2014｜吳志揚</span><span>2014–2022｜鄭文燦</span><span>2022–2026｜張善政</span></div>
 </div>
 <div class="k-answer">
 <small>這一頁目前看到的核心答案</small>
-<strong>桃園的都市更新沒有停擺，而且近十年確實從「劃更新地區」逐步走向公辦都更施工、危老核准與舊城街區實體改善。但老屋規模仍遠大於已更新量體，大型都更從提出到完成的過程又常跨任期，因此不能用「成立辦公室、核准案件、舉行動土」直接當成老城已翻新。</strong>
-<div class="k-answer-meta">更新制度早於2014｜危老核准不等於完工｜跨任期工程拆開看各任貢獻｜街區實體完成才算空間成果</div>
+<ul class="k-answer-core-list"><li>鄭文燦八年間，把既有都更制度往實際執行推進。東門、中興巷等案件從簽約走到施工。</li><li>都更多跨任期，啟動、核定、施工與完工必須拆開看。危老核准或動土，也不等於老城已翻新。</li><li>張善政任內承接部分案件完工，並新增防災都更與街區改善工具；但整體更新速度仍慢。</li></ul>
+<div class="k-answer-meta">跨任期工程拆開看｜核准不等於完工｜實際完成才算空間成果</div>
 </div>
 </div></div>
 
@@ -135,11 +134,7 @@ ${qs.map(x=>`<div class="urb-card"><div class="k-kicker">${x.no}｜${x.t}</div><
 </div>
 </div>
 
-<div class="urb-warning">
-<small>一個曾經很容易被我們誤讀的數字</small>
-<strong>2016｜鄭文燦的26,100件初評、540件詳評，不是「桃園已完成2.6萬棟老屋健檢」。</strong>
-<p>當年的官方附件寫得很清楚：26,100與540是內政部核定給桃園的補助額度／預計評估量。網站因此不把這兩個數字放進實際成果比較，也不拿它替鄭任內灌分。</p>
-</div>
+<div class="urb-warning compact-note"><small>一個曾經很容易被我們誤讀的數字</small><strong>2016｜鄭文燦的26,100件初評、540件詳評，不是「桃園已完成2.6萬棟老屋健檢」。</strong><ul class="compact-note-list"><li>26,100 與 540 是內政部核定給桃園的補助額度／預計評估量。</li><li>不是已完成 2.6 萬棟老屋健檢。</li><li>因此不放進實際成果比較，也不拿來替任期加分。</li></ul></div>
 </div></section>
 
 <section class="k-section beige urb-section" id="urb-public"><div class="k-wrap">
@@ -287,6 +282,6 @@ ${qs.map(x=>`<div class="urb-card"><div class="k-kicker">${x.no}｜${x.t}</div><
 <a href="https://ohd.tycg.gov.tw/News_Content.aspx?n=15462&s=1598767" target="_blank" rel="noopener noreferrer">桃園市住宅發展及都市更新處｜民間申請公辦都更辦理情況<small>2025–2026｜張善政：可看到有案件達招商門檻，也有案件因同意率不足而停止，避免只報成功案例。</small></a>
 </div></details>
 
-<div class="k-footnote"><strong>資料限制：</strong>危老計畫核准、都市更新事業核定、公辦都更簽約、工程完工是不同從提出到完成的過程；本頁不互相替代。市民對「城市變新」的整體感受，目前沒有代表性民調，因此只呈現可驗證的實體改善，不自行推論全市滿意度。</div>
+<div class="k-footnote compact-note"><strong>資料限制</strong><ul class="compact-note-list"><li>危老核准、都更核定、簽約、完工是不同階段，不互相替代。</li><li>目前沒有代表性民調衡量「城市變新」體感，只呈現可驗證的實體改善。</li></ul></div>
 </div></section>
 </div>`}

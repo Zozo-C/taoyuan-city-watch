@@ -29,7 +29,8 @@ rows:[['這項可以證明什麼','這是一個有量化前後比較的小型試
 return `<div class="k-page">
 <div class="k-subnav"><div class="inner"><a href="#government">快速結論</a><a href="#government/gov-q">市民六問</a><a href="#government/gov-history">數位治理沿革</a><a href="#government/gov-1999">1999服務</a><a href="#government/gov-online">線上申辦</a><a href="#government/gov-timing">申請案件時效</a><a href="#government/gov-data">資料與治理</a><a href="#government/gov-control">政府能控制多少</a><a href="#government/gov-period">四個時期</a><a href="#government/gov-reading">怎麼讀科技政績</a><a href="#government/gov-score">政府表現</a><a href="#government/gov-final">最後判讀</a><a href="#government/gov-sources">資料來源</a></div></div>
 
-<section class="k-top"><div class="k-wrap"><div class="k-hero"><div class="k-hero-grid"><div><div class="k-kicker">🏛️ 第 13 類｜政府效能與數位服務</div><h1 class="k-title">桃園市府辦事情，真的變得更快、更方便嗎？</h1><p class="k-subtitle">這一頁不把「智慧城市得獎」直接當成市民成果，而是追1999、線上申辦、市民卡、資料公開、跨局處整合與人工智慧工具，確認科技最後有沒有少填一張表、少跑一趟、少等一點時間。</p><div class="gov-range"><span>2010–2014｜吳志揚</span><span>2014–2022｜鄭文燦</span><span>2022–2026｜張善政</span></div></div><div class="k-answer"><small>這一頁目前看到的核心答案</small><strong>桃園的數位治理是長期累積，不是任何一任從零開始。鄭文燦任內有市民卡、資訊科技局與線上服務擴張；張善政任內則進一步做組織整併、生成式人工智慧試辦、新版市民卡應用程式與網路e指通重構。方向明確，但目前能證明「市民真的省多少時間」的量化結果仍以少數工具為主，還不足以宣稱整個市府效能已出現全面跳升。</strong><div class="k-answer-meta">科技工具 ≠ 市民成果｜得獎 ≠ 全市效率｜組織整併 ≠ 從零創建｜工具級量化不外推成城市級成果</div></div></div></div>
+<section class="k-top"><div class="k-wrap"><div class="k-hero"><div class="k-hero-grid"><div><div class="k-kicker">🏛️ 第 13 類｜政府效能與數位服務</div><h1 class="k-title">桃園市府辦事情，真的變得更快、更方便嗎？</h1><p class="k-subtitle">這一頁不把「智慧城市得獎」直接當成市民成果，而是追1999、線上申辦、市民卡、資料公開、跨局處整合與人工智慧工具，確認科技最後有沒有少填一張表、少跑一趟、少等一點時間。</p></div><div class="k-answer"><small>這一頁目前看到的核心答案</small><ul class="k-answer-core-list"><li>鄭文燦八年間是桃園數位治理制度化的重要階段。市民卡、1999 擴充、資訊科技局與線上服務陸續建立。</li><li>但工具變多，不等於市民真的省下多少時間；目前可量化的使用結果仍有限。</li><li>張善政任內再推組織整併、生成式 AI、新版市民卡 App 與網路 e 指通重構，但還不足以證明整體市府效能全面提升。</li></ul>
+<div class="k-answer-meta">科技工具 ≠ 市民成果｜得獎 ≠ 全市效率｜組織整併 ≠ 從零建立</div></div></div></div>
 
 <div class="k-stat-grid"><div class="k-stat"><small>1999全期累計</small><strong>409萬+</strong><span class="k-side-note">2009開辦至2026/8/31｜跨任期累積</span></div><div class="k-stat"><small>開放資料平台快照</small><strong>1,200個資料集</strong><span class="k-side-note">截至2026｜跨任期累積到張任內</span></div><div class="k-stat"><small>人民申請效能資料</small><strong>2017/9｜鄭文燦起</strong><span class="k-side-note">可追依限辦結與平均辦理天數</span></div><div class="k-stat"><small>人工智慧小型試辦</small><strong>－20.75秒</strong><span class="k-side-note">2023｜張善政｜每通平均通話時間</span></div></div>
 </div></section>
@@ -52,11 +53,11 @@ return `<div class="k-page">
 <section class="k-section white gov-section" id="gov-1999"><div class="k-wrap"><div class="k-section-head"><div><div class="k-side-no">03｜1999：服務很多，真的比較有效率嗎？</div><div class="k-side-title">一個很好的例子，<br>教我們不要把科技成效放大。</div></div><div><h2 class="k-main-title">張任內的人工智慧試辦有量化前後比較，但目前只能視為小型工具級證據。</h2></div></div>
 <div class="gov-year-grid"><div class="gov-year"><small>2009｜朱立倫</small><strong>開辦</strong><small>24小時1999熱線</small></div><div class="gov-year"><small>2017｜鄭文燦</small><strong>多元化</strong><small>文字＋手語視訊</small></div><div class="gov-year"><small>2023｜張善政</small><strong>4人試辦</strong><small>生成式人工智慧人機協作</small></div><div class="gov-year"><small>截至2026/8/31｜張善政任內快照</small><strong>409萬+</strong><small>2009開辦以來跨任期累計進線</small></div></div>
 <div class="gov-two"><div class="gov-case"><div class="k-kicker">2023｜張善政</div><div class="big">－20.75秒</div><p>4位話務人員、近1個月資料比較中，整體平均通話時間縮短。</p></div><div class="gov-case"><div class="k-kicker">2023｜張善政</div><div class="big">約10.2%</div><p>該小型比較中的通話時間節省比例；複雜社福問題效果較有限。</p></div></div>
-<div class="gov-warning"><small>不能外推</small><strong>「1999四人試辦省10.2%」不等於「桃園市政府效率提升10.2%」。</strong><p>這個數字只證明一個特定話務工具，在特定人員與短期試驗下有改善。要稱為城市級效能，還需要更長期、更多服務類型的等待時間、完成率與滿意度資料。</p></div></div></section>
+<div class="gov-warning compact-note"><small>不能外推</small><strong>「1999四人試辦省10.2%」不等於「桃園市政府效率提升10.2%」。</strong><ul class="compact-note-list"><li>只證明特定話務工具在 4 人、短期試驗下有改善。</li><li>要稱為城市級效能，還需更長期、多服務類型的等待時間、完成率與滿意度。</li></ul></div></div></section>
 
 <section class="k-section beige gov-section" id="gov-online"><div class="k-wrap"><div class="k-section-head"><div><div class="k-side-no">04｜線上申辦與數位身分</div><div class="k-side-title">真正有感的數位政府，<br>是少跑一趟、少填一次。</div></div><div><h2 class="k-main-title">新版市民卡應用程式與桃園網路e指通顯示，市府正把會員、申辦、繳費與案件查詢往較集中的入口整合。</h2></div></div>
 <div class="gov-year-grid"><div class="gov-year"><small>2015｜鄭文燦</small><strong>市民卡</strong><small>7項服務、25項功能</small></div><div class="gov-year"><small>2022｜鄭文燦</small><strong>300＋項</strong><small>線上繳費入口規費服務</small></div><div class="gov-year"><small>2025｜張善政</small><strong>新版應用程式</strong><small>數位碼＋分眾通知＋繳費</small></div><div class="gov-year"><small>2026｜張善政</small><strong>新版e指通</strong><small>申辦流程與會員資料整合</small></div></div>
-<div class="k-highlight">這些都能算「服務能力／服務落地」進步。人民申請案件時效另有官方長期資料，但針對「線上化本身」目前仍缺可直接比較的全市序列告訴我們：多少臨櫃案件轉成線上、平均少跑幾趟、一次辦成率提高多少。因此不能只因平台上線就推論整體洽公效率已大幅提升。</div></div></section>
+<div class="k-highlight compact-note"><ul class="compact-note-list"><li>平台與線上服務增加，可以算服務能力／落地進步。</li><li>但目前缺全市長期序列回答：多少臨櫃轉線上、少跑幾趟、一次辦成率提高多少。</li><li>因此不能只因平台上線，就推論整體洽公效率大幅提升。</li></ul></div></div></section>
 
 
 <section class="k-section white gov-section" id="gov-timing"><div class="k-wrap">
@@ -69,14 +70,14 @@ return `<div class="k-page">
 <div class="gov-year"><small>目前判讀</small><strong>先不排市長名次</strong><small>需完成機關對齊、案件量加權與統計方式整理</small></div>
 </div>
 
-<div class="gov-warning"><small>怎麼讀行政效率資料</small><strong>行政效率資料有，但不能直接拿不同局處的平均辦理天數做簡單比較。</strong><p>不同局處的案件類型、法定期限與案件量差異很大，跨年又可能遇到組織調整。若直接把各機關的平均辦理天數做簡單平均，容易把案件結構差異誤認成市府效率差異。因此本頁把這套資料作為政府效能的重要證據來源，但在完成機關對齊、案件量加權與統計方式整理前，不直接做跨任期排名。</p></div>
+<div class="gov-warning compact-note"><small>怎麼讀行政效率資料</small><strong>行政效率資料有，但不能直接拿不同局處的平均辦理天數做簡單比較。</strong><ul class="compact-note-list"><li>不同局處的案件類型、法定期限與案件量不同，跨年還可能遇到組織調整。</li><li>直接平均容易把案件結構差異誤認成效率差異。</li><li>完成機關對齊、案件量加權與統計方式整理前，不做跨任期排名。</li></ul></div>
 
 <div class="k-highlight"><strong>對評分的影響：</strong>這套資料讓第13類不再只是「數位工具頁」，因為未來可以真正追「人民申請是否依限辦結、平均花多少天」。但在完整清理前，目前三任的「實際成果」仍維持保守評分，不因科技工具數量提高。</div>
 </div></section>
 
 <section class="k-section beige gov-section" id="gov-data"><div class="k-wrap"><div class="k-section-head"><div><div class="k-side-no">06｜資料公開與跨局處治理</div><div class="k-side-title">資料有打開，<br>系統也有逐步整合。</div></div><div><h2 class="k-main-title">截至2026｜張善政任內的平台快照為1,200個資料集；這是歷任累積到當下的資料庫存，不是張任內單獨建立1,200個資料集。</h2></div></div>
 <div class="gov-year-grid"><div class="gov-year"><small>2015｜鄭文燦起</small><strong>開放資料</strong><small>平台可見大量早期公開資料集</small></div><div class="gov-year"><small>2018｜鄭文燦</small><strong>資訊科技局</strong><small>資料與系統治理制度化</small></div><div class="gov-year"><small>2024｜張善政</small><strong>智慧城鄉發展委員會</strong><small>資訊科技＋研考功能整併</small></div><div class="gov-year"><small>截至2026｜張善政任內快照</small><strong>1,200</strong><small>跨任期累積資料集數｜7,636筆資源／34機關</small></div></div>
-<div class="gov-warning"><small>有資料 ≠ 資料已經回答問題</small><strong>開放資料平台讓外部研究有條件驗證政府，但資料量與組織整併本身都不是市民實際成果。</strong><p>真正的政府效能還要回到申請案件是否依限完成、臨櫃是否減少、線上申辦是否一次辦成，以及跨局處問題是否真的更快解決。</p></div></div></section>
+<div class="gov-warning compact-note"><small>有資料 ≠ 資料已經回答問題</small><strong>開放資料平台讓外部研究有條件驗證政府，但資料量與組織整併本身都不是市民實際成果。</strong><ul class="compact-note-list"><li>真正結果要看申請是否依限完成、臨櫃是否減少、線上申辦是否一次辦成。</li><li>也要看跨局處問題是否真的更快解決。</li></ul></div></div></section>
 
 <section class="k-section beige gov-section" id="gov-control"><div class="k-wrap"><div class="k-section-head"><div><div class="k-side-no">07｜政府能控制多少</div><div class="k-side-title">地方政府影響很高，<br>但不是完全沒有外部限制。</div></div><div><h2 class="k-main-title">市府內部流程、申辦平台、1999與資料公開多由地方政府直接設計與管理，因此可算入本任的程度高；中央法規、身分驗證與共用系統仍會限制部分流程。</h2></div></div><div class="k-control"><div><small>地方政府影響程度</small><div class="level">高</div><p>系統設計、跨局處整合、客服與申辦流程多由市府直接決定。</p></div><div><h3>地方政府可以直接影響</h3><ul><li>1999與市政信箱流程</li><li>線上申辦與案件查詢</li><li>市民卡與數位服務整合</li><li>資料公開品質</li><li>跨局處資訊系統與人工智慧工具</li></ul></div><div><h3>仍有外部限制</h3><ul><li>中央身分驗證與戶政介接</li><li>全國法規要求</li><li>資安與個資限制</li><li>不同市民的數位能力</li><li>中央共用系統維護</li></ul></div></div></div></section>
 
@@ -114,6 +115,6 @@ return `<div class="k-page">
 <a href="https://opendata.tycg.gov.tw/datalist/ac782f02-c6cf-4960-950b-17e1c58918db" target="_blank" rel="noopener noreferrer">桃園市政府｜人民申請案件統計<small>平台資源目前可回溯至106年9月（2017/9｜鄭文燦），欄位含依限／逾限辦結、平均限辦日數、平均辦理天數與平均逾期天數；本頁因機關、案件結構與法定期限差異，不直接拼成跨任期排行榜。</small></a>
 <a href="https://opendata.tycg.gov.tw/datalist/0b26eb52-4b09-406a-a1a3-1b9546944859" target="_blank" rel="noopener noreferrer">桃園市政府｜一般公文時效資料<small>2023｜張善政起持續公開新版月資料，作為透明度與後續研究基礎。</small></a>
 </div></details>
-<div class="k-footnote"><strong>資料限制：</strong>1999的409萬2,627通是2009開辦後的跨任期累計，不是張善政任內獨立成果；人工智慧20.75秒是4人、近1個月的小型前後比較，只代表平均通話時間縮短；1,200個資料集是截至2026｜張善政的跨任期平台庫存；人民申請資料雖可回溯至2017/9｜鄭文燦，但必須先做機關對齊、案件量加權與法定期限統計方式整理，才能公平比較任期。</div></div></section>
+<div class="k-footnote compact-note"><strong>資料限制</strong><ul class="compact-note-list"><li>1999 的 409萬2,627 通是 2009 開辦後跨任期累計，不是張任獨立成果。</li><li>人工智慧 20.75 秒是 4 人、近 1 個月的小型前後比較。</li><li>1,200 個資料集是截至 2026｜張善政的跨任期平台庫存。</li><li>人民申請資料可回溯 2017/9｜鄭文燦，但需先做機關對齊、案件量加權與法定期限整理，才能公平比較。</li></ul></div></div></section>
 </div>`}
 

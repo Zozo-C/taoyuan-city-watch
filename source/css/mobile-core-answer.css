@@ -1,0 +1,33 @@
+/* Shared mobile reading pattern for the 13 research pages.
+   Desktop keeps the original paragraph; mobile converts the same text into compact bullets. */
+.k-answer-mobile-list{display:none}
+@media(max-width:640px){
+  .k-answer > strong[data-mobile-bullets="ready"]{display:none}
+  .k-answer-mobile-list{
+    display:grid;
+    gap:9px;
+    margin:14px 0 0;
+    padding:0;
+    list-style:none;
+  }
+  .k-answer-mobile-list li{
+    position:relative;
+    margin:0;
+    padding-left:18px;
+    color:#17364D;
+    font-size:16px;
+    line-height:1.65;
+    font-weight:780;
+  }
+  .k-answer-mobile-list li::before{
+    content:"";
+    position:absolute;
+    left:1px;
+    top:.72em;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#C85A82;
+  }
+  .k-answer .k-answer-meta{margin-top:14px}
+}

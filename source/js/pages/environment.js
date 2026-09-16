@@ -74,12 +74,11 @@ return `<div class="k-page">
 <div class="k-kicker">🌱 第 9 類｜環境與永續</div>
 <h1 class="k-title">桃園變成更大的工業城市後，生活環境有一起變好嗎？</h1>
 <p class="k-subtitle">這一頁不先看市府辦了多少環保活動，而是問：空氣有沒有比較乾淨？大雨時還會不會淹？垃圾處理得完嗎？工業污染管得住嗎？珍貴海岸有沒有真正被保護？</p>
-<div class="env-range"><span>2010–2014｜吳志揚</span><span>2014–2022｜鄭文燦</span><span>2022–2026｜張善政</span></div>
 </div>
 <div class="k-answer">
 <small>這一頁目前看到的核心答案</small>
-<strong>桃園環境不能說停滯。PM2.5長期明顯下降，是最清楚的城市環境結果之一；垃圾處理量能也在2024–2025｜張善政任內進入新的實際運轉階段，但核心設施多屬跨任期工程。海岸治理與淨零制度持續累積；工業污染與局部積淹水則仍反覆出現。比較準確的說法是：環境治理能力確實變強，但每一項結果的成果怎麼算程度不同。</strong>
-<div class="k-answer-meta">空品使用完整年度長期監測｜淹水事件不跨不同雨量硬比件數｜垃圾大型設施依規劃、簽約、完工、營運拆開看各任貢獻</div>
+<ul class="k-answer-core-list"><li>鄭文燦八年間，桃園環境治理制度逐步完整。海岸管理、生質能中心與空污治理都往前推進。</li><li>但 PM2.5 改善受中央、地方、產業與氣象共同影響；大型垃圾與防災工程也多跨任期。</li><li>張善政任內完成部分跨任期設施並推進淨零制度，但工業污染與局部積淹水仍反覆出現。</li></ul>
+<div class="k-answer-meta">空品看長期監測｜淹水不跨不同雨量硬比｜大型設施拆規劃、施工、營運</div>
 </div>
 </div></div>
 
@@ -122,7 +121,7 @@ ${qs.map(x=>`<div class="env-card"><div class="k-kicker">${x.no}｜${x.t}</div><
 <polyline points="130,75 290,130 450,155 610,205 735,192" fill="none" stroke="#2F4964" stroke-width="5"/>
 ${[['130','75','24.0','2014｜吳志揚'],['290','130','17.5','2018｜鄭文燦'],['450','155','15.1','2019｜鄭文燦'],['610','205','10.8','2022｜鄭文燦'],['735','192','11.7','2025｜張善政']].map(x=>`<circle cx="${x[0]}" cy="${x[1]}" r="8" fill="#FFFFFF" stroke="#2F4964" stroke-width="4"/><text x="${x[0]}" y="${+x[1]-18}" text-anchor="middle" font-size="18" font-weight="900">${x[2]}</text><text x="${x[0]}" y="270" text-anchor="middle" font-size="15" fill="#30485F">${x[3]}</text>`).join('')}
 </svg>
-<div class="k-highlight"><strong>這能不能算地方政府的成果？</strong>PM2.5下降是桃園實際發生的變化，不是任何一任市長可以整包領走的成果。中央燃料與車輛排放規範、全國空污政策、產業技術、跨區傳輸與氣象都會影響；地方政府可以算的是固定污染源、工地、柴油車、稽查與地方空品治理等可直接算入地方政府的貢獻。</div>
+<div class="k-highlight compact-note"><strong>PM2.5 下降怎麼算？</strong><ul class="compact-note-list"><li>下降是桃園實際變化，但不能由任何一任市長整包領走。</li><li>中央規範、全國政策、產業技術、跨區傳輸與氣象都會影響。</li><li>地方可算的貢獻是固定污染源、工地、柴油車、稽查與地方空品治理。</li></ul></div>
 </div>
 </div></section>
 
@@ -137,11 +136,7 @@ ${[['130','75','24.0','2014｜吳志揚'],['290','130','17.5','2018｜鄭文燦'
 <div class="env-case"><div class="k-kicker">2025｜張善政壓力測試</div><div class="big">15／34處</div><p>4月豪雨15處積淹水；10月颱風與東北季風共伴時34處，多集中沿海4區。</p><p class="muted">代表局部熱點與極端降雨風險仍存在。</p></div>
 </div>
 
-<div class="env-warning">
-<small>為什麼不畫2010–2026「淹水件數下降圖」？</small>
-<strong>因為那會把不同強度的雨拿同一把尺比較。</strong>
-<p>2017｜鄭文燦豪雨曾有84件積淹水災情，但不能因2025｜張善政某場只有15件就直接宣稱治水改善82%。較可靠的做法，是追同一淹水熱點在類似降雨條件下是否改善，或檢查滯洪、抽水、退水時間等工程結果。</p>
-</div>
+<div class="env-warning compact-note"><small>為什麼不畫2010–2026「淹水件數下降圖」？</small><strong>因為那會把不同強度的雨拿同一把尺比較。</strong><ul class="compact-note-list"><li>2017｜鄭文燦豪雨 84 件、2025｜張善政某場 15 件，不能直接算成治水改善 82%。</li><li>較可靠：追同一淹水熱點在類似降雨條件下是否改善。</li><li>或看滯洪、抽水、退水時間等工程結果。</li></ul></div>
 </div></section>
 
 <section class="k-section beige env-section" id="env-waste"><div class="k-wrap">
@@ -164,7 +159,7 @@ ${[['130','75','24.0','2014｜吳志揚'],['290','130','17.5','2018｜鄭文燦'
 <div class="env-case"><div class="k-kicker">熱處理設計能力</div><div class="big">21.9萬噸／年</div><p>生質能中心可燃性廢棄物熱處理設計量能。</p></div>
 <div class="env-case"><div class="k-kicker">廚餘厭氧處理</div><div class="big">4.9萬噸／年</div><p>廚餘與生質廢棄物可進一步轉為能源。</p></div>
 </div>
-<div class="k-highlight"><strong>這件事怎麼算：</strong>鄭文燦任內可算入政策方案、招商簽約與前期施工推進；張善政任內可算入接手延宕案後的後段工程／完成並開始營運，以及欣榮焚化廠整改完成後的實際處理能力。2025的營運結果發生在張任內，不代表生質能中心是張任從零興建。</div>
+<div class="k-highlight compact-note"><strong>生質能中心跨任期怎麼算</strong><ul class="compact-note-list"><li>鄭文燦任內：政策方案、招商簽約、前期施工。</li><li>張善政任內：接手延宕案、後段工程、完成與營運。</li><li>2025 營運結果發生在張任內，不等於張任從零興建。</li></ul></div>
 </div>
 </div></section>
 
@@ -298,6 +293,6 @@ ${[['130','75','24.0','2014｜吳志揚'],['290','130','17.5','2018｜鄭文燦'
 <a href="https://tydep.tycg.gov.tw/cp.aspx?n=20010" target="_blank" rel="noopener noreferrer">桃園市環保局｜觀新藻礁保護區<small>現行核心區、緩衝區與進入管制規則。</small></a>
 <a href="https://gazette.tycg.gov.tw/TYBulletin/Home/ViewMain/537" target="_blank" rel="noopener noreferrer">桃園市政府公報｜2025/7｜張善政淨零城市自治條例<small>確認自治條例正式制定；後續公報並陸續公告部分管制對象，屬制度／執行進度，不等於排放結果。</small></a>
 </div></details>
-<div class="k-footnote"><strong>資料限制：</strong>2026｜張善政空品尚非完整年度，不放進年度趨勢；PM2.5長期改善屬中央、地方、產業、跨區傳輸與氣象共同作用；淹水件數受降雨強度影響，不做跨事件簡單增減；裁罰件數是執法產出，不直接等同污染盛行率；大型環保設施依政策、簽約、施工、完工、營運分開計算各任貢獻；淨零自治條例是制度成果，不提前算減碳結果。</div>
+<div class="k-footnote compact-note"><strong>資料限制</strong><ul class="compact-note-list"><li>2026｜張善政空品尚非完整年度，不放進年度趨勢。</li><li>PM2.5 受中央、地方、產業、跨區傳輸與氣象共同影響。</li><li>淹水件數不能忽略雨量；裁罰件數不等於污染盛行率。</li><li>大型設施按政策、簽約、施工、完工、營運分開算；淨零條例不提前算減碳結果。</li></ul></div>
 </div></section>
 </div>`}

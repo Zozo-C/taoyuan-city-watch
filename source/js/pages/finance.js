@@ -75,12 +75,11 @@ return `<div class="k-page">
 <div class="k-kicker">💰 第 7 類｜財政與預算</div>
 <h1 class="k-title">桃園做這麼多事情，財政真的撐得住嗎？</h1>
 <p class="k-subtitle">財政不是單純問「欠多少錢」。真正要看的是：債務有沒有失控、自己的財源夠不夠、預算花不花得出去，以及今天新增的福利和建設，五年十年後還付不付得起。</p>
-<div class="fin-range"><span>2010–2014｜吳志揚</span><span>2014–2022｜鄭文燦</span><span>2022–2026｜張善政</span></div>
 </div>
 <div class="k-answer">
 <small>這一頁目前看到的核心答案</small>
-<strong>桃園目前普通公共債務仍在六都低檔，2025｜張善政底人均公共債務為六都最低；但財政健康不能只看這一項。自籌財源占歲入比率比升格初期低，非法定社會福利支出規模近年快速擴張，重大建設也仍有未來財源需求。比較準確的判讀是：普通公共債務控制尚穩，但自籌財源結構與長期支出承諾值得持續追蹤。</strong>
-<div class="k-answer-meta">債務用長債＋短債｜預算與決算分開｜福利受益與財政永續同時看｜2026｜張善政月資料不硬接年度趨勢</div>
+<ul class="k-answer-core-list"><li>鄭文燦八年間債務曾升至高點，之後回落，2022 年底普通公共債務約 327.6 億元。</li><li>但財政不能只看債務，自籌財源、基金調度與未來建設支出也要一起看。</li><li>張善政任內普通公共債務維持低檔，但自籌財源比率下降、福利支出增加，長期永續仍需觀察。</li></ul>
+<div class="k-answer-meta">債務、決算與支出承諾一起看｜月資料不硬接年度趨勢</div>
 </div>
 </div></div>
 
@@ -126,7 +125,7 @@ ${[['120','185','262','2014｜吳志揚'],['280','155','325.7','2018｜鄭文燦
 <div class="k-highlight">2025｜張善政底人均公共債務約1.47萬元、仍為六都最低。這可以支持「桃園普通公共債務相對可控」，但不能因此忽略自償性債務、基金調度與未來重大建設財源。</div>
 </div>
 
-<div class="fin-warning"><small>另一種常被漏掉的財務承擔</small><strong>普通公共債務低，不代表自償性債務也低；但兩種統計方式不能直接相加製造「總負債」恐慌。</strong><p>2022｜鄭文燦的審計資料曾顯示更廣義舉借債務接近998億元；最新2026/8｜張善政財政局快照則列出普通公共債務320億元，另列自償性公共債務未償餘額（含非營業特種基金）1,042億元。兩者還款來源與法定計算方式不同，本頁分開呈現，不直接相加。</p></div>
+<div class="fin-warning compact-note"><small>另一種常被漏掉的財務承擔</small><strong>普通公共債務低，不代表自償性債務也低；但兩種統計方式不能直接相加製造「總負債」恐慌。</strong><ul class="compact-note-list"><li>2022｜鄭文燦審計資料：更廣義舉借債務接近 998 億元。</li><li>2026/8｜張善政快照：普通公共債務 320 億元；另列自償性公共債務未償餘額 1,042 億元。</li><li>兩者還款來源與法定計算方式不同，本頁分開呈現、不直接相加。</li></ul></div>
 </div></section>
 
 <section class="k-section white fin-section" id="fin-revenue"><div class="k-wrap">
@@ -147,7 +146,7 @@ ${[['120','185','262','2014｜吳志揚'],['280','155','325.7','2018｜鄭文燦
 <div class="fin-case"><div class="k-kicker">2024｜張善政自籌財源金額</div><div class="big">約619億元</div><p>金額比2023｜張善政增加約34.6億元，但因總歲入與非自籌收入更大，占比仍只有43.17%。</p></div>
 <div class="fin-case"><div class="k-kicker">2025｜張善政改善原因</div><div class="big">45%</div><p>財政局說明主要來自房屋稅、地價稅穩定成長，以及基金賸餘繳庫增加。</p></div>
 </div>
-<div class="k-highlight">所以網站不會寫「張善政讓桃園財政自主大幅惡化」這種過度成果怎麼算。自籌財源比率可以描述歲入結構，但不是單純的市長能力分數：中央統籌與補助會改變分母，2025｜張善政的45%回升也部分來自基金賸餘繳庫。最穩妥的說法是「自籌財源占歲入比重低於升格初期」。</div>
+<div class="k-highlight compact-note"><ul class="compact-note-list"><li>自籌財源比率描述歲入結構，不是單純的市長能力分數。</li><li>中央統籌、補助與基金賸餘繳庫都會影響比率。</li><li>較穩妥的結論：<strong>自籌財源占歲入比重低於升格初期。</strong></li></ul></div>
 </div></section>
 
 <section class="k-section beige fin-section" id="fin-welfare"><div class="k-wrap">
@@ -162,11 +161,7 @@ ${[['120','185','262','2014｜吳志揚'],['280','155','325.7','2018｜鄭文燦
 <div class="fin-year"><small>2024｜張善政</small><strong>94.0億</strong><small>持續增加</small></div>
 </div>
 
-<div class="fin-warning">
-<small>審計部的提醒</small>
-<strong>非法定福利支出近年成長速度曾高於自籌財源成長；審計部並提醒部分措施欠缺排富、退場或穩定財源設計。</strong>
-<p>審計報告引用市府估算：114至118年度非法定社福每年需求可能由約104億元增加至132億元，五年合計約594億元。這是未來需求估算，不是已發生支出；它提醒的是新增長期福利時應同步揭露穩定財源與可能的預算排擠。</p>
-</div>
+<div class="fin-warning compact-note"><small>審計部的提醒</small><strong>非法定福利支出近年成長速度曾高於自籌財源成長；審計部並提醒部分措施欠缺排富、退場或穩定財源設計。</strong><ul class="compact-note-list"><li>市府估算 114–118 年度需求可能由約 104 億元增至 132 億元，五年合計約 594 億元。</li><li>這是未來需求估算，不是已發生支出。</li><li>重點是新增長期福利時，要同步揭露穩定財源與可能的預算排擠。</li></ul></div>
 </div></section>
 
 <section class="k-section white fin-section" id="fin-execution"><div class="k-wrap">
@@ -294,6 +289,6 @@ ${[['120','185','262','2014｜吳志揚'],['280','155','325.7','2018｜鄭文燦
 <a href="https://www.mof.gov.tw/" target="_blank" rel="noopener noreferrer">財政部／國庫署｜各級政府公共債務統計<small>用於六都公共債務比較與官方債務統計方式交叉確認。</small></a>
 </div></details>
 
-<div class="k-footnote"><strong>資料怎麼看：</strong>2014｜吳志揚尚未完整適用升格後相同預算範圍，因此只作債務基準；普通公共債務與自償性公共債務的還款來源、法定計算方式不同，分開呈現而不直接相加；自籌財源比率會受中央移轉收入與基金繳庫影響；福利未來五年數字屬市府估算而非已發生支出；預算案不當作決算結果；2026｜張善政只使用最新月債務作快照，不拿未完整年度和歷年年底直接算增減。</div>
+<div class="k-footnote compact-note"><strong>資料怎麼看</strong><ul class="compact-note-list"><li>2014｜吳志揚只作債務基準；升格後預算範圍不同。</li><li>普通公共債務與自償性債務分開呈現，不直接相加。</li><li>自籌財源比率會受中央移轉與基金繳庫影響。</li><li>福利五年數字是估算；預算案不當決算；2026｜張善政只作最新月快照。</li></ul></div>
 </div></section>
 </div>`}

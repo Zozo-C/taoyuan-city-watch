@@ -33,9 +33,9 @@ return `<div class="k-page">
 
 <section class="k-top"><div class="k-wrap"><div class="k-hero"><div class="k-hero-grid">
 <div><div class="k-kicker">💼 第 12 類｜勞動與就業</div><h1 class="k-title">桃園工作很多，但桃園人真的得到更好的工作嗎？</h1>
-<p class="k-subtitle">這一頁把「產業有沒有投資」和「市民工作有沒有變好」分開。真正要看的是就業、失業、薪資、工作品質、弱勢就業與職場安全。</p>
-<div class="lab-range"><span>2010–2014｜吳志揚</span><span>2014–2022｜鄭文燦</span><span>2022–2026｜張善政</span></div></div>
-<div class="k-answer"><small>這一頁目前看到的核心答案</small><strong>桃園勞動市場的長期變化偏穩：就業人口增加、失業率下降，2025｜張善政任內失業率為3.3%。但失業率與就業人口高度受全國景氣、人口移入與產業循環影響，不能整包當成市長創造的成果；而且「工作多」也不能直接等於「工作品質高」。青年失業仍明顯高於整體，營建、運輸等產業職災風險偏高，薪資長期比較也缺少乾淨的縣市可直接比較的資料。</strong><div class="k-answer-meta">失業率用主計總處長期序列｜薪資不硬做跨不同統計方式長期線｜職災與勞檢分開看執法產出與真正結果</div></div>
+<p class="k-subtitle">這一頁把「產業有沒有投資」和「市民工作有沒有變好」分開。真正要看的是就業、失業、薪資、工作品質、弱勢就業與職場安全。</p></div>
+<div class="k-answer"><small>這一頁目前看到的核心答案</small><ul class="k-answer-core-list"><li>鄭文燦八年間，就業人口與勞動市場規模持續擴張，2022 年失業率為 3.7%。</li><li>但低失業受景氣、人口與產業循環影響很大；工作多，也不等於薪資、穩定與職安同步改善。</li><li>張善政任內低失業延續，也有身障就業與職安輔導進展；但青年失業與工作品質仍是缺口。</li></ul>
+<div class="k-answer-meta">失業率看長期序列｜薪資不同統計方式不硬接｜勞檢產出 ≠ 職災結果</div></div>
 </div></div>
 
 <div class="k-stat-grid">
@@ -72,7 +72,7 @@ return `<div class="k-page">
 <div class="lab-case"><div class="k-kicker">2024｜張善政</div><div class="big">61.6萬元</div><p>桃園本國籍全時受僱員工全年總薪資中位數。</p><p class="muted">這是工作地統計，而且包含年終、獎金、加班等，不等於固定月薪。</p></div>
 <div class="lab-case"><div class="k-kicker">2025｜張善政</div><div class="big">7.8%</div><p>青年（15–29歲）失業率，仍顯著高於全市3.3%。</p><p class="muted">表示整體低失業不代表年輕人同樣容易進入穩定工作。</p></div>
 </div>
-<div class="lab-warning"><small>為什麼不畫十年薪資線？</small><strong>因為縣市薪資長期資料的統計方式、樣本與統計對象並不完全一致。</strong><p>如果硬把不同資料源的「平均月薪、投保薪資、總薪資中位數」接在一起，會得到很漂亮但錯的趨勢。這一頁寧可少畫一張圖，也不做假精準。</p></div>
+<div class="lab-warning compact-note"><small>為什麼不畫十年薪資線？</small><strong>因為縣市薪資長期資料的統計方式、樣本與統計對象並不完全一致。</strong><ul class="compact-note-list"><li>平均月薪、投保薪資、總薪資中位數不是同一種資料。</li><li>硬接不同資料源會得到漂亮但錯的趨勢。</li><li>這一頁寧可少畫一張圖，也不做假精準。</li></ul></div>
 </div></section>
 
 <section class="k-section beige lab-section" id="lab-inclusion"><div class="k-wrap">
@@ -93,7 +93,7 @@ return `<div class="k-page">
 <div class="lab-year"><small>2025｜張善政</small><strong>5.078‰</strong><small>運輸倉儲職災給付千人率</small></div>
 <div class="lab-year"><small>2025｜張善政</small><strong>94%</strong><small>中小企業輔導缺失改善率</small></div>
 </div>
-<div class="k-highlight">缺失改善率94%可以肯定輔導後改善的執行結果；職災給付千人率方面，營建工程業由2024｜張善政7.143‰降至2025｜張善政6.506‰、運輸倉儲由5.696‰降至5.078‰，方向改善，但只看兩年仍不足以證明職安結構已出現長期轉折。</div>
+<div class="k-highlight compact-note"><ul class="compact-note-list"><li>缺失改善率 94%：可肯定輔導後的執行改善。</li><li>2024→2025｜張善政：營建職災給付千人率 7.143‰→6.506‰；運輸倉儲 5.696‰→5.078‰。</li><li>方向改善，但兩年不足以證明職安結構已長期轉折。</li></ul></div>
 </div></section>
 
 <section class="k-section beige lab-section" id="lab-control"><div class="k-wrap">
@@ -184,6 +184,6 @@ return `<div class="k-page">
 <a href="https://oli.tycg.gov.tw/cp.aspx?n=8497" target="_blank" rel="noopener noreferrer">桃園市勞動檢查處｜施政目標與成果<small>勞動條件檢查、職安輔導與職災個案管理的地方責任。</small></a>
 <a href="https://announcement.mol.gov.tw/" target="_blank" rel="noopener noreferrer">勞動部｜違反勞動法令事業單位查詢<small>用於確認地方裁罰與職安違規資料；裁罰不直接當工作品質實際成果。</small></a>
 </div></details>
-<div class="k-footnote"><strong>資料限制：</strong>失業率是抽樣調查結果，適合看長期方向，但不宜拿0.1、0.2個百分點的小差距直接排市長高下；就業人口會受人口移入與勞參率影響；薪資縣市長期序列統計方式不一致，因此不做跨任期假比較；定額進用是中央法制，地方主要負責執行與輔導；職災給付千人率與勞檢件數用途不同，不能混成單一「職場安全分數」。</div>
+<div class="k-footnote compact-note"><strong>資料限制</strong><ul class="compact-note-list"><li>失業率適合看長期方向，不用 0.1、0.2 個百分點直接排市長高下。</li><li>就業人口受人口移入與勞參率影響；薪資長期統計方式不一致，不硬接跨任期序列。</li><li>定額進用是中央法制，地方以執行與輔導為主。</li><li>職災給付千人率與勞檢件數用途不同，不混成單一職安分數。</li></ul></div>
 </div></section>
 </div>`}

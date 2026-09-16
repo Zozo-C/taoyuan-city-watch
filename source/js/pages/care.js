@@ -72,6 +72,7 @@ const district = [
 return `<div class="k-page">
 <div class="k-subnav"><div class="inner">
 <a href="#care">快速結論</a>
+<a href="#care/d-term-quick">三任快速看</a>
 <a href="#care/d-life">市民六問</a>
 <a href="#care/d-childcare">家庭婦幼</a>
 <a href="#care/d-early">安全網</a>
@@ -90,12 +91,11 @@ return `<div class="k-page">
 <div class="k-kicker">👨‍👩‍👧 第 4 類｜社會安全網與全齡照顧</div>
 <h1 class="k-title">當生活需要有人接手，桃園接得住嗎？</h1>
 <p class="k-subtitle">這一頁不把所有「照顧」混在一起，而分成三條線看：<strong>家庭與婦幼支持</strong>、<strong>危機與社會安全網</strong>、<strong>高齡與長照</strong>；最後再用區域公平檢查，資源是不是只有部分生活圈拿得到。</p>
-<div class="d-range"><span>2010–2014｜吳志揚</span><span>2014–2022｜鄭文燦</span><span>2022–2026｜張善政</span></div>
 </div>
 <div class="k-answer">
 <small>這一頁目前看到的核心答案</small>
-<strong>桃園的照顧網絡確實比十多年前密得多，托育、家庭支持與長照都有明顯擴張；張善政任內除了托育與早療分流，也新增好孕專車、定點臨托等更貼近日常情境的婦幼服務。但「服務更多」和「安全網在最危急時真的有效」必須分開看：兒少保護曾有被監察院認定的制度失靈，近年托育安全、處理時效與早療等待也仍有官方監督機關指出的缺口。</strong>
-<div class="k-answer-meta">最後更新｜2026.09.15　｜　因此 這一類不只數據點與名額，也檢查：通報後有沒有正確評估、該保護時有沒有及時介入，以及服務是否真的到得了需要的人。</div>
+<ul class="k-answer-core-list"><li>桃園照顧網絡的主要基底，是在鄭文燦八年間建立與擴張。鄭1建立補助、公托、親子館與家庭支持，鄭2再擴大托育、早療與長照。</li><li>今天看到的托育、家庭支持與長照，是多年累積的結果；但服務變多，不等於每個家庭都用得到。</li><li>張善政任內新增好孕專車、定點臨托等生活型服務，但兒保、托育安全、處理時效與早療等待仍有缺口。</li></ul>
+<div class="k-answer-meta">最後更新｜2026.09.15　｜　不只看據點與名額，也看服務是否真的到得了需要的人。</div>
 </div>
 </div></div>
 
@@ -104,6 +104,76 @@ return `<div class="k-page">
 <div class="k-stat"><small>托育資源覆蓋率</small><strong>27.98 → 38.29%</strong><span class="k-side-note">2022｜鄭文燦 → 2024｜可直接比較的</span></div>
 <div class="k-stat"><small>早療分流初步結果</small><strong>平均18天</strong><span class="k-side-note">至2026/2｜綠色通道個案</span></div>
 <div class="k-stat"><small>安全網最大限制</small><strong>執行品質</strong><span class="k-side-note">有制度，不等於每次都及時接住</span></div>
+</div>
+</div></section>
+
+<section class="k-section beige d-section" id="d-term-quick"><div class="k-wrap">
+<div class="k-section-head">
+<div>
+<div class="k-side-no">先看｜三任快速看</div>
+<div class="k-side-title">先用 30 秒看懂：<br>三任各自把照顧政策推到哪裡？</div>
+<div class="k-side-note">只想先知道誰建立、誰擴大、誰新增生活型服務，可以先看這裡；後面再用六問檢查實際效果。</div>
+</div>
+<div>
+<h2 class="k-main-title">先分清「建立制度」、「擴大服務」與「危機時是否真的接得住」；政策項目多，不等於安全網就一定有效。</h2>
+<div class="k-highlight d-quick-read-note"><strong>怎麼讀：</strong>這裡只整理本頁已查核的代表性政策演進；中央制度在地方落地會標成「地方執行／擴大」，不直接算成市長從零創設。</div>
+</div>
+</div>
+
+<div class="k-period-card-grid d-term-grid">
+<div class="k-period-card">
+<h3>鄭文燦第一任</h3>
+<div class="muted">2014–2018｜建立家庭支持與提早介入基底</div>
+<div class="role">本任新推動</div>
+<ul>
+<li><strong>三讚福利</strong><br><span class="muted">2015：生育津貼、3歲以下育兒津貼等家庭經濟支持。</span></li>
+<li><strong>守護家庭小衛星</strong><br><span class="muted">2017 起建立脆弱家庭的社區支持據點。</span></li>
+</ul>
+<div class="role">延續／擴大／地方落地</div>
+<ul>
+<li>公共托育與家庭支持據點持續布建</li>
+<li>2018 準公共托育上路後，桃園增加地方加碼</li>
+<li>長照 2.0 中央制度在桃園擴大地方服務觸及</li>
+</ul>
+</div>
+
+<div class="k-period-card">
+<h3>鄭文燦第二任</h3>
+<div class="muted">2018–2022｜把既有托育、家庭支持與長照網絡做大</div>
+<div class="role">主要擴大</div>
+<ul>
+<li><strong>公共托育增至 40 處</strong><br><span class="muted">2022 卸任前：20處公托＋20處公共托育家園。</span></li>
+<li><strong>守護家庭小衛星增至 55 處</strong></li>
+<li><strong>長照據點持續擴張</strong><br><span class="muted">2021：367處據點暨巷弄長照站。</span></li>
+<li>友善托育地方加碼持續辦理</li>
+</ul>
+</div>
+
+<div class="k-period-card">
+<h3>張善政第一任</h3>
+<div class="muted">2022–2026＊｜在既有網絡上增加更多生活型婦幼服務</div>
+<div class="role">本任新推動</div>
+<ul>
+<li><strong>婦幼發展局</strong>、<strong>好孕專車</strong>、<strong>定點臨托</strong></li>
+<li><strong>婦幼衛生所／早療綠色通道</strong></li>
+<li>2026 新增特定家庭<strong>到宅坐月子</strong>與<strong>兒童安全座椅計程車</strong></li>
+</ul>
+<div class="role">延續／擴大</div>
+<ul>
+<li><strong>公共托育增至 61 處</strong></li>
+<li>友善托育補助 2.0</li>
+<li>守護家庭小衛星持續擴點，並補部分地區服務缺口</li>
+<li>社區照顧關懷據點／巷弄長照站增至 427+ 處</li>
+</ul>
+</div>
+</div>
+
+<div class="d-quick-takeaway"><strong>30 秒看懂：</strong>鄭1先建立家庭補助、托育與脆弱家庭支持的基底；鄭2主要把托育、家庭支持與長照網絡規模化；張1則在既有網絡上增加好孕專車、臨托、婦幼衛生所等更貼近日常情境的服務。<strong>但兒少保護是否有效，不能用服務項目或據點數直接推論，仍要另外看風險評估、介入速度與實際保護結果。</strong></div>
+<div class="k-footnote">＊張善政第一任尚未結束。三任快速看只整理代表性政策，不以項目數量直接評判任期好壞。</div>
+<div class="d-deep-bridge">
+<h3>想知道這些服務真的有沒有接住人？下面開始看六個問題。</h3>
+<p>快速總覽先回答「誰做了什麼」；接下來再看托育、早療、脆弱家庭、兒少保護、長照與區域公平的實際結果。</p>
+<a href="#care/d-life">從市民六問開始 ↓</a>
 </div>
 </div></section>
 
@@ -426,6 +496,6 @@ ${[['190','190','20.25%','2017｜鄭文燦'],['430','140','32.26%','2018｜鄭�
 </div>
 </details>
 
-<div class="k-footnote"><strong>資料怎麼看：</strong>家庭補助、托育供給、婦幼生活服務、兒少保護、早療與長照是不同類型的結果。補助金額或搭乘人次能證明服務存在與使用，不能直接替代生育率、家庭負擔、安全與品質；個案則只用來驗證制度如何運作，不從少數事件推論整體兒虐率或社工失職率。</div>
+<div class="k-footnote compact-note"><strong>資料怎麼看</strong><ul class="compact-note-list"><li>家庭補助、托育、婦幼服務、兒保、早療、長照是不同結果，不混成一個分數。</li><li>補助金額／搭乘人次可證明服務存在與使用，不直接等於生育率、家庭負擔、安全或品質改善。</li><li>個案只用來驗證制度運作，不從少數事件推論整體兒虐率或社工失職率。</li></ul></div>
 </div></section>
 </div>`}

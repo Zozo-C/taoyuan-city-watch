@@ -74,12 +74,11 @@ return `<div class="k-page">
 <div class="k-kicker">🏭 第 3 類｜城市發展與經濟</div>
 <h1 class="k-title">桃園這些年，產業和經濟真的有往前走嗎？</h1>
 <p class="k-subtitle">這一頁不把「宣布招商」當成經濟成果。先看城市經濟規模有沒有長大、企業有沒有真的投資、產業有沒有提高研發能力，再回頭看各任政府真正能算多少貢獻。</p>
-<div class="eco-range"><span>2010–2014｜吳志揚</span><span>2014–2022｜鄭文燦</span><span>2022–2026｜張善政</span></div>
 </div>
 <div class="k-answer">
 <small>這一頁目前看到的核心答案</small>
-<strong>資料不支持「桃園產業活動停滯」。工廠名目營收、研發投入、營利事業家數與名目銷售額長期都比十年前大，近年投資服務案件也維持高量。但這些營收與銷售額不是扣除物價後的實質成長率；桃園本來就有很強的工業基底，中央政策、全球製造景氣與企業決策影響也很大，所以不能把任內城市數字整包算成任何一任市長的個人政績。</strong>
-<div class="k-answer-meta">工廠長期資料使用經濟部可直接比較的調查｜投資協處不等於全市投資｜重大招商一定追到真正設廠／營運｜所有年度直接標示當時市長</div>
+<ul class="k-answer-core-list"><li>鄭文燦八年間，投資服務制度重新建立，工廠、研發與產業規模整體成長。</li><li>但桃園原本就有強工業基底，中央政策、景氣與企業決策影響都很大，不能整包算成市長政績。</li><li>張善政任內產業規模續增，也增加智慧製造與轉型輔導；但招商宣布仍要追到真正設廠與營運。</li></ul>
+<div class="k-answer-meta">投資協處 ≠ 全市投資｜招商要追到設廠／營運</div>
 </div>
 </div></div>
 
@@ -121,7 +120,7 @@ ${qs.map(x=>`<div class="eco-card"><div class="k-kicker">${x.no}｜${x.t}</div><
 <polyline points="150,160 340,178 535,95 710,65" fill="none" stroke="#2F4964" stroke-width="5"/>
 ${[['150','160','3.11兆','2014｜吳志揚'],['340','178','2.93兆','2018｜鄭文燦'],['535','95','4.06兆','2022｜鄭文燦'],['710','65','4.48兆','2024｜張善政']].map(x=>`<circle cx="${x[0]}" cy="${x[1]}" r="8" fill="#FFFFFF" stroke="#2F4964" stroke-width="4"/><text x="${x[0]}" y="${+x[1]-18}" text-anchor="middle" font-size="18" font-weight="900">${x[2]}</text><text x="${x[0]}" y="282" text-anchor="middle" font-size="14" fill="#30485F">${x[3]}</text>`).join('')}
 </svg>
-<div class="k-highlight">2014｜吳志揚→2018｜鄭文燦名目營收其實下降，之後才明顯上升。這條線同時受到全球景氣、產品價格、出口循環與企業本身影響，而且沒有做物價平減，因此可以用來看工廠名目規模，不適合直接當成某任市長創造的實質經濟成長。</div>
+<div class="k-highlight compact-note"><ul class="compact-note-list"><li>2014｜吳志揚 → 2018｜鄭文燦名目營收先降，之後才明顯上升。</li><li>營收同時受景氣、價格、出口與企業影響，且未做物價平減。</li><li>因此只看名目規模，不直接當成市長創造的實質成長。</li></ul></div>
 </div>
 
 <div class="eco-year-grid">
@@ -162,7 +161,7 @@ ${[['150','160','3.11兆','2014｜吳志揚'],['340','178','2.93兆','2018｜鄭
 </div>
 </div>
 
-<div class="k-highlight"><strong>這段最重要的這件事怎麼算：</strong>桃園今天的產業版圖是長期累積。吳志揚以前就有航空物流、南崁、龍潭等發展軸；鄭文燦任內青埔、航空城與高科技供應鏈布局更集中；張善政任內則增加智慧產業轉型與新園區推進。沒有任何一任可以合理宣稱「桃園的產業版圖是我從零打造」。</div>
+<div class="k-highlight compact-note"><strong>產業版圖是長期累積</strong><ul class="compact-note-list"><li>升格前已有航空物流、南崁、龍潭等發展軸。</li><li>鄭文燦任內：青埔、航空城與高科技供應鏈布局更集中。</li><li>張善政任內：增加智慧產業轉型與新園區推進。</li><li>任何一任都不能合理宣稱「從零打造」桃園產業版圖。</li></ul></div>
 </div></section>
 
 <section class="k-section white eco-section" id="eco-invest"><div class="k-wrap">
@@ -178,11 +177,7 @@ ${[['150','160','3.11兆','2014｜吳志揚'],['340','178','2.93兆','2018｜鄭
 <div class="eco-year"><small>2025｜張善政</small><strong>2,190.5億</strong><small>40件｜投資服務中心協處</small></div>
 </div>
 
-<div class="eco-warning">
-<small>這個數字不能誤讀</small>
-<strong>投資服務中心的「協處金額」不是桃園全市民間投資總額，也不適合單純拿前後兩年算成「招商成長率」。</strong>
-<p>官方同一頁提供2015｜鄭文燦至2026｜張善政的完整序列，但每年案件數與個案規模差異很大；統計又包含部分建照、民間參與公共建設（促參）金額，且不含經濟部「投資台灣三大方案」。因此它最適合比較市府投資服務的案件規模與工作量，不適合宣稱某任市長單獨創造多少投資。</p>
-</div>
+<div class="eco-warning compact-note"><small>這個數字不能誤讀</small><strong>投資服務中心的「協處金額」不是桃園全市民間投資總額，也不適合單純拿前後兩年算成「招商成長率」。</strong><ul class="compact-note-list"><li>每年案件數與個案規模差異很大。</li><li>統計包含部分建照與促參金額，且不含經濟部「投資台灣三大方案」。</li><li>適合看市府投資服務的案件規模／工作量，不適合宣稱某任市長單獨創造多少投資。</li></ul></div>
 
 <div class="eco-two">
 <div class="eco-case"><div class="k-kicker">2022｜鄭文燦 → 2025｜張善政任內實際變化</div><div class="big">+27.11%</div><p>桃園營利事業名目全年銷售額由約5.32兆元增加至6.77兆元；不是地方政府可直接算在本任的成長率。</p></div>
@@ -206,7 +201,7 @@ ${[['150','160','3.11兆','2014｜吳志揚'],['340','178','2.93兆','2018｜鄭
 <div class="eco-case"><div class="k-kicker">截至2026/8｜張善政</div><div class="big">221家</div><p>官方公布已完成企業健檢諮詢。</p></div>
 <div class="eco-case"><div class="k-kicker">截至2026/8｜張善政</div><div class="big">137件</div><p>協助計畫申請，爭取逾4億元轉型補助。</p></div>
 </div>
-<div class="k-highlight">這些這些可以支持「執行力」與「觸及」，但目前還不能直接說221家企業因此生產力或獲利都提高。真正長期成果要等企業數位轉型後的營運結果。</div>
+<div class="k-highlight compact-note"><ul class="compact-note-list"><li>221 家企業參與可支持「執行力」與「觸及」。</li><li>不能直接推論生產力或獲利都提高；長期成果仍要看轉型後營運結果。</li></ul></div>
 </div></section>
 
 <section class="k-section white eco-section" id="eco-tsmc"><div class="k-wrap">
@@ -222,12 +217,8 @@ ${[['150','160','3.11兆','2014｜吳志揚'],['340','178','2.93兆','2018｜鄭
 <span class="eco-step wait">截至2026/9/7｜張善政任內：5月通過科學園區審議、6月提報行政院，目前仍在中央審議</span>
 </div>
 
-<div class="eco-warning">
-<small>截至2026/9/7｜張善政任內</small>
-<strong>「可望9月核定」≠「已核定」；台積電「有條件進駐意願」≠「已經回來」。</strong>
-<p>目前公開進度是：龍科三期5月通過科學園區審議、6月提報行政院，行政院交由國發會審查；桃園市府曾表示「可望9月核定」，但截至本頁查核日仍未看到正式核定公告。竹科管理局表示台積電若程序通過有進駐意願，因此網站既不把它列成張善政已完成招商成果，也不把2023年的不進駐決策寫成永久破局。</p>
-</div>
-<div class="k-highlight">成果怎麼算要拆成三層：<strong>中央</strong>負責科學園區籌設、核定與後續法定程序；<strong>桃園市府</strong>負責地方溝通、都市／交通／學校等配套與用地協作；<strong>台積電</strong>最後是否設廠則是企業投資決策。真正真正完成並落地前，不能把成功或失敗整包算給任何一任桃園市長。</div>
+<div class="eco-warning compact-note"><small>截至2026/9/7｜張善政任內</small><strong>「可望9月核定」≠「已核定」；台積電「有條件進駐意願」≠「已經回來」。</strong><ul class="compact-note-list"><li>5 月通過科學園區審議、6 月提報行政院，目前由國發會審查。</li><li>截至查核日仍未看到正式核定公告。</li><li>因此不列為張善政已完成招商，也不把 2023 不進駐寫成永久破局。</li></ul></div>
+<div class="k-highlight compact-note"><strong>重大投資要拆三層</strong><ul class="compact-note-list"><li><strong>中央：</strong>科學園區籌設、核定與法定程序。</li><li><strong>桃園市府：</strong>地方溝通、都市／交通／學校配套與用地協作。</li><li><strong>企業：</strong>最後是否設廠仍是企業投資決策。</li><li>真正落地前，不把成功或失敗整包算給任何一任市長。</li></ul></div>
 </div></section>
 
 <section class="k-section beige eco-section" id="eco-control"><div class="k-wrap">
@@ -342,6 +333,6 @@ ${[['150','160','3.11兆','2014｜吳志揚'],['340','178','2.93兆','2018｜鄭
 <a href="https://www.moea.gov.tw/MNS/DOS/content/wHandMenuFile.ashx?file_id=38976" target="_blank" rel="noopener noreferrer">經濟部｜2024｜張善政桃園工廠最終統計表<small>2024｜張善政工廠全年營業收入約4.48兆元、研發經費約1,755.7億元等最終調查數字。</small></a>
 </div></details>
 
-<div class="k-footnote"><strong>資料怎麼看：</strong>工廠全年營業收入與營利事業銷售額都是名目金額，未扣除物價或產品價格變動，也不是地區生產毛額的實質成長率；兩者又屬不同統計系統，本頁不混接。投資服務中心協處金額不等於全市全部民間投資；研發經費增加則只能直接證明投入金額增加，不能單獨證明生產力或獲利提升。</div>
+<div class="k-footnote compact-note"><strong>資料怎麼看</strong><ul class="compact-note-list"><li>工廠營收與營利事業銷售額都是名目金額，未扣除物價，且屬不同統計系統。</li><li>投資服務中心協處金額 ≠ 全市民間投資總額。</li><li>研發經費增加只直接證明投入增加，不等於生產力或獲利同步提高。</li></ul></div>
 </div></section>
 </div>`}

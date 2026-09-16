@@ -75,12 +75,11 @@ return `<div class="k-page">
 <div class="k-kicker">📚 第 8 類｜教育與學習</div>
 <h1 class="k-title">桃園孩子現在，是不是更容易在安全、穩定、有人支持的學校裡學習？</h1>
 <p class="k-subtitle">這一頁不先問教育預算有多少、蓋了幾間學校，而是從家長真正會碰到的事情開始：被欺負時有人處理嗎？老師留得住嗎？孩子情緒出問題時有人接嗎？家庭負擔有沒有真的下降？</p>
-<div class="h-range"><span>2010–2014｜吳志揚</span><span>2014–2022｜鄭文燦</span><span>2022–2026｜張善政</span></div>
 </div>
 <div class="k-answer">
 <small>這一頁目前看到的核心答案</small>
-<strong>桃園教育資源與家庭支持確實持續增加：輔導人力比十年前多、代理教師待遇改善、免費午餐與教科書直接減輕家庭支出，新興地區也持續補學校容量。但在家長最在意的「霸凌處理品質、教師實際流動率、孩子心理狀態是否變好」上，目前公開資料仍不足以證明已經全面改善。</strong>
-<div class="k-answer-meta">所以 這一類的判讀會刻意分開：制度與資源進步 ≠ 孩子每天在學校的感受已經全面變好</div>
+<ul class="k-answer-core-list"><li>鄭文燦八年間，專任輔導教師、三級輔導與新興地區校舍持續擴充。</li><li>但代理教師聘期、霸凌處理、教師流動與學生心理狀態，仍缺完整長期結果資料。</li><li>張善政任內補上代理教師全年聘期與年資提敘，也新增營養午餐、教科書等減負措施；但投入增加不等於校園感受全面改善。</li></ul>
+<div class="k-answer-meta">制度與資源進步 ≠ 學生每天的校園感受已改善</div>
 </div>
 </div></div>
 
@@ -117,13 +116,13 @@ ${qs.map(x=>`<div class="h-card"><div class="k-kicker">${x.no}｜${x.t}</div><di
 <div class="h-step"><small>04｜完成調查</small><strong>原則2個月</strong><p>必要時可延長2次，每次最多1個月。</p></div>
 <div class="h-step"><small>05｜終局處理</small><strong>15個工作日內</strong><p>防制委員會決議後，學校應作成終局實體處理。</p></div>
 </div>
-<div class="k-highlight">這套霸凌程序來自教育部全國《校園霸凌防制準則》，不是桃園市長的地方創新。兒少保護、性平或成人對學生不當對待另有不同法定通報與調查程序。桃園市府真正能被檢驗的是：學校有沒有依法通報、調查是否獨立、被害學生有沒有先被保護，以及主管機關是否對延誤或不當處理究責。</div>
+<div class="k-highlight compact-note"><ul class="compact-note-list"><li>霸凌程序來自教育部全國準則，不是桃園市長的地方創新。</li><li>兒保、性平、成人對學生不當對待有不同法定程序。</li><li>地方政府應被檢驗的是：有沒有依法通報、獨立調查、先保護學生、對延誤究責。</li></ul></div>
 </div>
 
-<div class="h-warning">
+<div class="h-warning compact-note">
 <small>目前資料限制</small>
 <strong>目前仍不足以用一個數字回答「桃園校園安全處理得好不好」。</strong>
-<p>桃園官方有霸凌被害人校安通報資料，但通報數受定義、辨識、通報意願與制度修正影響；成人對學生不當對待又屬不同程序。目前缺乏一套公開、穩定的「知悉→通報→受理→調查→處置→再發」長期市級序列，因此本頁不把通報件數直接當安全品質。</p>
+<ul class="compact-note-list"><li>霸凌通報數會受定義、辨識、通報意願與制度修正影響。</li><li>成人對學生不當對待又屬不同程序。</li><li>目前缺「知悉→通報→受理→調查→處置→再發」的穩定長期市級序列，因此不把通報件數直接當安全品質。</li></ul>
 </div>
 
 <div class="h-news">
@@ -328,6 +327,6 @@ ${qs.map(x=>`<div class="h-card"><div class="k-kicker">${x.no}｜${x.t}</div><di
 <a href="https://www.tycg.gov.tw/News_Content.aspx?n=97&s=1554029" target="_blank" rel="noopener noreferrer">桃園市教育局｜反霸凌專線與服務<small>0800-775-889、教育部1953，桃園專線24小時。</small></a>
 </div></details>
 
-<div class="k-footnote"><strong>資料限制：</strong>本頁不做「桃園霸凌率下降／上升」的長期圖，也不宣稱代理教師全年聘期已證明降低全市教師流動率。校園安全事件包含不同法律程序，通報數也受定義與通報意願影響；教師流動則缺少穩定公開的前後序列。沒有足夠結果資料的地方，只寫到制度、處理流程與可確認的直接成果。</div>
+<div class="k-footnote compact-note"><strong>資料限制</strong><ul class="compact-note-list"><li>不做「桃園霸凌率升降」長期圖：通報受定義、制度與意願影響。</li><li>不宣稱全年聘期已證明降低全市教師流動率：缺穩定前後序列。</li><li>結果資料不足時，只寫制度、流程與可確認的直接成果。</li></ul></div>
 </div></section>
 </div>`}

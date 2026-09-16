@@ -64,12 +64,10 @@ return `<div class="k-page">
 <div class="k-kicker">🚌 第 5 類｜交通與移動</div>
 <h1 class="k-title">桃園這幾年，移動有變得更好嗎？</h1>
 <p class="k-subtitle">先不要看政府蓋了多少、宣布多少。回到一個普通市民真正會問的問題：我每天出門，有沒有比較不塞、比較好停、比較安全，也更容易不用開車？</p>
-<div class="e-range">長期觀察：2014–2026　｜　2014–2022｜鄭文燦　｜　2022–2026｜張善政</div>
 </div>
 <div class="k-answer">
 <small>這一頁目前看到的核心答案</small>
-<strong>不能說交通停滯。桃園的交通選項持續增加，部分道路安全與治理效率也確實改善；但對塞車、停車、公車可靠度與步行環境，目前缺乏足夠一致、能代表全市的長期結果資料，因此不能宣稱多數市民已明顯有感改善。</strong>
-<div class="k-answer-meta">長期觀察 2014–2026｜2014–2022｜鄭文燦｜2022–2026｜張善政</div>
+<ul class="k-answer-core-list"><li>鄭文燦八年間是桃園交通建設快速擴張期。YouBike、機場捷運與捷運綠線等公共運輸陸續投入或推進。</li><li>交通建設增加，不等於塞車、停車、公車可靠度與步行環境都改善。</li><li>張善政任內較多是既有工程續建與治理改善，如智慧號誌、通學安全與智慧停車；目前仍不足以證明整體移動體驗明顯變順。</li></ul>
 </div>
 </div></div>
 
@@ -144,7 +142,7 @@ ${[
 <text x="${x[0]}" y="118" text-anchor="middle" font-size="16" font-weight="800" fill="#1F2A35">${x[1]}</text>
 <text x="${x[0]}" y="192" text-anchor="middle" font-size="14" fill="#667583">${x[2]}</text>`).join('')}
 </svg>
-<div class="k-highlight">一個可以提出、但不能直接當結論的解釋假說｜2014–2022｜鄭文燦以新增運具、軌道與大型工程為主；2022–2026｜張善政則較多是號誌、路口、安全與停車優化。這種施政重點差異可能影響市民對「城市發展」的感受，但目前沒有代表性調查驗證，因此本頁不把這個假說當成市民體感結論。</div>
+<div class="k-highlight compact-note"><strong>一個可提出、但不能直接當結論的假說</strong><ul class="compact-note-list"><li>2014–2022｜鄭文燦：新增運具、軌道與大型工程較多。</li><li>2022–2026｜張善政：號誌、路口、安全與停車優化較多。</li><li>這可能影響「城市發展」體感，但目前沒有代表性調查驗證。</li></ul></div>
 </div>
 
 <div class="k-chart-card">

@@ -14,8 +14,8 @@ return `<div class="k-page">
 <p class="k-subtitle">先把「一般家庭買不買得起」和「政府有沒有增加住宅支持」分開看。兩者可能同時往不同方向走。</p>
 </div>
 <div class="k-answer"><small>這一頁目前看到的核心答案</small>
-<strong>購屋負擔比 2022｜鄭文燦 更重，但桃園目前仍是六都相對最可負擔；另一方面，社宅與弱勢住宅支持持續推進，只是大量新供給仍在規劃、設計、發包或施工，不能提前算成已入住成果。</strong>
-<div class="k-answer-meta">最新購屋負擔：2026｜張善政 第1季　｜　社宅工程統計：截至 2026/6/30｜張善政</div>
+<ul class="k-answer-core-list"><li>鄭文燦第一任建立較完整的市級社宅體系，第二任讓第一批社宅大量完工；2022 年底已有 3,407 戶可使用。</li><li>但社宅增加不等於房價負擔改善；鄭2後段房價所得比開始上升。</li><li>張善政任內承接部分社宅完工並推進新案，但 2026 年購屋負擔仍高於 2022 年，跨任期案件仍有 6,826 戶未完工。</li></ul>
+<div class="k-answer-meta">最新購屋負擔｜2026 Q1　｜　社宅工程｜截至 2026/6/30</div>
 </div>
 </div></div>
 
@@ -125,8 +125,8 @@ ${[
 ['既有案件 → 張善政任內政策重構','屬既有案件的政策重構，不算全新起案；約 70 戶',8,'70']
 ].map(x=>`<div class="k-pipe-row"><div><div class="k-pipe-title">${x[0]}</div><div class="k-pipe-note">${x[1]}</div></div><div><div class="k-pipe-track"><div class="k-pipe-fill" style="width:${x[2]}%"></div></div><span class="badge" style="margin-top:8px">${x[2]===100?'已完工':'尚未完工'}</span></div><div class="k-pipe-count">${x[3]}<small> 戶</small></div></div>`).join('')}
 </div>
-<div class="k-footnote"><strong>2014｜吳志揚 前不是「零」。</strong>目前至少可確認：A20 393 戶的社宅政策脈絡可追溯到 2013｜吳志揚任桃園縣長期間；中運段 634 戶則可確認 2013｜吳志揚已有都市開發脈絡，但目前不足以證明當時就已明確指定為社宅。<br><br><strong>土地／開發源頭 ≠ 社宅政策源頭 ≠ 正式社宅專案源頭。</strong></div>
-<div class="k-highlight"><strong>跨任期案件追蹤量：2022｜鄭文燦交接後有可確認進度的案件共 7,793 戶。</strong>其中 967 戶已在張任內走到完工，6,826 戶仍未完工。<strong>因此 6,826 戶的統計方式，是「7,793 戶跨任期追蹤集合中的未完工部分」，不是桃園全市所有未完工社宅的總量。</strong>這個數字描述的是「交接後又往下一個從提出到完成的過程推進的案件量」，不是張善政任內新建 7,793 戶，也不是政績占比。</div>
+<div class="k-footnote compact-note"><strong>2014｜吳志揚前不是「零」</strong><ul class="compact-note-list"><li>A20 393 戶的社宅政策脈絡可追溯到 2013｜吳志揚。</li><li>中運段 634 戶可確認 2013 已有都市開發脈絡，但不足以證明當時已指定為社宅。</li><li><strong>土地／開發源頭 ≠ 社宅政策源頭 ≠ 正式社宅專案源頭。</strong></li></ul></div>
+<div class="k-highlight compact-note"><strong>跨任期社宅 7,793 戶怎麼讀</strong><ul class="compact-note-list"><li>2022｜鄭文燦交接後，可確認持續推進的案件共 7,793 戶。</li><li>其中 967 戶已在張任內完工，6,826 戶仍未完工。</li><li>6,826 戶是這組跨任期案件的未完工部分，不是桃園全市所有未完工社宅。</li><li>7,793 戶也不是張善政任內新建戶數或政績占比。</li></ul></div>
 </div></section>
 
 <section class="k-section beige" id="k-period"><div class="k-wrap">
