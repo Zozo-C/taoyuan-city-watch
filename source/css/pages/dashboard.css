@@ -1,0 +1,74 @@
+/* dashboard: route-scoped overrides only.
+   v25 refactor baseline: intentionally empty so rendered output stays identical to v24.
+   New visual changes for this route should be added here instead of editing legacy.css. */
+
+/* v41: compact term summary cards. Keep the two classification dimensions visually separate. */
+body[data-route="dashboard"] .term-grid-compact{gap:14px}
+body[data-route="dashboard"] .term-card-compact{padding:22px 22px 18px}
+body[data-route="dashboard"] .term-name-compact{margin-bottom:8px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+body[data-route="dashboard"] .term-name-compact .term-core-count{margin-left:0;font-size:15px}
+body[data-route="dashboard"] .term-total-note{
+  margin:0 0 16px;color:#6E7F8C;font-size:12px;line-height:1.65
+}
+body[data-route="dashboard"] .term-total-note strong{color:#40596D;font-weight:900}
+body[data-route="dashboard"] .term-breakdown{
+  border-top:1px solid #E6EDF2;border-bottom:1px solid #E6EDF2;padding:6px 0
+}
+body[data-route="dashboard"] .term-breakdown-row{
+  display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start;padding:8px 0
+}
+body[data-route="dashboard"] .term-breakdown-label{
+  color:#788A98;font-size:12px;font-weight:900;line-height:1.55
+}
+body[data-route="dashboard"] .term-breakdown-values{
+  display:flex;gap:7px 14px;flex-wrap:wrap;color:#40596D;font-size:12px;line-height:1.55
+}
+body[data-route="dashboard"] .term-breakdown-values span{white-space:nowrap}
+body[data-route="dashboard"] .term-breakdown-values span+span::before{
+  content:"·";color:#9AA9B4;margin-right:14px
+}
+body[data-route="dashboard"] .term-breakdown-values strong{
+  color:#263E52;font-size:14px;font-weight:950;margin-left:3px
+}
+body[data-route="dashboard"] .term-other-row{
+  display:flex;justify-content:space-between;gap:12px;align-items:center;padding-top:14px
+}
+body[data-route="dashboard"] .term-other-row>div{min-width:0}
+body[data-route="dashboard"] .term-other-row strong{
+  display:block;color:#40596D;font-size:13px;font-weight:900;margin-bottom:2px
+}
+body[data-route="dashboard"] .term-other-row span:not(.term-other-count){
+  display:block;color:#82909B;font-size:11px;line-height:1.55
+}
+body[data-route="dashboard"] .term-other-count{
+  flex:0 0 auto;color:#48677F;font-size:20px;font-weight:950
+}
+@media(max-width:900px){
+  body[data-route="dashboard"] .term-card-compact{padding:20px 20px 16px}
+  body[data-route="dashboard"] .term-period{margin-bottom:5px}
+  body[data-route="dashboard"] .term-name-compact{font-size:22px;margin-bottom:6px}
+  body[data-route="dashboard"] .term-total-note{margin-bottom:12px}
+}
+@media(max-width:520px){
+  body[data-route="dashboard"] .term-card-compact{padding:18px 18px 15px;border-radius:20px}
+  body[data-route="dashboard"] .term-breakdown-row{grid-template-columns:38px 1fr;gap:8px;padding:7px 0}
+  body[data-route="dashboard"] .term-breakdown-values{gap:4px 10px;font-size:11.5px}
+  body[data-route="dashboard"] .term-breakdown-values span+span::before{margin-right:10px}
+  body[data-route="dashboard"] .term-breakdown-values strong{font-size:13px}
+  body[data-route="dashboard"] .term-other-row{padding-top:12px}
+  body[data-route="dashboard"] .term-other-row strong{font-size:12.5px}
+  body[data-route="dashboard"] .term-other-row span:not(.term-other-count){font-size:10.5px}
+}
+
+
+/* v43: update note, clickable term cards, and clearer section spacing. */
+body[data-route="dashboard"] .dashboard-update-note{display:flex;align-items:flex-start;gap:10px;margin:14px 0 22px;padding:12px 14px;border:1px solid #DCE7EE;border-radius:14px;background:#F6F9FB;color:#647887;font-size:12px;line-height:1.65}
+body[data-route="dashboard"] .dashboard-update-note strong{flex:0 0 auto;color:#40596D;font-weight:950}
+body[data-route="dashboard"] .term-card-jump{width:100%;text-align:left;font:inherit;color:inherit;appearance:none;-webkit-appearance:none;cursor:pointer;position:relative}
+body[data-route="dashboard"] .term-card-jump:hover{transform:translateY(-1px);box-shadow:0 12px 30px rgba(38,62,82,.08)}
+body[data-route="dashboard"] .term-card-jump:focus-visible{outline:3px solid rgba(207,86,126,.28);outline-offset:3px}
+body[data-route="dashboard"] .term-card-jump-hint{display:block;margin-top:12px;color:#C9587D;font-size:11px;font-weight:900;text-align:right}
+body[data-route="dashboard"] .dash-mobile-static-section.dash-mobile-accordion-matrix{margin-top:34px}
+body[data-route="dashboard"] .audit-group{scroll-margin-top:88px}
+@media(max-width:900px){body[data-route="dashboard"] .dashboard-update-note{margin:12px 0 18px}body[data-route="dashboard"] .dash-mobile-static-section.dash-mobile-accordion-matrix{margin-top:30px}}
+@media(max-width:520px){body[data-route="dashboard"] .dashboard-update-note{display:block;padding:11px 12px;margin:10px 0 16px;font-size:11px}body[data-route="dashboard"] .dashboard-update-note strong{display:block;margin-bottom:2px}body[data-route="dashboard"] .term-card-jump-hint{margin-top:10px;font-size:10.5px}body[data-route="dashboard"] .dash-mobile-static-section.dash-mobile-accordion-matrix{margin-top:28px}}

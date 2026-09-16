@@ -1,0 +1,131 @@
+/* D｜社會安全網與全齡照顧：route-scoped reader structure only.
+   Data, scoring and source content remain in js/pages/care.js. */
+body[data-route="care"] .d-track-map{
+  margin-top:22px;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+body[data-route="care"] .d-track-map > a{
+  min-width:0;
+  border:1px solid #D8E2E9;
+  border-radius:16px;
+  background:#F8FAFB;
+  padding:16px;
+}
+body[data-route="care"] .d-track-map > a{
+  display:grid;
+  gap:4px;
+  transition:transform .16s ease,border-color .16s ease,background .16s ease;
+}
+body[data-route="care"] .d-track-map > a:hover{
+  transform:translateY(-1px);
+  border-color:#AFC0CC;
+  background:#FFFFFF;
+}
+body[data-route="care"] .d-track-map span{
+  color:#C85A82;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.04em;
+}
+body[data-route="care"] .d-track-map strong{
+  color:#17364D;
+  font-size:16px;
+  line-height:1.4;
+}
+body[data-route="care"] .d-track-map small{
+  color:#667B8B;
+  font-size:13px;
+  line-height:1.6;
+}
+@media(max-width:640px){
+  body[data-route="care"] .d-track-map{grid-template-columns:1fr;gap:8px;margin-top:16px}
+  body[data-route="care"] .d-track-map > a{padding:12px 14px;border-radius:13px;grid-template-columns:64px 1fr;align-items:baseline;column-gap:8px;row-gap:2px}
+  body[data-route="care"] .d-track-map > a span{grid-column:1}
+  body[data-route="care"] .d-track-map > a strong{grid-column:2;font-size:15px}
+  body[data-route="care"] .d-track-map > a small{grid-column:2;font-size:12.5px}
+
+  /* Mobile: use a stable two-line timeline layout — line 1 for time label,
+     line 2 for the explanation sentence, with the key number on the right and vertically centered.
+     Similar compact fact cards should follow this rule. */
+  body[data-route="care"] .d-timeline-grid{gap:8px}
+  body[data-route="care"] .d-time-card{
+    padding:12px 14px;
+    border-radius:14px;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:start;
+    column-gap:12px;
+    row-gap:6px;
+  }
+  body[data-route="care"] .d-time-card small{grid-column:1;grid-row:1;white-space:nowrap;font-size:13px;min-width:0}
+  body[data-route="care"] .d-time-card strong{grid-column:2;grid-row:1 / span 2;align-self:center;justify-self:end;margin:0;font-size:18px;line-height:1.2;white-space:nowrap}
+  body[data-route="care"] .d-time-card p{grid-column:1;grid-row:2;margin:0;font-size:13.5px;line-height:1.45;min-width:0}
+
+
+  /* Mobile: prevent chart headline metrics from being squeezed into a narrow right column. */
+  body[data-route="care"] .k-chart-head{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:10px;
+  }
+  body[data-route="care"] .k-chart-head > div + div{
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+    flex-wrap:wrap;
+    text-align:left;
+    min-width:0;
+  }
+  body[data-route="care"] .k-chart-head > div + div br{display:none}
+  body[data-route="care"] .k-chart-head .k-big-num{
+    white-space:nowrap;
+    font-size:28px;
+    line-height:1.1;
+  }
+  body[data-route="care"] .k-chart-head > div + div small{
+    white-space:nowrap;
+  }
+
+  /* Mobile: turn the four “A ≠ B” cards into compact comparison rows. */
+  body[data-route="care"] .d-reading-grid{gap:8px}
+  body[data-route="care"] .d-reading{
+    padding:12px 14px;
+    border-radius:14px;
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);
+    align-items:center;
+    column-gap:7px;
+    row-gap:4px;
+  }
+  body[data-route="care"] .d-reading .k-kicker{grid-column:1;margin:0;font-size:13px}
+  body[data-route="care"] .d-reading h3{margin:0;font-size:14px;line-height:1.4}
+  body[data-route="care"] .d-reading h3:first-of-type{grid-column:2}
+  body[data-route="care"] .d-reading .neq{grid-column:3;margin:0;font-size:16px;line-height:1}
+  body[data-route="care"] .d-reading h3:nth-of-type(2){grid-column:4}
+  body[data-route="care"] .d-reading p{grid-column:2/-1;margin:1px 0 0;font-size:12.5px;line-height:1.45}
+
+  /* Do not force manual title breaks on small screens; let the browser use the full row. */
+  body[data-route="care"] .k-side-title br{display:none}
+}
+
+
+/* D｜三任快速看 */
+body[data-route="care"] #d-term-quick .d-quick-takeaway{
+  margin-top:22px;padding:18px 20px;border:1px solid #CFDBE4;border-radius:16px;
+  background:#F8FBFD;color:#3F5668;line-height:1.8;
+}
+body[data-route="care"] #d-term-quick .d-quick-takeaway strong{color:#233746}
+body[data-route="care"] #d-term-quick .d-deep-bridge{
+  margin-top:26px;padding:22px 24px;border-radius:18px;background:#233746;color:#F2F6F8;
+}
+body[data-route="care"] #d-term-quick .d-deep-bridge h3{margin:0 0 8px;font-size:20px;color:#fff}
+body[data-route="care"] #d-term-quick .d-deep-bridge p{margin:0;color:#D7E1E8;line-height:1.75}
+body[data-route="care"] #d-term-quick .d-deep-bridge a{display:inline-block;margin-top:12px;color:#fff;font-weight:900;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:640px){
+  body[data-route="care"] #d-term-quick .d-quick-takeaway{margin-top:14px;padding:14px 15px;line-height:1.65}
+  body[data-route="care"] #d-term-quick .d-deep-bridge{margin-top:16px;padding:16px;border-radius:15px}
+  body[data-route="care"] #d-term-quick .d-deep-bridge h3{font-size:17px}
+  body[data-route="care"] #d-term-quick .d-term-grid{gap:10px}
+}
