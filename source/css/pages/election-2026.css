@@ -1,0 +1,80 @@
+body[data-route="election-2026"]{background:#eef4f9}
+.e26-page{color:#1e3550;background:linear-gradient(180deg,#eef4f9 0%,#f5f8fb 100%);padding:42px 0 64px}
+.e26-wrap{width:min(1160px,calc(100% - 30px));margin:auto}
+.e26-kicker{color:#d25f85;font-size:12px;font-weight:900;margin-bottom:8px}
+.e26-page h1{font-size:clamp(34px,5vw,58px);line-height:1.08;letter-spacing:-.035em;margin:0 0 14px}
+.e26-lead{max-width:880px;color:#6f8494;font-size:16px;margin:0}
+.e26-lead strong{color:#294a67}
+.e26-tabs{display:flex;width:min(440px,100%);gap:6px;margin:24px 0 0;padding:6px;border:1px solid #d1dee8;border-radius:20px;background:#dfe8ef}
+.e26-tabs button{flex:1;border:0;border-radius:16px;background:transparent;color:#607789;padding:11px 14px;font-weight:900;font-size:15px}
+.e26-tabs button.is-active{background:#fff;color:#23415f;box-shadow:0 6px 18px rgba(35,65,95,.1)}
+.e26-meta-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 2px 8px;color:#7a8d9b;font-size:11px;font-weight:800}
+.e26-meta-row strong{color:#d25f85;font-weight:950}
+.e26-focus{margin-top:8px;padding:18px;border:1px solid #d8e4ec;border-radius:22px;background:linear-gradient(180deg,#fff 0%,#f8fbfe 100%);box-shadow:0 14px 34px rgba(29,55,80,.06)}
+.e26-focus h2,.e26-section-head h2,.e26-empty h2{margin:0;color:#21384e;font-size:26px}
+.e26-subtle,.e26-section-head p,.e26-note,.e26-caveat,.e26-method,.e26-empty p{color:#708392;font-size:12px}
+.e26-focus-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
+.e26-focus-card{position:relative;display:flex;min-height:78px;flex-direction:column;justify-content:space-between;padding:12px;border:1px solid #e2ebf2;border-radius:17px;background:#f6fafc}
+.e26-focus-card:first-child{border-color:#efd6e0;background:#fff7fa}
+.e26-focus-card strong{font-size:13px}
+.e26-focus-card b{width:max-content;padding:4px 9px;border:1px solid #dce7ee;border-radius:999px;background:#eef4f8;color:#49667c;font-size:11px}
+.e26-focus-card:first-child b{border-color:#f0d6e0;background:#fff4f8;color:#b65377}
+.e26-icon{display:inline-flex;width:26px;height:26px;align-items:center;justify-content:center;border:1px solid #e2ebf2;border-radius:50%;background:#fff;font-size:12px}
+.e26-note{margin:10px 0 0}
+.e26-issues{margin-top:34px}
+.e26-section-head{margin-bottom:14px}
+.e26-section-head p{margin:8px 0 0;font-size:13px}
+.e26-finder{padding:16px;border:1px solid #d8e4ec;border-radius:22px;background:#fff;box-shadow:0 14px 34px rgba(29,55,80,.06)}
+.e26-search{position:relative;display:flex;align-items:center}
+.e26-search span{position:absolute;left:14px;color:#708392;font-size:20px}
+.e26-search input{width:100%;height:46px;padding:0 42px;border:1px solid #d8e4ec;border-radius:15px;background:#f8fbfd;color:#1e3550;font:inherit;font-size:14px;outline:none}
+.e26-search input:focus{border-color:#a9c0d1;background:#fff;box-shadow:0 0 0 3px rgba(90,126,153,.09)}
+#e26-search-clear{position:absolute;right:10px;display:none;width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:#7c8f9e;font-size:20px}
+.e26-search-hint{margin:7px 2px 0;color:#82919d;font-size:11px}
+.e26-tag-label{margin:14px 0 8px;color:#667b8b;font-size:11px;font-weight:900}
+.e26-tags{display:flex;flex-wrap:wrap;gap:7px}
+.e26-tags button{border:1px solid #dce6ed;border-radius:999px;background:#f6f9fb;color:#577084;padding:7px 11px;font:inherit;font-size:11.5px;font-weight:900}
+.e26-tags button.is-active{border-color:#294a67;background:#294a67;color:#fff}
+.e26-filter-result{margin-top:9px;color:#778a98;font-size:11px;font-weight:800}
+.e26-caveat{margin:12px 2px}
+.e26-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.e26-card{overflow:hidden;border:1px solid #dce7ef;border-radius:18px;background:#fff;box-shadow:0 10px 28px rgba(33,56,78,.055)}
+.e26-card.is-open{grid-column:1/-1}
+.e26-card-head{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:0;border-bottom:1px solid #e6eef3;background:linear-gradient(180deg,#fff 0%,#fbfdff 100%);color:#21384e;text-align:left}
+.e26-card-head>span{display:flex;align-items:center;gap:9px}
+.e26-card-head em{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;border:1px solid #e4edf2;border-radius:10px;background:#f5f8fb;color:#d25f85;font-style:normal;font-weight:950}
+.e26-card-head strong{font-size:16px}
+.e26-card-head i{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border-radius:50%;background:#f4f8fb;color:#6f8494;font-style:normal;font-size:22px;transition:transform .18s ease}
+.e26-card.is-open .e26-card-head i{transform:rotate(90deg)}
+.e26-card-summary{padding:14px 16px 16px}
+.e26-card-summary:before{content:"目前已發布政見";display:inline-flex;margin-bottom:9px;padding:4px 8px;border-radius:999px;background:#eef4f9;color:#6a8192;font-size:10px;font-weight:900}
+.e26-card-summary p{margin:0 0 7px;color:#385268;font-size:13px;line-height:1.6}
+.e26-card-summary p:last-child{margin-bottom:0}
+.e26-card-summary b{display:inline-flex;margin-right:4px;padding:2px 7px;border-radius:999px;background:#253f5c;color:#fff;font-size:11px}
+.e26-more{color:#758895!important}
+.e26-card-detail{display:none;padding:14px 18px 18px;border-top:1px solid #e6eef3;background:#fcfeff}
+.e26-card.is-open .e26-card-detail{display:block}
+.e26-package{margin-bottom:18px}
+.e26-package:last-child{margin-bottom:0}
+.e26-package h4{position:relative;margin:0 0 5px;padding-left:14px;color:#23415f;font-size:14px}
+.e26-package h4:before{content:"•";position:absolute;left:0;color:#d25f85}
+.e26-promise-list{margin-left:14px}
+.e26-promise{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 10px 14px;border-top:1px solid #e8eef2;color:#29445a;font-size:13.5px}
+.e26-promise:before{content:"–";position:absolute;left:0;color:#8ba0b0;font-weight:900}
+.e26-promise-main{min-width:0;flex:1}
+.e26-promise small{display:block;margin-top:3px;color:#607585;font-size:12px}
+.e26-promise a{flex:0 0 auto;color:#5f7d93;font-size:11px;font-weight:900;text-decoration:none;white-space:nowrap}
+.e26-no-result{grid-column:1/-1;padding:28px 18px;border:1px dashed #cbd9e2;border-radius:18px;background:#f9fbfd;color:#708392;text-align:center;font-size:13px}
+.e26-empty{margin-top:18px;padding:22px;border:1px solid #d8e4ec;border-radius:22px;background:#fff;box-shadow:0 14px 34px rgba(29,55,80,.06)}
+.e26-empty p{margin:8px 0 0;font-size:13px}
+.e26-method{margin-top:30px;padding-top:18px;border-top:1px solid #d8e4ec;line-height:1.6}
+.e26-method strong{color:#294a67}
+@media(max-width:820px){.e26-focus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.e26-grid{grid-template-columns:1fr}.e26-card.is-open{grid-column:auto}}
+@media(max-width:640px){
+  .e26-page{padding:28px 0 48px}.e26-wrap{width:calc(100% - 18px)}.e26-page h1{font-size:34px}.e26-lead{font-size:14px}
+  .e26-tabs{width:100%;margin-top:20px}.e26-tabs button{padding:10px 9px;font-size:14px}
+  .e26-focus{padding:14px;border-radius:18px}.e26-focus h2,.e26-section-head h2,.e26-empty h2{font-size:22px}
+  .e26-focus-grid{grid-template-columns:1fr;gap:8px}.e26-focus-card{min-height:0;flex-direction:row;align-items:center;gap:10px}
+  .e26-focus-card strong{flex:1}.e26-finder{padding:13px;border-radius:18px}.e26-tags{margin-right:-13px;padding-right:13px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.e26-tags::-webkit-scrollbar{display:none}.e26-tags button{flex:0 0 auto}
+  .e26-promise{gap:9px}.e26-promise a{font-size:10.5px}
+}
