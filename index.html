@@ -4107,6 +4107,88 @@ body[data-route="care"] #d-term-quick .d-deep-bridge a{display:inline-block;marg
 
 
 
+<style data-source="css/pages/election-2026-v2.css">
+body[data-route="election-2026"]{background:#eef4f9}
+.e26-page{color:#1e3550;background:linear-gradient(180deg,#eef4f9 0%,#f5f8fb 100%);padding:42px 0 64px}
+.e26-wrap{width:min(1160px,calc(100% - 30px));margin:auto}
+.e26-kicker{color:#d25f85;font-size:12px;font-weight:900;margin-bottom:8px}
+.e26-page h1{font-size:clamp(34px,5vw,58px);line-height:1.08;letter-spacing:-.035em;margin:0 0 14px}
+.e26-lead{max-width:880px;color:#6f8494;font-size:16px;margin:0}
+.e26-lead strong{color:#294a67}
+.e26-tabs{display:flex;width:min(440px,100%);gap:6px;margin:24px 0 0;padding:6px;border:1px solid #d1dee8;border-radius:20px;background:#dfe8ef}
+.e26-tabs button{flex:1;border:0;border-radius:16px;background:transparent;color:#607789;padding:11px 14px;font-weight:900;font-size:15px}
+.e26-tabs button.is-active{background:#fff;color:#23415f;box-shadow:0 6px 18px rgba(35,65,95,.1)}
+.e26-meta-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 2px 8px;color:#7a8d9b;font-size:11px;font-weight:800}
+.e26-meta-row strong{color:#d25f85;font-weight:950}
+.e26-focus{margin-top:8px;padding:18px;border:1px solid #d8e4ec;border-radius:22px;background:linear-gradient(180deg,#fff 0%,#f8fbfe 100%);box-shadow:0 14px 34px rgba(29,55,80,.06)}
+.e26-focus h2,.e26-section-head h2,.e26-empty h2{margin:0;color:#21384e;font-size:26px}
+.e26-subtle,.e26-section-head p,.e26-note,.e26-caveat,.e26-method,.e26-empty p{color:#708392;font-size:12px}
+.e26-focus-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
+.e26-focus-card{position:relative;display:flex;min-height:78px;flex-direction:column;justify-content:space-between;padding:12px;border:1px solid #e2ebf2;border-radius:17px;background:#f6fafc}
+.e26-focus-card:first-child{border-color:#efd6e0;background:#fff7fa}
+.e26-focus-card strong{font-size:13px}
+.e26-focus-card b{width:max-content;padding:4px 9px;border:1px solid #dce7ee;border-radius:999px;background:#eef4f8;color:#49667c;font-size:11px}
+.e26-focus-card:first-child b{border-color:#f0d6e0;background:#fff4f8;color:#b65377}
+.e26-icon{display:inline-flex;width:26px;height:26px;align-items:center;justify-content:center;border:1px solid #e2ebf2;border-radius:50%;background:#fff;font-size:12px}
+.e26-note{margin:10px 0 0}
+.e26-issues{margin-top:34px}
+.e26-section-head{margin-bottom:14px}
+.e26-section-head p{margin:8px 0 0;font-size:13px}
+.e26-finder{padding:16px;border:1px solid #d8e4ec;border-radius:22px;background:#fff;box-shadow:0 14px 34px rgba(29,55,80,.06)}
+.e26-search{position:relative;display:flex;align-items:center}
+.e26-search span{position:absolute;left:14px;color:#708392;font-size:20px}
+.e26-search input{width:100%;height:46px;padding:0 42px;border:1px solid #d8e4ec;border-radius:15px;background:#f8fbfd;color:#1e3550;font:inherit;font-size:14px;outline:none}
+.e26-search input:focus{border-color:#a9c0d1;background:#fff;box-shadow:0 0 0 3px rgba(90,126,153,.09)}
+#e26-search-clear{position:absolute;right:10px;display:none;width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:#7c8f9e;font-size:20px}
+.e26-search-hint{margin:7px 2px 0;color:#82919d;font-size:11px}
+.e26-tag-label{margin:14px 0 8px;color:#667b8b;font-size:11px;font-weight:900}
+.e26-tags{display:flex;flex-wrap:wrap;gap:7px}
+.e26-tags button{border:1px solid #dce6ed;border-radius:999px;background:#f6f9fb;color:#577084;padding:7px 11px;font:inherit;font-size:11.5px;font-weight:900}
+.e26-tags button.is-active{border-color:#294a67;background:#294a67;color:#fff}
+.e26-filter-result{margin-top:9px;color:#778a98;font-size:11px;font-weight:800}
+.e26-caveat{margin:12px 2px}
+.e26-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.e26-card{overflow:hidden;border:1px solid #dce7ef;border-radius:18px;background:#fff;box-shadow:0 10px 28px rgba(33,56,78,.055)}
+.e26-card.is-open{grid-column:1/-1}
+.e26-card-head{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:0;border-bottom:1px solid #e6eef3;background:linear-gradient(180deg,#fff 0%,#fbfdff 100%);color:#21384e;text-align:left}
+.e26-card-head>span{display:flex;align-items:center;gap:9px}
+.e26-card-head em{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;border:1px solid #e4edf2;border-radius:10px;background:#f5f8fb;color:#d25f85;font-style:normal;font-weight:950}
+.e26-card-head strong{font-size:16px}
+.e26-card-head i{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border-radius:50%;background:#f4f8fb;color:#6f8494;font-style:normal;font-size:22px;transition:transform .18s ease}
+.e26-card.is-open .e26-card-head i{transform:rotate(90deg)}
+.e26-card-summary{padding:14px 16px 16px}
+.e26-card-summary:before{content:"目前已發布政見";display:inline-flex;margin-bottom:9px;padding:4px 8px;border-radius:999px;background:#eef4f9;color:#6a8192;font-size:10px;font-weight:900}
+.e26-card-summary p{margin:0 0 7px;color:#385268;font-size:13px;line-height:1.6}
+.e26-card-summary p:last-child{margin-bottom:0}
+.e26-card-summary b{display:inline-flex;margin-right:4px;padding:2px 7px;border-radius:999px;background:#253f5c;color:#fff;font-size:11px}
+.e26-more{color:#758895!important}
+.e26-card-detail{display:none;padding:14px 18px 18px;border-top:1px solid #e6eef3;background:#fcfeff}
+.e26-card.is-open .e26-card-detail{display:block}
+.e26-package{margin-bottom:18px}
+.e26-package:last-child{margin-bottom:0}
+.e26-package h4{position:relative;margin:0 0 5px;padding-left:14px;color:#23415f;font-size:14px}
+.e26-package h4:before{content:"•";position:absolute;left:0;color:#d25f85}
+.e26-promise-list{margin-left:14px}
+.e26-promise{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 10px 14px;border-top:1px solid #e8eef2;color:#29445a;font-size:13.5px}
+.e26-promise:before{content:"–";position:absolute;left:0;color:#8ba0b0;font-weight:900}
+.e26-promise-main{min-width:0;flex:1}
+.e26-promise small{display:block;margin-top:3px;color:#607585;font-size:12px}
+.e26-promise a{flex:0 0 auto;color:#5f7d93;font-size:11px;font-weight:900;text-decoration:none;white-space:nowrap}
+.e26-no-result{grid-column:1/-1;padding:28px 18px;border:1px dashed #cbd9e2;border-radius:18px;background:#f9fbfd;color:#708392;text-align:center;font-size:13px}
+.e26-empty{margin-top:18px;padding:22px;border:1px solid #d8e4ec;border-radius:22px;background:#fff;box-shadow:0 14px 34px rgba(29,55,80,.06)}
+.e26-empty p{margin:8px 0 0;font-size:13px}
+.e26-method{margin-top:30px;padding-top:18px;border-top:1px solid #d8e4ec;line-height:1.6}
+.e26-method strong{color:#294a67}
+@media(max-width:820px){.e26-focus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.e26-grid{grid-template-columns:1fr}.e26-card.is-open{grid-column:auto}}
+@media(max-width:640px){
+  .e26-page{padding:28px 0 48px}.e26-wrap{width:calc(100% - 18px)}.e26-page h1{font-size:34px}.e26-lead{font-size:14px}
+  .e26-tabs{width:100%;margin-top:20px}.e26-tabs button{padding:10px 9px;font-size:14px}
+  .e26-focus{padding:14px;border-radius:18px}.e26-focus h2,.e26-section-head h2,.e26-empty h2{font-size:22px}
+  .e26-focus-grid{grid-template-columns:1fr;gap:8px}.e26-focus-card{min-height:0;flex-direction:row;align-items:center;gap:10px}
+  .e26-focus-card strong{flex:1}.e26-finder{padding:13px;border-radius:18px}.e26-tags{margin-right:-13px;padding-right:13px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.e26-tags::-webkit-scrollbar{display:none}.e26-tags button{flex:0 0 auto}
+  .e26-promise{gap:9px}.e26-promise a{font-size:10.5px}
+}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -8749,18 +8831,8 @@ return `
   <div class="election-hub-hero">
     <div class="eyebrow">政見與履約</div>
     <h1 class="h1">過去承諾做到哪裡？<br>下一任又想做什麼？</h1>
-    <p class="lead">把「已經可以驗收的2022履約」和「尚未執行的2026候選政見」完全分開。先看過去，再看未來，不把承諾寫成成果。</p>
+    <p class="lead">2022 看履約，2026 看未來主張。兩者分開整理，不把尚未執行的政見寫成成果。</p>
   </div>
-
-  <section class="election-hub-core">
-    <div class="eyebrow">核心答案</div>
-    <h2>先記住這三件事</h2>
-    <ul class="election-hub-core-list">
-      <li><strong>2022履約是一頁：</strong>逐項檢查張善政當年公開承諾，現在做到哪裡、做法有沒有改、功勞怎麼拆。</li>
-      <li><strong>2026政見是一頁：</strong>同一頁可切「依候選人」或「依議題」，避免張善政、黃世杰各做一套格式後難以比較。</li>
-      <li><strong>履約與未來主張不混在一起：</strong>2022看執行結果；2026只整理方案、財源、時程、做法與尚未回答的問題。</li>
-    </ul>
-  </section>
 
   <section class="election-hub-main-grid">
     <a class="election-main-card is-history" href="#promises-2022">
@@ -8772,10 +8844,10 @@ return `
     </a>
 
     <a class="election-main-card is-future" href="#election-2026">
-      <div class="election-main-card-top"><span>未來主張｜尚未執行</span><em>架構已建立</em></div>
+      <div class="election-main-card-top"><span>未來主張｜尚未執行</span><em>資料更新至 2026-09-21</em></div>
       <h2>2026｜候選人政見</h2>
-      <p>同一頁切換「依候選人」與「依議題」，完整看兩位候選人的政策，也能在同一題目下直接比較差異。</p>
-      <ul><li>依候選人：看完整政策主軸與各項政見</li><li>依議題：用13類城市問題做同題比較</li><li>不做排名，只把差異與未回答處講清楚</li></ul>
+      <p>同一頁切換黃世杰與張善政；先看主政策方向，再從城市議題或關鍵字找到自己在意的內容。</p>
+      <ul><li>黃世杰／張善政雙候選人 Tab</li><li>搜尋＋城市議題 Tag</li><li>展開後看完整承諾與來源</li></ul>
       <strong>進入2026政見頁 →</strong>
     </a>
   </section>
@@ -8785,7 +8857,7 @@ return `
     <h2>2022驗收過去，2026理解未來</h2>
     <div class="election-flow-grid">
       <div><strong>2022</strong><span>原始承諾 → 2026進度 → 履約判定 → 歸因 → 證據</span></div>
-      <div><strong>2026</strong><span>現在的問題 → 候選方案 → 財源／時程／執行方式 → 哪裡真正不同</span></div>
+      <div><strong>2026</strong><span>候選人承諾 → 主政策方向 → 城市議題 → 完整內容與來源</span></div>
     </div>
   </section>
 
@@ -8794,32 +8866,165 @@ return `
 }
 
 </script>
+<script data-source="js/data/election-2026-data.js">
+const election2026Data={"updated":"2026-09-21","huangCount":48,"zhangCount":0,"issues":[{"key":"A","name":"都市更新與城市空間","packages":[{"name":"求職陷阱與犯罪據點治理","summary":"異常高薪徵才監測、假徵才處罰、異常住宅通報與不法據點處理","policies":[{"id":"HS-SAFE-04","promise":"對違法犯罪據點依法斷水斷電或強制拆除","detail":"限不法據點有違建或違規使用情形，依相關法令執行","primary":"F","secondary":"A","url":"https://www.facebook.com/SCHuangLawyer/posts/pfbid0CyyXAqweAkn94vfjbraGDK65aJQN7LvmCqMtMppGSu1rRWLXmigJsLGxpCQRMWvtl"}]}]},{"key":"B","name":"公共空間與文化生活","packages":[{"name":"心生活運動城市","summary":"學校運動、戶外空間、分齡賽事、全民運動季與適應／共融運動","policies":[{"id":"HS-SPORT-01","promise":"推動學校多元運動社團，導入專業合作機制","primary":"B","secondary":"H","url":"https://www.instagram.com/p/DdEXkPLE42x/"},{"id":"HS-SPORT-02","promise":"擴增多元戶外運動空間，升級運動環境友善設施","primary":"B","url":"https://www.instagram.com/p/DdEXkPLE42x/"},{"id":"HS-SPORT-03","promise":"推動分齡與分區運動賽事","primary":"B","url":"https://www.instagram.com/p/DdEXkPLE42x/"},{"id":"HS-SPORT-04","promise":"打造桃園全民運動季","primary":"B","url":"https://www.instagram.com/p/DdEXkPLE42x/"},{"id":"HS-SPORT-05","promise":"設置專屬適應運動中心","primary":"B","secondary":"D","url":"https://www.instagram.com/p/DdEXkPLE42x/"},{"id":"HS-SPORT-06","promise":"設置共融運動據點","primary":"B","secondary":"D","url":"https://www.instagram.com/p/DdEXkPLE42x/"}]},{"name":"選手培訓與照顧","summary":"調整選手獎勵並建立醫療照護防護網","policies":[{"id":"HS-SPORT-07","promise":"調整桃園選手參加各項賽事的獎勵制度","primary":"B","url":"https://www.instagram.com/p/DdEXkPLE42x/"},{"id":"HS-SPORT-08","promise":"串聯醫療資源，建立運動選手照護防護網","primary":"B","secondary":"J","url":"https://www.instagram.com/p/DdEXkPLE42x/"}]},{"name":"國際運動城市品牌","summary":"發展具國際潛力的運動項目與合作","policies":[{"id":"HS-SPORT-09","promise":"發展具國際潛力的運動項目並建立國際合作","primary":"B","url":"https://www.instagram.com/p/DdEXkPLE42x/"}]}]},{"key":"C","name":"城市發展與經濟","packages":[{"name":"實習接軌在地產業","summary":"企業實習、市府品質把關、轉正獎勵與通勤補助","policies":[{"id":"HS-INTERN-01","promise":"鼓勵企業提供實習機會，並由市府把關實習品質","detail":"產官學合作、強化在地產業連結","primary":"L","secondary":"C","url":"https://www.facebook.com/SCHuangLawyer/"},{"id":"HS-INTERN-02","promise":"實習後在同一企業轉正者，提供青年就業讚獎勵","detail":"就職3個月9,000元；滿6個月12,000元","primary":"L","secondary":"C","url":"https://www.facebook.com/SCHuangLawyer/"}]},{"name":"青年圓夢計畫","summary":"桃園專屬圓夢加速器，擴大適用青年","policies":[{"id":"HS-DREAM-01","promise":"推出桃園專屬圓夢加速器，擴大適用對象並納入特殊領域學生","detail":"擴大對象族群、納入特殊領域學生","primary":"H","secondary":"C","url":"https://www.facebook.com/SCHuangLawyer/"}]},{"name":"AI算力共享平台","summary":"建立共享平台並提供算力券或彈性租用點數","policies":[{"id":"HS-AI-01","promise":"建立桃園AI算力共享平台","primary":"M","secondary":"C","url":"https://www.facebook.com/SCHuangLawyer/"},{"id":"HS-AI-02","promise":"提供算力券或彈性租用點數，協助青年取得算力資源","detail":"算力券／彈性租用點數","primary":"C","secondary":"M","url":"https://www.facebook.com/SCHuangLawyer/"}]}]},{"key":"D","name":"社會安全網與全齡照顧","packages":[{"name":"心生活運動城市","summary":"學校運動、戶外空間、分齡賽事、全民運動季與適應／共融運動","policies":[{"id":"HS-SPORT-05","promise":"設置專屬適應運動中心","primary":"B","secondary":"D","url":"https://www.instagram.com/p/DdEXkPLE42x/"},{"id":"HS-SPORT-06","promise":"設置共融運動據點","primary":"B","secondary":"D","url":"https://www.instagram.com/p/DdEXkPLE42x/"}]},{"name":"老幼健保政府扛","summary":"兒少健保補助延長至 12 歲；長者健保補助維持免排富","policies":[{"id":"HS-HEALTHINS-01","promise":"將現行幼兒健保補助延長至12歲","detail":"補助對象延伸至12歲","primary":"D","secondary":"J","url":"https://schuang2026.oen.tw/"},{"id":"HS-HEALTHINS-02","promise":"維持65歲以上長者健保免排富補助","detail":"65歲以上；免排富","primary":"D","secondary":"J","url":"https://schuang2026.oen.tw/"}]},{"name":"你的育兒神隊友","summary":"整合托育資訊、公開收費與評鑑、追蹤候補並建立高風險預警","policies":[{"id":"HS-CHILDCARE-01","promise":"整合全桃園合法立案的公私托育資源資料","primary":"D","url":"https://schuang2026.oen.tw/"},{"id":"HS-CHILDCARE-02","promise":"公開托育收費標準","primary":"D","url":"https://schuang2026.oen.tw/"},{"id":"HS-CHILDCARE-03","promise":"公開托育評鑑結果","primary":"D","url":"https://schuang2026.oen.tw/"},{"id":"HS-CHILDCARE-04","promise":"讓家長可追蹤托育申請與候補進度","primary":"D","url":"https://schuang2026.oen.tw/"},{"id":"HS-CHILDCARE-05","promise":"建置高風險托育場域預警機制","primary":"D","secondary":"F","url":"https://schuang2026.oen.tw/"}]},{"name":"敬老點數大升級","summary":"敬老卡每月 1,200 點、可累積至年底並擴大使用範圍","policies":[{"id":"HS-ELDER-01","promise":"敬老愛心卡調升至每月1,200點","detail":"每月1,200點","primary":"D","url":"https://schuang2026.oen.tw/"},{"id":"HS-ELDER-02","promise":"敬老愛心卡點數每月不歸零，可累積使用至年底","detail":"年度累積制","primary":"D","url":"https://schuang2026.oen.tw/"},{"id":"HS-ELDER-03","promise":"擴大敬老愛心卡使用範圍至醫療院所、農漁會、超市與超商等","detail":"官方頁列：特約醫院、診所、農會、漁會、超市、超商","primary":"D","url":"https://schuang2026.oen.tw/"}]},{"name":"全齡身心照護支持網","summary":"早療快速通道、社區心理健康與醫養合一","policies":[{"id":"HS-MED-05","promise":"設置兒童早期療育快速通道","primary":"J","secondary":"D","url":"https://www.facebook.com/SCHuangLawyer/posts/pfbid0Nvc5FQDseBeJTp2wqCx73RZTGd28QjopRwTUruAD5466BQYjMbJLq53nsqGwunUpl"},{"id":"HS-MED-07","promise":"推動醫養合一，串聯醫療、長照與家庭支持","primary":"J","secondary":"D","url":"https://www.facebook.com/SCHuangLawyer/posts/pfbid0Nvc5FQDseBeJTp2wqCx73RZTGd28QjopRwTUruAD5466BQYjMbJLq53nsqGwunUpl"}]},{"name":"醫護安居專案","summary":"醫護社宅保留、租屋與通勤補助、子女幼兒園優先","policies":[{"id":"HS-MED-11","promise":"醫護子女享有幼兒園優先序位","primary":"J","secondary":"D","url":"https://www.facebook.com/SCHuangLawyer/posts/pfbid0Nvc5FQDseBeJTp2wqCx73RZTGd28QjopRwTUruAD5466BQYjMbJLq53nsqGwunUpl"}]},{"name":"青年入職大禮包","summary":"青年福利一站整合、成年權益指南與跨局處諮詢","policies":[{"id":"HS-YOUTH-01","promise":"整合青年福利一站服務，並主動推播適用資源","detail":"整合社福措施、租金補貼、職訓課程、交通優惠等資訊","primary":"D","secondary":"M","url":"https://www.facebook.com/SCHuangLawyer/"}]},{"name":"心理諮商 3+3","summary":"中央3次後桃園再加碼3次，並擴大諮商與遠距服務","policies":[{"id":"HS-MENTAL-01","promise":"桃園15–45歲青壯世代完成中央3次心理諮商後，如經專業評估仍有需要，再全額補助3次個別心理諮商","detail":"中央3次＋桃園加碼3次","primary":"J","secondary":"D","url":"https://www.facebook.com/SCHuangLawyer/"}]}]},{"key":"E","name":"交通與移動","packages":[{"name":"市營公車不脫班","summary":"市營公車治理新架構＋AI 分析路線","policies":[{"id":"HS-BUS-01","promise":"推動市營公車治理新架構","detail":"市府由補貼與監督角色轉為公共運輸總運籌者","primary":"E","url":"https://schuang2026.oen.tw/"},{"id":"HS-BUS-02","promise":"導入AI分析公車路線開闢與調整","primary":"E","secondary":"M","url":"https://schuang2026.oen.tw/"}]},{"name":"醫護安居專案","summary":"醫護社宅保留、租屋與通勤補助、子女幼兒園優先","policies":[{"id":"HS-MED-10","promise":"提供醫護大眾運輸通勤補助","primary":"J","secondary":"E","url":"https://www.facebook.com/SCHuangLawyer/posts/pfbid0Nvc5FQDseBeJTp2wqCx73RZTGd28QjopRwTUruAD5466BQYjMbJLq53nsqGwunUpl"}]},{"name":"實習接軌在地產業","summary":"企業實習、市府品質把關、轉正獎勵與通勤補助","policies":[{"id":"HS-INTERN-03","promise":"提供青年實習通勤交通補助","detail":"依距離最高補助2,000元","primary":"L","secondary":"E","url":"https://www.facebook.com/SCHuangLawyer/"}]}]},{"key":"F","name":"治安與詐騙安全","packages":[{"name":"求職陷阱與犯罪據點治理","summary":"異常高薪徵才監測、假徵才處罰、異常住宅通報與不法據點處理","policies":[{"id":"HS-SAFE-04","promise":"對違法犯罪據點依法斷水斷電或強制拆除","detail":"限不法據點有違建或違規使用情形，依相關法令執行","primary":"F","secondary":"A","url":"https://www.facebook.com/SCHuangLawyer/posts/pfbid0CyyXAqweAkn94vfjbraGDK65aJQN7LvmCqMtMppGSu1rRWLXmigJsLGxpCQRMWvtl"},{"id":"HS-SAFE-01","promise":"由勞動局主動鎖定不合常理的高薪求職廣告","primary":"F","secondary":"L","url":"https://www.facebook.com/SCHuangLawyer/posts/pfbid0CyyXAqweAkn94vfjbraGDK65aJQN7LvmCqMtMppGSu1rRWLXmigJsLGxpCQRMWvtl"},{"id":"HS-SAFE-02","promise":"重罰假徵才公司並移送法辦","primary":"F","secondary":"L","url":"https://www.facebook.com/SCHuangLawyer/posts/pfbid0CyyXAqweAkn94vfjbraGDK65aJQN7LvmCqMtMppGSu1rRWLXmigJsLGxpCQRMWvtl"},{"id":"HS-SAFE-03","promise":"與檢警建立異常住宅通報機制","detail":"里長、房東或管委會察覺住宅進出異常可即時通報","primary":"F","url":"https://www.facebook.com/SCHuangLawyer/posts/pfbid0CyyXAqweAkn94vfjbraGDK65aJQN7LvmCqMtMppGSu1rRWLXmigJsLGxpCQRMWvtl"}]},{"name":"你的育兒神隊友","summary":"整合托育資訊、公開收費與評鑑、追蹤候補並建立高風險預警","policies":[{"id":"HS-CHILDCARE-05","promise":"建置高風險托育場域預警機制","primary":"D","secondary":"F","url":"https://schuang2026.oen.tw/"}]},{"name":"青年入職大禮包","summary":"青年福利一站整合、成年權益指南與跨局處諮詢","policies":[{"id":"HS-YOUTH-02","promise":"推動成年權益指南","detail":"包含基礎報稅、勞動權益與防詐騙法律常識","primary":"L","secondary":"F","url":"https://www.facebook.com/SCHuangLawyer/"}]}]},{"key":"G","name":"財政與預算治理","packages":[]},{"key":"H","name":"教育與學習環境","packages":[{"name":"心生活運動城市","summary":"學校運動、戶外空間、分齡賽事、全民運動季與適應／共融運動","policies":[{"id":"HS-SPORT-01","promise":"推動學校多元運動社團，導入專業合作機制","primary":"B","secondary":"H","url":"https://www.instagram.com/p/DdEXkPLE42x/"}]},{"name":"青年圓夢計畫","summary":"桃園專屬圓夢加速器，擴大適用青年","policies":[{"id":"HS-DREAM-01","promise":"推出桃園專屬圓夢加速器，擴大適用對象並納入特殊領域學生","detail":"擴大對象族群、納入特殊領域學生","primary":"H","secondary":"C","url":"https://www.facebook.com/SCHuangLawyer/"}]}]},{"key":"I","name":"環境品質與永續治理","packages":[{"name":"垃圾費隨袋徵收","summary":"取得充分市民共識前，停止推動垃圾費隨袋徵收","policies":[{"id":"HS-ENV-01","promise":"在取得充分市民共識前停止推動垃圾費隨袋徵收","detail":"條件：取得充分共識前停止推動","primary":"I","url":"https://www.threads.com/t/DdYFfl_CZB3"}]}]},{"key":"J","name":"醫療與健康照護","packages":[{"name":"選手培訓與照顧","summary":"調整選手獎勵並建立醫療照護防護網","policies":[{"id":"HS-SPORT-08","promise":"串聯醫療資源，建立運動選手照護防護網","primary":"B","secondary":"J","url":"https://www.instagram.com/p/DdEXkPLE42x/"}]},{"name":"老幼健保政府扛","summary":"兒少健保補助延長至 12 歲；長者健保補助維持免排富","policies":[{"id":"HS-HEALTHINS-01","promise":"將現行幼兒健保補助延長至12歲","detail":"補助對象延伸至12歲","primary":"D","secondary":"J","url":"https://schuang2026.oen.tw/"},{"id":"HS-HEALTHINS-02","promise":"維持65歲以上長者健保免排富補助","detail":"65歲以上；免排富","primary":"D","secondary":"J","url":"https://schuang2026.oen.tw/"}]},{"name":"全齡身心照護支持網","summary":"早療快速通道、社區心理健康與醫養合一","policies":[{"id":"HS-MED-05","promise":"設置兒童早期療育快速通道","primary":"J","secondary":"D","url":"https://www.facebook.com/SCHuangLawyer/posts/pfbid0Nvc5FQDseBeJTp2wqCx73RZTGd28QjopRwTUruAD5466BQYjMbJLq53nsqGwunUpl"},{"id":"HS-MED-07","promise":"推動醫養合一，串聯醫療、長照與家庭支持","primary":"J","secondary":"D","url":"https://www.facebook.com/SCHuangLawyer/posts/pfbid0Nvc5FQDseBeJTp2wqCx73RZTGd28QjopRwTUruAD5466BQYjMbJLq53nsqGwunUpl"}]},{"name":"醫護安居專案","summary":"醫護社宅保留、租屋與通勤補助、子女幼兒園優先","policies":[{"id":"HS-MED-11","promise":"醫護子女享有幼兒園優先序位","primary":"J","secondary":"D","url":"https://www.facebook.com/SCHuangLawyer/posts/pfbid0Nvc5FQDseBeJTp2wqCx73RZTGd28QjopRwTUruAD5466BQYjMbJLq53nsqGwunUpl"},{"id":"HS-MED-10","promise":"提供醫護大眾運輸通勤補助","primary":"J","secondary":"E","url":"https://www.facebook.com/SCHuangLawyer/posts/pfbid0Nvc5FQDseBeJTp2wqCx73RZTGd28QjopRwTUruAD5466BQYjMbJLq53nsqGwunUpl"},{"id":"HS-MED-08","promise":"社會住宅提供醫護專案保留額","primary":"J","secondary":"K","url":"https://www.facebook.com/SCHuangLawyer/posts/pfbid0Nvc5FQDseBeJTp2wqCx73RZTGd28QjopRwTUruAD5466BQYjMbJLq53nsqGwunUpl"},{"id":"HS-MED-09","promise":"提供醫護租屋加碼補貼","primary":"J","secondary":"K","url":"https://www.facebook.com/SCHuangLawyer/posts/pfbid0Nvc5FQDseBeJTp2wqCx73RZTGd28QjopRwTUruAD5466BQYjMbJLq53nsqGwunUpl"}]},{"name":"桃園特色醫療中心網絡","summary":"特色醫療分工、設備補助、人才留任與跨院合作","policies":[{"id":"HS-MED-01","promise":"推動癌症、兒童、高齡等特色醫療院所與專業分工","primary":"J","url":"https://www.facebook.com/SCHuangLawyer/posts/pfbid0Nvc5FQDseBeJTp2wqCx73RZTGd28QjopRwTUruAD5466BQYjMbJLq53nsqGwunUpl"},{"id":"HS-MED-02","promise":"由市府補助特色醫療專業設備","primary":"J","url":"https://www.facebook.com/SCHuangLawyer/posts/pfbid0Nvc5FQDseBeJTp2wqCx73RZTGd28QjopRwTUruAD5466BQYjMbJLq53nsqGwunUpl"},{"id":"HS-MED-03","promise":"由市府支持醫療人才延攬與留任","primary":"J","url":"https://www.facebook.com/SCHuangLawyer/posts/pfbid0Nvc5FQDseBeJTp2wqCx73RZTGd28QjopRwTUruAD5466BQYjMbJLq53nsqGwunUpl"},{"id":"HS-MED-04","promise":"結合醫學中心建立跨院合作與輔導機制","primary":"J","url":"https://www.facebook.com/SCHuangLawyer/posts/pfbid0Nvc5FQDseBeJTp2wqCx73RZTGd28QjopRwTUruAD5466BQYjMbJLq53nsqGwunUpl"}]},{"name":"醫療量能布局","summary":"布局桃園第二座醫學中心","policies":[{"id":"HS-MED-12","promise":"積極布局桃園第二座醫學中心","primary":"J","url":"https://www.facebook.com/SCHuangLawyer/posts/pfbid0Nvc5FQDseBeJTp2wqCx73RZTGd28QjopRwTUruAD5466BQYjMbJLq53nsqGwunUpl"}]},{"name":"心理諮商 3+3","summary":"中央3次後桃園再加碼3次，並擴大諮商與遠距服務","policies":[{"id":"HS-MENTAL-01","promise":"桃園15–45歲青壯世代完成中央3次心理諮商後，如經專業評估仍有需要，再全額補助3次個別心理諮商","detail":"中央3次＋桃園加碼3次","primary":"J","secondary":"D","url":"https://www.facebook.com/SCHuangLawyer/"},{"id":"HS-MENTAL-02","promise":"擴大心理諮商合作網絡並導入遠距通訊心理諮商","detail":"串聯在地心理諮商所、臨床心理師公會與綜合醫院精神科","primary":"J","secondary":"M","url":"https://www.facebook.com/SCHuangLawyer/"}]}]},{"key":"K","name":"居住與住宅負擔","packages":[{"name":"醫護安居專案","summary":"醫護社宅保留、租屋與通勤補助、子女幼兒園優先","policies":[{"id":"HS-MED-08","promise":"社會住宅提供醫護專案保留額","primary":"J","secondary":"K","url":"https://www.facebook.com/SCHuangLawyer/posts/pfbid0Nvc5FQDseBeJTp2wqCx73RZTGd28QjopRwTUruAD5466BQYjMbJLq53nsqGwunUpl"},{"id":"HS-MED-09","promise":"提供醫護租屋加碼補貼","primary":"J","secondary":"K","url":"https://www.facebook.com/SCHuangLawyer/posts/pfbid0Nvc5FQDseBeJTp2wqCx73RZTGd28QjopRwTUruAD5466BQYjMbJLq53nsqGwunUpl"}]}]},{"key":"L","name":"勞動與就業","packages":[{"name":"求職陷阱與犯罪據點治理","summary":"異常高薪徵才監測、假徵才處罰、異常住宅通報與不法據點處理","policies":[{"id":"HS-SAFE-01","promise":"由勞動局主動鎖定不合常理的高薪求職廣告","primary":"F","secondary":"L","url":"https://www.facebook.com/SCHuangLawyer/posts/pfbid0CyyXAqweAkn94vfjbraGDK65aJQN7LvmCqMtMppGSu1rRWLXmigJsLGxpCQRMWvtl"},{"id":"HS-SAFE-02","promise":"重罰假徵才公司並移送法辦","primary":"F","secondary":"L","url":"https://www.facebook.com/SCHuangLawyer/posts/pfbid0CyyXAqweAkn94vfjbraGDK65aJQN7LvmCqMtMppGSu1rRWLXmigJsLGxpCQRMWvtl"}]},{"name":"青年入職大禮包","summary":"青年福利一站整合、成年權益指南與跨局處諮詢","policies":[{"id":"HS-YOUTH-02","promise":"推動成年權益指南","detail":"包含基礎報稅、勞動權益與防詐騙法律常識","primary":"L","secondary":"F","url":"https://www.facebook.com/SCHuangLawyer/"},{"id":"HS-YOUTH-03","promise":"在青年局與各區公所設立跨局處青年權益諮詢專區","detail":"提供免費法律、稅務諮詢","primary":"M","secondary":"L","url":"https://www.facebook.com/SCHuangLawyer/"}]},{"name":"實習接軌在地產業","summary":"企業實習、市府品質把關、轉正獎勵與通勤補助","policies":[{"id":"HS-INTERN-01","promise":"鼓勵企業提供實習機會，並由市府把關實習品質","detail":"產官學合作、強化在地產業連結","primary":"L","secondary":"C","url":"https://www.facebook.com/SCHuangLawyer/"},{"id":"HS-INTERN-02","promise":"實習後在同一企業轉正者，提供青年就業讚獎勵","detail":"就職3個月9,000元；滿6個月12,000元","primary":"L","secondary":"C","url":"https://www.facebook.com/SCHuangLawyer/"},{"id":"HS-INTERN-03","promise":"提供青年實習通勤交通補助","detail":"依距離最高補助2,000元","primary":"L","secondary":"E","url":"https://www.facebook.com/SCHuangLawyer/"}]}]},{"key":"M","name":"政府效能與數位治理","packages":[{"name":"市營公車不脫班","summary":"市營公車治理新架構＋AI 分析路線","policies":[{"id":"HS-BUS-02","promise":"導入AI分析公車路線開闢與調整","primary":"E","secondary":"M","url":"https://schuang2026.oen.tw/"}]},{"name":"青年入職大禮包","summary":"青年福利一站整合、成年權益指南與跨局處諮詢","policies":[{"id":"HS-YOUTH-01","promise":"整合青年福利一站服務，並主動推播適用資源","detail":"整合社福措施、租金補貼、職訓課程、交通優惠等資訊","primary":"D","secondary":"M","url":"https://www.facebook.com/SCHuangLawyer/"},{"id":"HS-YOUTH-03","promise":"在青年局與各區公所設立跨局處青年權益諮詢專區","detail":"提供免費法律、稅務諮詢","primary":"M","secondary":"L","url":"https://www.facebook.com/SCHuangLawyer/"}]},{"name":"心理諮商 3+3","summary":"中央3次後桃園再加碼3次，並擴大諮商與遠距服務","policies":[{"id":"HS-MENTAL-02","promise":"擴大心理諮商合作網絡並導入遠距通訊心理諮商","detail":"串聯在地心理諮商所、臨床心理師公會與綜合醫院精神科","primary":"J","secondary":"M","url":"https://www.facebook.com/SCHuangLawyer/"}]},{"name":"AI算力共享平台","summary":"建立共享平台並提供算力券或彈性租用點數","policies":[{"id":"HS-AI-01","promise":"建立桃園AI算力共享平台","primary":"M","secondary":"C","url":"https://www.facebook.com/SCHuangLawyer/"},{"id":"HS-AI-02","promise":"提供算力券或彈性租用點數，協助青年取得算力資源","detail":"算力券／彈性租用點數","primary":"C","secondary":"M","url":"https://www.facebook.com/SCHuangLawyer/"}]}]}]};
+
+</script>
 <script data-source="js/pages/election-2026.js">
-const election2026Sources={cna:{label:'中央社｜2026.07.27 首波政見發表',url:'https://www.cna.com.tw/news/aloc/202607270113.aspx'},rti:{label:'中央廣播電臺｜2026.09.07 選戰整理',url:'https://www.rti.org.tw/news?pid=230547&uid=3'}};
-const election2026Promises=[
-['黃世杰','交通與移動','重整公車路網與班次調度','加速捷運建設，重新檢視公車路網，導入 AI 數據分析與數位雙生，改善脫班、誤點及「幽靈公車」。','首波正式政見','cna'],
-['黃世杰','社會安全網與全齡照顧','擴充公共托育與托育資訊','盤點閒置公有空間增加公托量能，建立整合公托、私托與保母資訊的托育地圖，並推動企業托育及婦幼安全預警。','首波正式政見','cna'],
-['黃世杰','醫療與健康照護','補助幼童與長者健保費','全面補助 0 至 12 歲幼童與 65 歲以上長者健保費。公開資料尚未交代預算規模與排富方式。','首波正式政見','cna'],
-['黃世杰','社會安全網與全齡照顧','敬老愛心卡提高至每月 1,200 點','點數改採年度累積，並擴大到醫療院所、健保藥局、農漁會、超市及便利商店等通路。','首波正式政見','cna'],
-['黃世杰','治安與詐騙安全','科技執法合理化','公開設置標準、建立勸導機制，讓科技執法回到事故預防，並搭配道路設計與人本交通改善。','首波正式政見','cna'],
-['黃世杰','環境品質與永續治理','垃圾費隨袋徵收先取得共識','配套與社會溝通完成前，不強制推動垃圾費隨袋徵收；優先處理垃圾源頭減量。','首波正式政見','cna'],
-['黃世杰','城市發展與經濟','翻新傳統工業區、布局航太與無人機','推動傳產與傳統工業區更新，爭取航太及無人機商機，並重新啟動亞洲矽谷計畫。','登記參選後提出','rti'],
-['黃世杰','醫療與健康照護','興建市立醫院並爭取第二座醫學中心','補足重症、婦幼與長照資源，建立特色醫療網絡及醫護安居方案，降低跨區就醫負擔。','登記參選後提出','rti'],
-['張善政','環境品質與永續治理','任內不讓 SRF 電廠進駐觀音','公開表示只要仍擔任市長，就不允許 SRF 電廠進駐觀音。這是明確承諾，但不是完整的新一屆政策方案。','現任政策延續','rti'],
-['張善政','交通與移動','持續推進既有軌道建設','以捷運綠線、棕線、延伸八德與大溪、新桃林線及橘線等既有工程持續推進為訴求；目前未見新一屆時程表。','現任政策延續','rti'],
-['張善政','居住與住宅負擔','持續推動可負擔住宅','市府已提出自治條例草案並送中央審查，陣營主張後續與社會住宅並行；目前未見新一屆戶數或完工期承諾。','現任政策延續','rti']
-].map(([candidate,issue,title,summary,type,source])=>({candidate,issue,title,summary,type,source}));
-function election2026Card(x){const s=election2026Sources[x.source];return `<article class="e26-card" data-candidate="${x.candidate}" data-search="${x.candidate} ${x.issue} ${x.title} ${x.summary}"><div class="e26-meta"><span>${x.issue}</span><em>${x.type}</em></div><h3>${x.title}</h3><p>${x.summary}</p><a href="${s.url}" target="_blank" rel="noopener">查看來源：${s.label} ↗</a></article>`}
-function election2026(){return `<section class="election2026-page"><div class="container">
-<header class="e26-hero"><div class="eyebrow">2026 桃園市長選舉</div><h1 class="h1">候選人各自承諾什麼？</h1><p class="lead">只收錄候選人本人或競選團隊已公開、且能追溯來源的政策承諾。這裡先分開看兩人的主張，不用過往職務表現替任何一方加分。</p><div class="e26-date"><b>更新至 2026.09.17</b><span>公開政見仍會增加；本頁不是最終選舉公報。</span></div></header>
-<section class="e26-brief"><div><span>30 秒看懂</span><strong>目前公開程度不同</strong></div><p><b>黃世杰</b>已公布首波六大政見，之後補充產業與醫療主張；<b>張善政</b>目前以任內成果與既有政策延續為競選主軸，尚未查得完整的新一屆政見清單。</p></section>
-<div class="e26-controls"><div class="e26-tabs" role="tablist">${[['全部',11],['張善政',3],['黃世杰',8]].map(([n,c],i)=>`<button class="${i?'':'is-active'}" data-e26-candidate="${n}" aria-selected="${i?'false':'true'}">${n} <span>${c}</span></button>`).join('')}</div><label class="e26-search"><input type="search" placeholder="搜尋議題或關鍵字" data-e26-search aria-label="搜尋政見"><b>⌕</b></label></div>
-<div class="e26-note" data-e26-note="張善政" hidden><strong>為什麼只有 3 項？</strong><span>截至更新日，尚未查得完整的 2026 新政見清單。以下僅列可確認的延續承諾，不把任內成果重複算成新政見。</span></div>
-<div class="e26-note green" data-e26-note="黃世杰" hidden><strong>目前是首波版本</strong><span>團隊已表示教育、青年、文化與體育等政見仍會陸續提出；未公布的部分不先代填。</span></div>
-<div class="e26-head"><h2 data-e26-title>全部已確認承諾</h2><span data-e26-count>11 項</span></div><div class="e26-grid">${election2026Promises.map(election2026Card).join('')}</div><div class="e26-empty" data-e26-empty hidden>找不到符合的政見，換一個關鍵字試試看。</div>
-<section class="e26-method"><div><div class="eyebrow">收錄原則</div><h2>有來源，才放進來</h2></div><ul><li>政策要有具體行動，不只是一句願景。</li><li>任內成果不直接算成 2026 新承諾。</li><li>媒體轉述標明日期，後續以正式選舉公報校正。</li></ul></section>
-<div class="election2026-actions"><a class="btn secondary" href="#election">回政見與履約</a><a class="btn ghost" href="#issues">看 13 類城市現況</a></div></div></section>`}
-function setupElection2026(){if(document.body.dataset.route!=='election-2026')return;const bs=[...document.querySelectorAll('[data-e26-candidate]')],cs=[...document.querySelectorAll('.e26-card')],q=document.querySelector('[data-e26-search]'),t=document.querySelector('[data-e26-title]'),n=document.querySelector('[data-e26-count]'),e=document.querySelector('[data-e26-empty]');let who='全部';const render=()=>{let k=(q.value||'').trim().toLowerCase(),shown=0;cs.forEach(c=>{let v=(who==='全部'||c.dataset.candidate===who)&&(!k||c.dataset.search.toLowerCase().includes(k));c.hidden=!v;if(v)shown++});document.querySelectorAll('[data-e26-note]').forEach(x=>x.hidden=x.dataset.e26Note!==who);t.textContent=who==='全部'?'全部已確認承諾':who+'目前已確認承諾';n.textContent=shown+' 項';e.hidden=shown!==0};bs.forEach(b=>b.onclick=()=>{who=b.dataset.e26Candidate;bs.forEach(x=>{x.classList.toggle('is-active',x===b);x.setAttribute('aria-selected',x===b)});render()});q.oninput=render}
+function election2026(){
+  const d=election2026Data;
+  return `
+  <section class="e26-page">
+    <div class="e26-wrap">
+      <div class="e26-kicker">2026 桃園市長候選人政見</div>
+      <h1>兩位候選人，準備怎麼改變桃園？</h1>
+      <p class="e26-lead"><strong>目前黃世杰已陸續發布正式政策；張善政的下一任期正式政見尚待發布。</strong> 可先看主政策方向，再用搜尋或議題標籤找到你在意的內容。</p>
+
+      <div class="e26-tabs" role="tablist" aria-label="候選人">
+        <button class="is-active" type="button" data-e26-candidate="huang" aria-selected="true">黃世杰（${d.huangCount}）</button>
+        <button type="button" data-e26-candidate="zhang" aria-selected="false">張善政（${d.zhangCount}）</button>
+      </div>
+
+      <div class="e26-meta-row">
+        <span>資料更新至 ${d.updated}</span>
+        <strong>30 秒先看</strong>
+      </div>
+
+      <div data-e26-view="huang">
+        <section class="e26-focus">
+          <h2>目前主政策方向</h2>
+          <p class="e26-subtle">依目前已正式發布內容整理</p>
+          <div class="e26-focus-grid">
+            <div class="e26-focus-card"><span class="e26-icon">✚</span><strong>照顧與醫療</strong><b>24 項</b></div>
+            <div class="e26-focus-card"><span class="e26-icon">◎</span><strong>運動與公共生活</strong><b>9 項</b></div>
+            <div class="e26-focus-card"><span class="e26-icon">✦</span><strong>青年／就業／教育</strong><b>6 項</b></div>
+            <div class="e26-focus-card"><span class="e26-icon">◇</span><strong>交通／環境／數位</strong><b>5 項</b></div>
+            <div class="e26-focus-card"><span class="e26-icon">◆</span><strong>治安／防詐</strong><b>4 項</b></div>
+          </div>
+          <p class="e26-note">48 項正式承諾依主要議題各計一次；跨議題政策不重複計數。</p>
+        </section>
+
+        <section class="e26-issues">
+          <div class="e26-section-head">
+            <div class="e26-kicker">城市議題</div>
+            <h2>這些政見分別在處理哪些城市問題？</h2>
+            <p>先從你在意的城市問題往下看；展開後再看完整承諾。</p>
+          </div>
+
+          <div class="e26-finder">
+            <div class="e26-search">
+              <span aria-hidden="true">⌕</span>
+              <input id="e26-search" type="search" placeholder="搜尋政見，例如：托育、心理諮商、AI、公車…" autocomplete="off">
+              <button id="e26-search-clear" type="button" aria-label="清除搜尋">×</button>
+            </div>
+            <div class="e26-search-hint">可搜尋政策名稱、關鍵字或城市議題</div>
+            <div class="e26-tag-label">找你在意的議題</div>
+            <div class="e26-tags" id="e26-tags">
+              <button class="is-active" type="button" data-e26-tag="all">全部</button>
+              <button type="button" data-e26-tag="J">醫療健康</button>
+              <button type="button" data-e26-tag="D">社會安全網</button>
+              <button type="button" data-e26-tag="L">勞動就業</button>
+              <button type="button" data-e26-tag="B">公共空間</button>
+              <button type="button" data-e26-tag="E">交通移動</button>
+              <button type="button" data-e26-tag="C">城市發展</button>
+              <button type="button" data-e26-tag="H">教育學習</button>
+              <button type="button" data-e26-tag="F">治安防詐</button>
+              <button type="button" data-e26-tag="I">環境永續</button>
+              <button type="button" data-e26-tag="K">居住住宅</button>
+              <button type="button" data-e26-tag="M">政府效能</button>
+              <button type="button" data-e26-tag="A">城市空間</button>
+            </div>
+            <div class="e26-filter-result" id="e26-filter-result" aria-live="polite"></div>
+          </div>
+
+          <p class="e26-caveat">政策數量僅供整理與查找，不代表重要性、完成度或政策表現。</p>
+          <div class="e26-grid" id="e26-grid"></div>
+        </section>
+      </div>
+
+      <div data-e26-view="zhang" hidden>
+        <section class="e26-empty">
+          <div class="e26-kicker">張善政｜2026 下一任期政見</div>
+          <h2>目前正式政見尚待發布</h2>
+          <p>截至 ${d.updated}，尚未找到符合本研究納入標準的 2026 下一任期競選承諾。</p>
+          <p>現任施政、既有工程與市府已核定政策不會直接算成新的競選政見。正式發布後，會用相同的議題卡與分類方式加入。</p>
+        </section>
+      </div>
+
+      <div class="e26-method"><strong>資料怎麼收？</strong> 只收候選人本人或正式競選團隊發布、且明確屬於 2026 未來承諾的內容。現任施政與媒體轉述不直接算新政見。</div>
+    </div>
+  </section>`;
+}
+
+function setupElection2026(){
+  const d=election2026Data;
+  const grid=document.getElementById('e26-grid');
+  if(!grid)return;
+  const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const countIssue=i=>i.packages.reduce((sum,p)=>sum+p.policies.length,0);
+  const ordered=[...d.issues].sort((a,b)=>countIssue(b)-countIssue(a)||b.packages.length-a.packages.length||a.key.localeCompare(b.key));
+
+  const promiseHtml=p=>`<div class="e26-promise"><div class="e26-promise-main"><div>${esc(p.promise)}</div>${p.detail?`<small>${esc(p.detail)}</small>`:''}</div>${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">來源 ↗</a>`:''}</div>`;
+  const detailHtml=i=>i.packages.map(pkg=>`<div class="e26-package"><h4>${esc(pkg.name)}</h4><div class="e26-promise-list">${pkg.policies.map(promiseHtml).join('')}</div></div>`).join('');
+
+  grid.innerHTML=ordered.map(i=>{
+    const n=countIssue(i);
+    if(!n)return '';
+    const summary=i.packages.slice(0,2).map(p=>`<p><b>${esc(p.name)}</b> ${esc(p.summary)}</p>`).join('')+(i.packages.length>2?`<p class="e26-more">另有 ${i.packages.length-2} 組政策</p>`:'');
+    return `<article class="e26-card" data-e26-key="${i.key}">
+      <button class="e26-card-head" type="button" aria-expanded="false">
+        <span><em>${esc(i.key)}</em><strong>${esc(i.name)}</strong></span><i aria-hidden="true">›</i>
+      </button>
+      <div class="e26-card-summary">${summary}</div>
+      <div class="e26-card-detail">${detailHtml(i)}</div>
+    </article>`;
+  }).join('');
+
+  let activeTag='all';
+  const search=document.getElementById('e26-search');
+  const clear=document.getElementById('e26-search-clear');
+  const result=document.getElementById('e26-filter-result');
+  const apply=()=>{
+    const q=(search?.value||'').toLowerCase().replace(/\s+/g,'');
+    let visible=0;
+    grid.querySelectorAll('.e26-card').forEach(card=>{
+      const tagOk=activeTag==='all'||card.dataset.e26Key===activeTag;
+      const searchOk=!q||(card.textContent||'').toLowerCase().replace(/\s+/g,'').includes(q);
+      card.hidden=!(tagOk&&searchOk);
+      if(!card.hidden)visible++;
+    });
+    let empty=grid.querySelector('.e26-no-result');
+    if(!visible){
+      if(!empty){empty=document.createElement('div');empty.className='e26-no-result';grid.appendChild(empty);}
+      empty.textContent='目前找不到符合這個條件的政見。';
+    }else if(empty)empty.remove();
+    const tagLabel=document.querySelector('#e26-tags .is-active')?.textContent.trim()||'全部';
+    result.textContent=(q||activeTag!=='all')?`顯示 ${visible} 個城市議題｜${tagLabel}${q?`｜搜尋「${search.value.trim()}」`:''}`:'';
+  };
+
+  document.querySelectorAll('[data-e26-candidate]').forEach(btn=>btn.addEventListener('click',()=>{
+    const target=btn.dataset.e26Candidate;
+    document.querySelectorAll('[data-e26-candidate]').forEach(x=>{const on=x===btn;x.classList.toggle('is-active',on);x.setAttribute('aria-selected',on?'true':'false');});
+    document.querySelectorAll('[data-e26-view]').forEach(v=>v.hidden=v.dataset.e26View!==target);
+    trackEvent('candidate_policy_candidate_switch',{candidate:target});
+  }));
+
+  grid.querySelectorAll('.e26-card-head').forEach(btn=>btn.addEventListener('click',()=>{
+    const card=btn.closest('.e26-card');
+    const open=card.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    trackEvent('candidate_policy_issue_toggle',{issue_id:card.dataset.e26Key,open:open?'yes':'no'});
+  }));
+
+  document.getElementById('e26-tags')?.addEventListener('click',e=>{
+    const btn=e.target.closest('[data-e26-tag]');if(!btn)return;
+    document.querySelectorAll('[data-e26-tag]').forEach(x=>x.classList.toggle('is-active',x===btn));
+    activeTag=btn.dataset.e26Tag||'all';apply();
+    trackEvent('candidate_policy_issue_filter',{issue_id:activeTag});
+  });
+  search?.addEventListener('input',()=>{clear.style.display=search.value?'block':'none';apply();});
+  clear?.addEventListener('click',()=>{search.value='';clear.style.display='none';apply();search.focus();});
+}
 
 </script>
 <script data-source="js/pages/promises-2022.js">
