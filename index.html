@@ -4021,7 +4021,7 @@ body[data-route="election-2026"]{background:#eef4f9}
   <button class="mobile" id="menuBtn">☰</button>
 </header>
 <div class="mobile-menu" id="mobileMenu"><div class="mobile-panel">
-<a href="#home">首頁</a><a href="#quiz">我的桃園</a><a href="#issues">城市議題</a><a href="#investigations">延伸調查</a><a href="#method">研究方法</a>
+<a href="#home">首頁</a><a href="#quiz">我的桃園</a><a href="#issues">城市議題</a><a href="#election-2026">候選人政見</a><a href="#investigations">延伸調查</a><a href="#method">研究方法</a>
 <button class="btn primary" data-go="quiz">開始測驗</button></div></div>
 <main id="app"></main>
 <footer class="footer"><div><strong>桃園城市觀察</strong><p>本網站研究與資料整理過程有使用人工智慧協助查找、整理與交叉檢查公開資料；人工智慧仍可能產生錯誤，正式內容會盡量附上原始來源、資料期間與查核日期。若發現資料、歸因或解讀有誤，歡迎來信告知，我會重新查核並修正。</p><p>本站使用 Google Analytics 蒐集網站使用情形與測驗的分類統計資料，以了解頁面瀏覽、功能使用與議題關注情形；不蒐集姓名、電話、Email 或精確地址等可直接識別個人的資料。</p><p>聯絡信箱：--</p></div><div>資料版本：2026 年 9 月｜各題最新資料依頁內標示</div></footer>
@@ -4473,8 +4473,7 @@ const routeMeta={
   quiz:{title:'我的桃園｜測驗',group:'quiz'},
   result:{title:'我的桃園｜結果',group:'quiz'},
   issues:{title:'13 類城市議題｜桃園城市觀察',group:'core'},
-  dashboard:{title:'任期行動總覽｜桃園城市觀察',group:'core'},
-  'election-2026':{title:'2026 桃園市長候選人政見｜桃園城市觀察',group:'election'},
+  dashboard:{title:'任期行動總覽｜桃園城市觀察',group:'core'},\n  'election-2026':{title:'2026 桃園市長候選人政見｜桃園城市觀察',group:'election'},
   investigations:{title:'延伸調查｜桃園城市觀察',group:'investigation'},
   'road-paving':{title:'選舉前真的比較常鋪路嗎？｜延伸調查',group:'investigation'},
   method:{title:'研究方法｜桃園城市觀察',group:'core'}
@@ -9073,7 +9072,9 @@ function setupMobileResearchAccordions(route, anchor){
     const repeated=names.find(name=>heading.textContent.includes(name));
     if(!repeated) return;
     meta.dataset.mobileOriginalText=meta.textContent;
-    meta.textContent=meta.textContent.replace(new RegExp('｜'+repeated+'(?:＊)?$'),'');
+    meta.textContent=meta.textContent.replace(new RegExp('｜'+repeated+'(?:＊)?
+</body>
+</html>),'');
   });
   document.querySelectorAll('.k-periods .k-period small').forEach(meta=>{
     meta.dataset.mobileOriginalText=meta.textContent;
