@@ -4141,7 +4141,7 @@ body[data-route="election-2026"]{background:#eef4f9}
 .e26-search input:focus{border-color:#a9c0d1;background:#fff;box-shadow:0 0 0 3px rgba(90,126,153,.09)}
 #e26-search-clear{position:absolute;right:10px;display:none;width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:#7c8f9e;font-size:20px}
 .e26-search-hint{margin:7px 2px 0;color:#82919d;font-size:11px}
-.e26-tag-label{margin:14px 0 8px;color:#667b8b;font-size:11px;font-weight:900}
+.e26-tag-label{margin:14px 0 8px;color:#667b8b;font-size:11px;font-weight:900}.e26-tag-multi{margin-left:5px;color:#95a4af;font-size:10px;font-weight:800}
 .e26-tags{display:flex;flex-wrap:wrap;gap:7px}
 .e26-tags button{border:1px solid #dce6ed;border-radius:999px;background:#f6f9fb;color:#577084;padding:7px 11px;font:inherit;font-size:11.5px;font-weight:900}
 .e26-tags button.is-active{border-color:#294a67;background:#294a67;color:#fff}
@@ -8918,7 +8918,7 @@ function election2026(){
               <button id="e26-search-clear" type="button" aria-label="清除搜尋">×</button>
             </div>
             <div class="e26-search-hint">可搜尋政策名稱、關鍵字或城市議題</div>
-            <div class="e26-tag-label">找你在意的議題</div>
+            <div class="e26-tag-label">找你在意的議題 <span class="e26-tag-multi">可複選</span></div>
             <div class="e26-tags" id="e26-tags">
               <button class="is-active" type="button" data-e26-tag="all">全部</button>
               <button type="button" data-e26-tag="J">醫療健康</button>
@@ -8980,7 +8980,7 @@ function setupElection2026(){
     </article>`;
   }).join('');
 
-  let activeTag='all';
+  let activeTags=new Set();
   const search=document.getElementById('e26-search');
   const clear=document.getElementById('e26-search-clear');
   const result=document.getElementById('e26-filter-result');
@@ -8988,7 +8988,7 @@ function setupElection2026(){
     const q=(search?.value||'').toLowerCase().replace(/\s+/g,'');
     let visible=0;
     grid.querySelectorAll('.e26-card').forEach(card=>{
-      const tagOk=activeTag==='all'||card.dataset.e26Key===activeTag;
+      const tagOk=activeTags.size===0||activeTags.has(card.dataset.e26Key);
       const searchOk=!q||(card.textContent||'').toLowerCase().replace(/\s+/g,'').includes(q);
       card.hidden=!(tagOk&&searchOk);
       if(!card.hidden)visible++;
@@ -8996,10 +8996,18 @@ function setupElection2026(){
     let empty=grid.querySelector('.e26-no-result');
     if(!visible){
       if(!empty){empty=document.createElement('div');empty.className='e26-no-result';grid.appendChild(empty);}
-      empty.textContent='目前找不到符合這個條件的政見。';
+      empty.textContent='目前找不到符合這些條件的政見。';
     }else if(empty)empty.remove();
-    const tagLabel=document.querySelector('#e26-tags .is-active')?.textContent.trim()||'全部';
-    result.textContent=(q||activeTag!=='all')?`顯示 ${visible} 個城市議題｜${tagLabel}${q?`｜搜尋「${search.value.trim()}」`:''}`:'';
+
+    const selectedLabels=[...document.querySelectorAll('#e26-tags [data-e26-tag].is-active')]
+      .filter(x=>x.dataset.e26Tag!=='all')
+      .map(x=>x.textContent.trim());
+    if(q||selectedLabels.length){
+      const labelText=selectedLabels.length?selectedLabels.join('、'):'全部';
+      result.textContent=`顯示 ${visible} 個城市議題｜${labelText}${q?`｜搜尋「${search.value.trim()}」`:''}`;
+    }else{
+      result.textContent='';
+    }
   };
 
   document.querySelectorAll('[data-e26-candidate]').forEach(btn=>btn.addEventListener('click',()=>{
@@ -9018,9 +9026,27 @@ function setupElection2026(){
 
   document.getElementById('e26-tags')?.addEventListener('click',e=>{
     const btn=e.target.closest('[data-e26-tag]');if(!btn)return;
-    document.querySelectorAll('[data-e26-tag]').forEach(x=>x.classList.toggle('is-active',x===btn));
-    activeTag=btn.dataset.e26Tag||'all';apply();
-    trackEvent('candidate_policy_issue_filter',{issue_id:activeTag});
+    const tag=btn.dataset.e26Tag||'all';
+    const allBtn=document.querySelector('#e26-tags [data-e26-tag="all"]');
+
+    if(tag==='all'){
+      activeTags.clear();
+      document.querySelectorAll('#e26-tags [data-e26-tag]').forEach(x=>x.classList.remove('is-active'));
+      allBtn?.classList.add('is-active');
+    }else{
+      allBtn?.classList.remove('is-active');
+      if(activeTags.has(tag)){
+        activeTags.delete(tag);
+        btn.classList.remove('is-active');
+      }else{
+        activeTags.add(tag);
+        btn.classList.add('is-active');
+      }
+      if(activeTags.size===0)allBtn?.classList.add('is-active');
+    }
+
+    apply();
+    trackEvent('candidate_policy_issue_filter',{issue_id:activeTags.size?[...activeTags].join(','):'all'});
   });
   search?.addEventListener('input',()=>{clear.style.display=search.value?'block':'none';apply();});
   clear?.addEventListener('click',()=>{search.value='';clear.style.display='none';apply();search.focus();});
