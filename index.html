@@ -4129,7 +4129,7 @@ body[data-route="election-2026"]{background:#eef4f9}
 .e26-focus-card strong{font-size:13px}
 .e26-focus-card b{width:max-content;padding:4px 9px;border:1px solid #dce7ee;border-radius:999px;background:#eef4f8;color:#49667c;font-size:11px}
 .e26-focus-card:first-child b{border-color:#f0d6e0;background:#fff4f8;color:#b65377}
-.e26-icon{display:inline-flex;width:26px;height:26px;align-items:center;justify-content:center;border:1px solid #e2ebf2;border-radius:50%;background:#fff;font-size:12px}
+.e26-icon{display:inline-flex;width:26px;height:26px;align-items:center;justify-content:center;border:1px solid #e2ebf2;border-radius:50%;background:#fff;color:#49667c}.e26-icon svg{width:14px;height:14px;stroke-width:2}.e26-search-icon svg{width:18px;height:18px;stroke-width:2}
 .e26-note{margin:10px 0 0}
 .e26-issues{margin-top:34px}
 .e26-section-head{margin-bottom:14px}
@@ -8895,11 +8895,11 @@ function election2026(){
           <h2>目前主政策方向</h2>
           <p class="e26-subtle">依目前已正式發布內容整理</p>
           <div class="e26-focus-grid">
-            <div class="e26-focus-card"><span class="e26-icon">✚</span><strong>照顧與醫療</strong><b>24 項</b></div>
-            <div class="e26-focus-card"><span class="e26-icon">◎</span><strong>運動與公共生活</strong><b>9 項</b></div>
-            <div class="e26-focus-card"><span class="e26-icon">✦</span><strong>青年／就業／教育</strong><b>6 項</b></div>
-            <div class="e26-focus-card"><span class="e26-icon">◇</span><strong>交通／環境／數位</strong><b>5 項</b></div>
-            <div class="e26-focus-card"><span class="e26-icon">◆</span><strong>治安／防詐</strong><b>4 項</b></div>
+            <div class="e26-focus-card"><span class="e26-icon"><i data-lucide="heart-pulse"></i></span><strong>照顧與醫療</strong><b>24 項</b></div>
+            <div class="e26-focus-card"><span class="e26-icon"><i data-lucide="dumbbell"></i></span><strong>運動與公共生活</strong><b>9 項</b></div>
+            <div class="e26-focus-card"><span class="e26-icon"><i data-lucide="graduation-cap"></i></span><strong>青年／就業／教育</strong><b>6 項</b></div>
+            <div class="e26-focus-card"><span class="e26-icon"><i data-lucide="route"></i></span><strong>交通／環境／數位</strong><b>5 項</b></div>
+            <div class="e26-focus-card"><span class="e26-icon"><i data-lucide="shield-check"></i></span><strong>治安／防詐</strong><b>4 項</b></div>
           </div>
           <p class="e26-note">48 項正式承諾依主要議題各計一次；跨議題政策不重複計數。</p>
         </section>
@@ -8913,7 +8913,7 @@ function election2026(){
 
           <div class="e26-finder">
             <div class="e26-search">
-              <span aria-hidden="true">⌕</span>
+              <span aria-hidden="true" class="e26-search-icon"><i data-lucide="search"></i></span>
               <input id="e26-search" type="search" placeholder="搜尋政見，例如：托育、心理諮商、AI、公車…" autocomplete="off">
               <button id="e26-search-clear" type="button" aria-label="清除搜尋">×</button>
             </div>
@@ -9050,6 +9050,7 @@ function setupElection2026(){
   });
   search?.addEventListener('input',()=>{clear.style.display=search.value?'block':'none';apply();});
   clear?.addEventListener('click',()=>{search.value='';clear.style.display='none';apply();search.focus();});
+  if(window.lucide) lucide.createIcons({attrs:{'aria-hidden':'true'}}); // election-2026
 }
 
 </script>
