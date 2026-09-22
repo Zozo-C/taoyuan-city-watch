@@ -866,6 +866,7 @@ setupInvestigationSummaryDetailToggles(r);
 setupInvestigationSectionTracking(r);
 setupMobileResearchAccordions(r,anchor);
 setupDashboardMobileAccordions(r);
+if(r==='election-2026') setupElection2026Page();
 setupResearchSectionTracking(r);
 if(anchor){
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
