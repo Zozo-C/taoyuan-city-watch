@@ -3,7 +3,8 @@ const routeMeta={
   quiz:{title:'我的桃園｜測驗',group:'quiz'},
   result:{title:'我的桃園｜結果',group:'quiz'},
   issues:{title:'13 類城市議題｜桃園城市觀察',group:'core'},
-  dashboard:{title:'任期行動總覽｜桃園城市觀察',group:'core'},\n  'election-2026':{title:'2026 桃園市長候選人政見｜桃園城市觀察',group:'election'},
+  dashboard:{title:'任期行動總覽｜桃園城市觀察',group:'core'},
+  'election-2026':{title:'2026 桃園市長候選人政見｜桃園城市觀察',group:'election'},
   investigations:{title:'延伸調查｜桃園城市觀察',group:'investigation'},
   'road-paving':{title:'選舉前真的比較常鋪路嗎？｜延伸調查',group:'investigation'},
   method:{title:'研究方法｜桃園城市觀察',group:'core'}
